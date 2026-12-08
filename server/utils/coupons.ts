@@ -62,7 +62,9 @@ export function validateCoupon(
     return {
       valid: false,
       discount: 0,
-      message: `Durante ${CAMPANA.nombre} el descuento ya viene aplicado en cada precio, no se acumulan cupones.`,
+      message: CAMPANA.activa
+        ? `Durante ${CAMPANA.nombre} el descuento ya viene aplicado en cada precio, no se acumulan cupones.`
+        : 'Los cupones no están disponibles por el momento.',
     }
   }
   if (!coupon) return { valid: false, discount: 0, message: 'Cupón inválido.' }
