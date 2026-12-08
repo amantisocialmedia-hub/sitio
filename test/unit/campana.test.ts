@@ -14,6 +14,7 @@ import {
   bannerVigente,
   diaMx,
   precioCampana,
+  precioVigente,
   type BannerTemporada,
   type CampanaCfg,
 } from '~/utils/campana'
@@ -69,14 +70,17 @@ describe('bannerVigente — caducidad por fecha', () => {
   })
 })
 
-describe('campaña vigente al 20%', () => {
-  it('mantiene el descuento activo y la comunicación coherente con el cobro', () => {
-    expect(CAMPANA.activa).toBe(true)
-    expect(CAMPANA.descuento).toBe(0.2)
-    expect(CAMPANA.gancho).toBe('20% de descuento en toda la tienda')
-    expect(CAMPANA_PCT).toBe(20)
-    expect(precioCampana(501)).toBe(401)
-    expect(precioCampana(1213)).toBe(970)
+describe('campaña general desactivada', () => {
+  it('muestra y cobra los precios base sin descuentos ni tachados', () => {
+    expect(CAMPANA.activa).toBe(false)
+    expect(precioVigente(501)).toBe(501)
+    expect(precioVigente(1213)).toBe(1213)
+    const vista = aplicarCampana(catalogo)
+    vista.forEach((p, i) => {
+      expect(p.price).toBe(catalogo[i].price)
+      expect(p.compareAt || 0).toBe(0)
+    })
+    expect(MOSTRAR_CUPONES).toBe(false)
   })
 })
 
@@ -154,8 +158,14 @@ describe('cupones durante la campaña', () => {
 })
 
 describe('interruptores', () => {
-  it('los cupones se aceptan si y solo si no hay campaña', () => {
-    expect(CUPONES_ACEPTADOS).toBe(!CAMPANA.activa)
+  it('apagar la campaña no reactiva cupones antiguos', () => {
+    expect(CUPONES_ACEPTADOS).toBe(false)
+    const r = validateCoupon({
+      code: 'AMANTI15', type: 'percent', value: 15, min_subtotal: null,
+      active: true, expires_at: null, max_uses: null, used_count: 0,
+    }, 1000)
+    expect(r.valid).toBe(false)
+    expect(r.discount).toBe(0)
   })
 
   it('nunca se anuncian cupones durante la campaña', () => {

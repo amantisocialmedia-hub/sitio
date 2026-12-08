@@ -40,7 +40,7 @@ export interface CampanaCfg {
 // el sitio cobra el rebajado. Eso es discrepancia de precio, y Merchant Center
 // suspende por eso. Los dos tienen que apagarse el mismo dia o ninguno.
 export const CAMPANA: CampanaCfg = {
-  activa: true,
+  activa: false,
   nombre: 'AMANTI sin filtros',
   gancho: '20% de descuento en toda la tienda',
   descuento: 0.2,
@@ -131,11 +131,12 @@ const ANUNCIAR_CUPONES = false
 export const MOSTRAR_CUPONES = ANUNCIAR_CUPONES && !CAMPANA.activa
 
 /**
- * Si el servidor acepta cupones al cobrar.
- * Con la campaña encendida NO: el catálogo ya trae el descuento global,
- * y no se deben acumular cupones sin una decisión comercial.
+ * Quitar la campaña general no reactiva los cupones antiguos.
+ * Su relanzamiento requiere una decisión comercial independiente.
+ * Incluso habilitados, no se acumulan con una campaña global.
  */
-export const CUPONES_ACEPTADOS = !CAMPANA.activa
+const HABILITAR_CUPONES = false
+export const CUPONES_ACEPTADOS = HABILITAR_CUPONES && !CAMPANA.activa
 
 /** Porcentaje vigente en número entero para los textos (p. ej. "20% OFF"). */
 export const CAMPANA_PCT = Math.round(CAMPANA.descuento * 100)
