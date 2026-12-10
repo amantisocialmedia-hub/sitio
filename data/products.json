@@ -75,6 +75,12 @@
       "name": "Kegel",
       "emoji": "💜",
       "blurb": "Explora nuestra selección de bolas Kegel y accesorios para el bienestar íntimo."
+    },
+    {
+      "slug": "suplementos",
+      "name": "Suplementos",
+      "emoji": "🌿",
+      "blurb": "Suplementos para adultos. Consulta los ingredientes y advertencias de cada producto."
     }
   ],
   "products": [
@@ -6006,6 +6012,40 @@
       ],
       "excludeFromFeed": true,
       "seoTitle": "Rocco Plus 5000 mg | Cápsula Individual"
+    },
+    {
+      "slug": "ibiza-woman-1250",
+      "name": "Ibiza Woman 1250 mg – Cápsula Individual",
+      "brand": "Ibiza Sex Pills",
+      "category": "suplementos",
+      "price": 199,
+      "compareAt": 0,
+      "rating": 0,
+      "emoji": "🌿",
+      "bg": "#FFFFFF",
+      "subtitle": "Comercializado como suplemento alimenticio para mujeres adultas · 1 cápsula",
+      "badge": "nuevo",
+      "hot": false,
+      "featured": false,
+      "agotado": false,
+      "badges": [
+        "Envío Discreto"
+      ],
+      "description": "Ibiza Woman se comercializa como suplemento alimenticio para mujeres adultas en una presentación individual de una cápsula.\n\nLa denominación «1250 mg» corresponde a lo anunciado en el empaque y no constituye una recomendación de dosis. La composición, cantidades e instrucciones deben comprobarse en el envase de la unidad adquirida antes del consumo.\n\nNo se ofrece como medicamento ni se atribuyen beneficios comprobados sobre el deseo sexual o la intensidad de los orgasmos.\n\nAdvertencias: producto exclusivo para adultos. Revisar ingredientes, instrucciones y advertencias del envase antes de consumir. Consultar a un profesional de salud durante el embarazo, la lactancia, si se toman medicamentos o existen enfermedades preexistentes. No consumir si el empaque está abierto, dañado o vencido.",
+      "features": [
+        "Marca: Ibiza Sex Pills",
+        "Modelo: Ibiza Woman",
+        "Presentación: 1 cápsula individual",
+        "Contenido anunciado en el empaque: 1,250 mg",
+        "Comercializado como suplemento alimenticio femenino",
+        "Ingredientes declarados en la información proporcionada: epimedium, raíz de maca, angélica sinensis, ñame salvaje mexicano, ginseng coreano rojo, damiana y vitamina B12; comprobar la lista completa en el envase actual",
+        "Uso exclusivo para adultos"
+      ],
+      "images": [
+        "/products/ibiza-woman-1250_1.jpg"
+      ],
+      "excludeFromFeed": true,
+      "seoTitle": "Ibiza Woman 1250 mg | Cápsula Individual"
     }
   ]
 }
