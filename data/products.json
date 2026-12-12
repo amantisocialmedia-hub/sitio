@@ -5610,7 +5610,7 @@
       "badge": "nuevo",
       "hot": false,
       "featured": false,
-      "agotado": false,
+      "agotado": true,
       "badges": [
         "Envío Discreto"
       ],
