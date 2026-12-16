@@ -35,8 +35,8 @@ const collections = [
             </span>
           </NuxtLink>
           <NuxtLink v-if="bellami && !bellami.agotado" class="floral-star" :to="`/tienda/${bellami.slug}`">
-            <span v-if="bellami.images?.[1]" class="star-photo bellami" aria-hidden="true">
-              <img class="floral-product-image" :src="bellami.images[1]" alt="" width="800" height="800">
+            <span v-if="bellami.images?.[0]" class="star-photo bellami" aria-hidden="true">
+              <img class="floral-product-image" :src="bellami.images[0]" alt="" width="1154" height="1200">
             </span>
             <span class="star-info">
               <span class="star-label">Para él</span>
@@ -111,8 +111,9 @@ const collections = [
 .floral-star+.floral-star{border-left:1px solid #710b2a40;padding-left:clamp(12px,1.5vw,24px)}
 .star-photo{grid-row:1/3;position:relative;width:clamp(62px,5.5vw,88px);aspect-ratio:1;border-radius:50%;background:#fff6ef;overflow:hidden;transform:rotate(12deg)}
 .star-photo img{position:absolute;max-width:none;width:160%;height:160%;left:-77.2%;top:-49.2%;clip-path:inset(36% 6% 12% 65%);mix-blend-mode:multiply}
-.star-photo.bellami{transform:none;background:#fff5e9}
-.star-photo.bellami img{width:135%;height:135%;left:-12%;top:-25%;clip-path:none;object-fit:cover}
+.star-photo.bellami{transform:rotate(-7deg);background:#fff6ef}
+/* Solo el empaque azul en la miniatura de portada. */
+.star-photo.bellami img{width:163.5%;height:170%;left:4%;top:-24%;mix-blend-mode:normal;clip-path:polygon(15% 21%,25% 20%,31% 20%,40.4% 21%,41% 46%,40.3% 67%,18.2% 67%)}
 .star-info{display:grid;gap:3px}
 .star-label{font:600 11px/1.35 system-ui;letter-spacing:.14em;text-transform:uppercase}
 .star-info strong{font:400 clamp(18px,1.49vw,25px)/1.1 Georgia,serif}
