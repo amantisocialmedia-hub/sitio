@@ -27,7 +27,7 @@ const collections = [
       <img v-if="estrella.images?.[0]" class="floral-product-image" :src="estrella.images[0]" alt="" width="144" height="144">
       <div class="star-info">
         <span class="star-label">✦ Producto estrella · {{ estrella.brand }}</span>
-        <strong>Whisper Micro-Heated</strong>
+        <strong>{{ estrella.name }}</strong>
         <span class="star-detail">Bala vibradora morada con calor y 2 velocidades</span>
       </div>
       <div class="star-buy">

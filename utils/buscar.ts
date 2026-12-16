@@ -45,12 +45,13 @@ export function normalizar(s: unknown): string {
  */
 export function textoBuscable(p: {
   name?: string
+  catalogName?: string
   subtitle?: string
   brand?: string
   category?: string
   description?: string
 }): string {
-  return normalizar([p.name, p.subtitle, p.brand, p.category, p.description].filter(Boolean).join(' '))
+  return normalizar([p.name, p.subtitle, p.brand, p.category, p.description, p.catalogName].filter(Boolean).join(' '))
 }
 
 /**

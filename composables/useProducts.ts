@@ -2,6 +2,7 @@ import data from '~/data/products.json'
 import { aplicarCampana } from '~/utils/campana'
 
 export interface Product {
+  catalogName?: string
   seoTitle?: string
   slug: string
   name: string
@@ -59,7 +60,7 @@ export interface SubCategory {
 
 // Normaliza para comparar sin acentos ni mayúsculas.
 const normTxt = (s: string) => s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '')
-const haystack = (p: Product) => normTxt(`${p.name} ${p.subtitle || ''} ${(p.features || []).join(' ')}`)
+const haystack = (p: Product) => normTxt(`${p.catalogName || p.name} ${p.subtitle || ''} ${(p.features || []).join(' ')}`)
 
 /** Las categorías de una subcategoría, siempre como arreglo. */
 export const subCats = (sub: SubCategory): string[] =>
