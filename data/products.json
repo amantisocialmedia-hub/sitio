@@ -7193,7 +7193,7 @@
       "name": "Bala vibradora – Whisper Micro-Heated-Purple",
       "brand": "CalExotics",
       "category": "vibradores",
-      "price": 415,
+      "price": 360,
       "sku": "716770050205",
       "subtitle": "Tono morado",
       "description": "Whisper Micro-Heated-Purple de CalExotics. El formato de bala concentra la vibración en una zona pequeña. Esta versión viene en morado.",
@@ -7211,7 +7211,7 @@
       "bg": "#FFFFFF",
       "badge": "nuevo",
       "hot": false,
-      "featured": false,
+      "featured": true,
       "agotado": false,
       "badges": [
         "Envío Discreto"
