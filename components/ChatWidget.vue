@@ -64,11 +64,6 @@ async function send() {
 
 <template>
   <ClientOnly>
-    <button v-show="!open" class="eros-launcher" @click="toggle" aria-label="Abrir chat con EROS">
-      <span class="el-emo">💬</span>
-      <span class="el-dot"></span>
-    </button>
-
     <Transition name="eros">
       <section v-if="open" class="eros-panel" role="dialog" aria-label="Chat con EROS">
         <header class="ep-head">
@@ -100,16 +95,6 @@ async function send() {
 </template>
 
 <style scoped>
-.eros-launcher {
-  position: fixed; right: 18px; bottom: 84px; z-index: 96; width: 56px; height: 56px; border-radius: 50%;
-  border: none; cursor: pointer; background: linear-gradient(150deg, var(--magenta), var(--purple));
-  color: #fff; display: grid; place-items: center; box-shadow: 0 14px 30px -12px rgba(94, 27, 51, .7);
-  transition: transform .2s var(--ease-out);
-}
-.eros-launcher:hover { transform: scale(1.08); }
-.el-emo { font-size: 1.5rem; line-height: 1; }
-.el-dot { position: absolute; top: 10px; right: 12px; width: 10px; height: 10px; border-radius: 50%; background: #3Fd07f; border: 2px solid #fff; }
-
 .eros-panel {
   position: fixed; right: 18px; bottom: 18px; z-index: 1150; width: 372px; max-width: calc(100vw - 24px);
   height: min(560px, 72vh); background: #fff; border-radius: 18px; overflow: hidden;
@@ -140,7 +125,6 @@ async function send() {
 .ep-wa { display: block; text-align: center; font-size: .78rem; color: var(--magenta); padding: 4px 0 12px; background: #fff; text-decoration: none; }
 .ep-wa:hover { text-decoration: underline; }
 
-@media (max-width: 1080px) { .eros-launcher { bottom: 140px; right: 16px; } }
 @media (max-width: 480px) {
   .eros-panel { right: 8px; left: 8px; bottom: 8px; width: auto; max-width: none; height: 82vh; }
 }
