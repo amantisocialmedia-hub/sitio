@@ -3,6 +3,7 @@ import { aplicarCampana } from '~/utils/campana'
 
 export interface Product {
   catalogName?: string
+  sku?: string
   seoTitle?: string
   slug: string
   name: string

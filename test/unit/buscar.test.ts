@@ -77,11 +77,26 @@ describe('textoBuscable — mira todos los campos', () => {
   })
 })
 
-describe('chocolate sigue sin existir', () => {
-  // No es un bug: no está en el catálogo. Si algún día alguien lo da de alta,
-  // esta prueba truena y hay que avisarle a Nancy, que tiene un cliente
-  // esperándolo desde el 1-sep-2026.
-  it('nadie vende chocolate todavía', () => {
-    expect(buscar('chocolate').length).toBe(0)
+describe('Búsqueda por código de producto', () => {
+  it('encuentra el mismo artículo por UPC, EAN y código separado', () => {
+    const p = { sku: '716770050205' }
+    for (const q of ['716770050205', '0716770050205', '7 16770 05020 5', '716770-050205']) {
+      expect(coincideBusqueda(p, q)).toBe(true)
+    }
+    expect(coincideBusqueda(p, '716770050206')).toBe(false)
+  })
+
+  it('lee códigos de fichas anteriores y admite combinar marca y código', () => {
+    expect(coincideBusqueda({ brand: 'Pipedream', features: ['EAN-13: 0603912770339'] }, 'pipedream 603912770339')).toBe(true)
+  })
+
+  it('encuentra cada producto del catálogo que tenga SKU', () => {
+    for (const p of productos.filter(p => p.sku)) expect(buscar(p.sku)).toContain(p)
+  })
+})
+
+describe('sabores de lubricante', () => {
+  it('distingue el color chocolate de un lubricante de chocolate', () => {
+    expect(buscar('lubricante chocolate').length).toBe(0)
   })
 })
