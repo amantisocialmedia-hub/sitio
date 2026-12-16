@@ -220,7 +220,7 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
   </div>
 
   <div class="searchrow">
-    <div class="wrap">
+    <div class="wrap search-with-links">
       <div class="searchbox" :class="{ open: showResults }">
         <input v-model="q" placeholder="Búsqueda Rápida" aria-label="Buscar productos"
                @keyup.enter="goSearch" @focus="searchFocused = true" @blur="onSearchBlur" />
@@ -241,6 +241,7 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
           <button v-else class="sr-all" @click="goSearch">Ver todos los resultados →</button>
         </div>
       </div>
+      <SocialLinks class="desktop-links" />
     </div>
   </div>
 
@@ -259,6 +260,7 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
       <NuxtLink to="/cuenta" @click="drawerOpen = false">{{ user ? 'Mi cuenta' : 'Entrar' }}</NuxtLink>
       <NuxtLink to="/favoritos" @click="drawerOpen = false">Favoritos <ClientOnly>({{ wishlist.count }})</ClientOnly></NuxtLink>
       <NuxtLink to="/carrito" @click="drawerOpen = false">Carrito <ClientOnly>({{ cart.totalItems }})</ClientOnly></NuxtLink>
+      <SocialLinks />
     </nav>
   </div>
 </template>
@@ -282,5 +284,11 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
 .drawer .panel a.sub{
   padding:11px 24px 11px 36px;font-family:var(--fb);font-weight:500;font-size:.88rem;
   text-transform:none;color:var(--purple);background:#FCF6F0;
+}
+.search-with-links .desktop-links { display:none }
+@media (min-width:1081px) {
+  .search-with-links { display:flex; gap:18px; align-items:center; justify-content:center }
+  .search-with-links .searchbox { flex:1; margin:0 }
+  .search-with-links .desktop-links { display:flex; margin:0 }
 }
 </style>

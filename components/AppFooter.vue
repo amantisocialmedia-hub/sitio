@@ -10,11 +10,7 @@
       <p>Recibe promociones, novedades y ofertas exclusivas. Sin spam.</p>
       <div class="nf-embed"><NewsletterForm /></div>
       <p style="font-size:.8rem;opacity:.8;margin-top:8px">Al suscribirte aceptas nuestro <NuxtLink to="/privacidad" style="color:#5E1B33;text-decoration:underline">Aviso de Privacidad</NuxtLink>.</p>
-      <div class="socials">
-        <a href="https://www.facebook.com/profile.php?id=61583596012406" target="_blank" rel="noopener" aria-label="Facebook">f</a>
-        <a href="https://www.instagram.com/amanti.wellness/" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
-        <a href="https://www.tiktok.com/@amanti.wellness" target="_blank" rel="noopener" aria-label="TikTok">♪</a>
-      </div>
+      <SocialLinks />
     </div>
   </section>
 
