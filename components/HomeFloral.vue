@@ -17,24 +17,25 @@ const collections = [
         <h1 id="floral-title">El arte de<br>consentirte.</h1>
         <p class="floral-intro">Un poco de curiosidad. Mucho por descubrir.</p>
         <NuxtLink to="/tienda" class="floral-cta">Explorar la tienda <span aria-hidden="true">→</span></NuxtLink>
+        <NuxtLink v-if="estrella?.featured && !estrella.agotado" class="floral-star" :to="`/tienda/${estrella.slug}`">
+          <span v-if="estrella.images?.[0]" class="star-photo" aria-hidden="true">
+            <img class="floral-product-image" :src="estrella.images[0]" alt="" width="800" height="800">
+          </span>
+          <span class="star-info">
+            <span class="star-label">✦ Producto estrella</span>
+            <strong>{{ estrella.name.split(' – ')[0] }}</strong>
+            <span class="star-detail">Bala con calor y 2 velocidades</span>
+          </span>
+          <span class="star-buy">
+            <b>{{ peso(estrella.price) }} <small>MXN</small></b>
+            <span>Ver producto <span aria-hidden="true">→</span></span>
+          </span>
+        </NuxtLink>
       </div>
       <div class="floral-scene">
         <img class="floral-product-image" src="/home/floral/hero-floral.jpg" alt="Rosa Loving Joy, Pulso Turquesa y OVO S2 entre flores y listones color vino" width="708" height="542" fetchpriority="high">
-        <span class="floral-seal">Date<br>un gusto</span>
       </div>
     </section>
-    <NuxtLink v-if="estrella?.featured && !estrella.agotado" class="floral-star" :to="`/tienda/${estrella.slug}`">
-      <img v-if="estrella.images?.[0]" class="floral-product-image" :src="estrella.images[0]" alt="" width="144" height="144">
-      <div class="star-info">
-        <span class="star-label">✦ Producto estrella · {{ estrella.brand }}</span>
-        <strong>{{ estrella.name }}</strong>
-        <span class="star-detail">Bala vibradora morada con calor y 2 velocidades</span>
-      </div>
-      <div class="star-buy">
-        <b>{{ peso(estrella.price) }} MXN</b>
-        <span>Ver producto →</span>
-      </div>
-    </NuxtLink>
     <div class="floral-benefits" aria-label="Beneficios de compra">
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="m3 6 9-4 9 4v12l-9 4-9-4zM3 6l9 4 9-4M12 10v12M7 4l10 4v5" /></svg>Envío discreto</span>
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 5h12v13H2zM14 10h4l4 4v4h-8M4 9h6" /><circle cx="6" cy="19" r="2" /><circle cx="18" cy="19" r="2" /></svg>Envío gratis desde $1,000</span>
@@ -55,15 +56,15 @@ const collections = [
 <style scoped>
 .floral-home{--wine:#710b2a;background:#fff8f0;color:var(--wine)}
 .floral-hero{display:grid;grid-template-columns:1fr 1fr;max-width:1600px;margin:auto;background:#f7d0c3;overflow:hidden}
-.floral-copy{align-self:center;padding:48px clamp(24px,4vw,68px);position:relative;z-index:1}
-.floral-eyebrow{font-size:clamp(10px,1vw,15px);letter-spacing:.24em;margin:0 0 24px}
-.floral-copy h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(44px,6.3vw,100px);font-weight:400;letter-spacing:-.045em;line-height:1.03;margin:0;text-transform:none;color:var(--wine)}
-.floral-intro{font-size:clamp(15px,1.6vw,23px);font-style:italic;line-height:1.5;margin:24px 0 32px;max-width:30em}
-.floral-cta{display:inline-flex;align-items:center;gap:26px;background:var(--wine);color:#fff8f0;padding:16px 28px;border-radius:50px;font-size:clamp(16px,1.5vw,22px);text-decoration:none}
+.floral-copy{align-self:center;padding:clamp(24px,3vw,48px) clamp(24px,4vw,68px);position:relative;z-index:1}
+.floral-eyebrow{font-size:clamp(10px,1vw,15px);letter-spacing:.24em;margin:0 0 1.1vw}
+.floral-copy h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(44px,5.65vw,90px);font-weight:400;letter-spacing:-.045em;line-height:1.03;margin:0;text-transform:none;color:var(--wine)}
+.floral-intro{font-size:clamp(15px,1.6vw,23px);font-style:italic;line-height:1.5;margin:1.2vw 0 1.6vw;max-width:30em}
+.floral-cta{display:inline-flex;align-items:center;gap:26px;background:var(--wine);color:#fff8f0;padding:13px 26px;border-radius:50px;font-size:clamp(16px,1.5vw,22px);text-decoration:none}
 .floral-cta:hover{background:#511026}
-.floral-scene{position:relative;min-width:0;align-self:stretch}
-.floral-scene>img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-.floral-seal{position:absolute;top:22px;left:16px;display:grid;place-content:center;text-align:center;width:90px;height:90px;border-radius:50%;background:#ed6c59;color:white;font:21px/1.15 Georgia,serif;transform:rotate(-9deg)}
+.floral-scene{position:relative;min-width:0;align-self:stretch;min-height:min(38vw,612px)}
+.floral-scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+
 .floral-benefits{display:flex;justify-content:center;gap:0;max-width:1400px;margin:auto;padding:24px 18px}
 .floral-benefits>span{display:flex;align-items:center;justify-content:center;gap:16px;padding:0 34px;font-size:clamp(14px,1.5vw,20px)}
 .floral-benefits>span+span{border-left:1px solid #dfb9aa}
@@ -77,34 +78,49 @@ const collections = [
 .floral-card:hover img{transform:scale(1.025)}
 .floral-card:focus-visible,.floral-cta:focus-visible{outline:3px solid #710b2a;outline-offset:5px}
 :global(html.discreet) .floral-product-image{filter:blur(12px)}
-@media(max-width:900px){.floral-benefits>span{padding:0 18px;gap:8px}.floral-seal{width:68px;height:68px;font-size:17px;top:12px;left:10px}.floral-copy{padding:34px 24px}.floral-card-title{top:16px;left:14px;right:14px}}
-@media(max-width:640px){
+@media(max-width:900px){.floral-benefits>span{padding:0 18px;gap:8px}.floral-copy{padding:34px 24px}.floral-card-title{top:16px;left:14px;right:14px}}
+@media(max-width:740px){
  .floral-hero{grid-template-columns:1fr}.floral-copy{padding:32px 24px 30px;text-align:center}.floral-copy h1{font-size:clamp(48px,12vw,72px)}
  .floral-eyebrow{font-size:10px;margin-bottom:16px}.floral-intro{margin:18px auto 22px;font-size:16px}.floral-cta{padding:14px 24px}
- .floral-scene{aspect-ratio:708/542}.floral-scene>img{object-fit:contain}.floral-seal{width:76px;height:76px;font-size:19px;left:20px;top:18px}
+ .floral-scene{aspect-ratio:708/542}.floral-scene>img{object-fit:contain}
  .floral-benefits{padding:18px 12px;gap:12px;flex-wrap:wrap}.floral-benefits>span{font-size:12px;padding:0;gap:5px}.floral-benefits>span+span{border:0}.floral-benefits svg{width:23px;height:23px}
  .floral-collections{padding:20px 16px 28px}.floral-collections h2{font-size:29px;margin-bottom:22px}.floral-cards{grid-template-columns:1fr;gap:16px}
  .floral-card{max-width:460px;width:100%;margin:auto}.floral-card-title{font-size:25px;top:22px;left:22px;right:22px}
 }
 @media(prefers-reduced-motion:reduce){.floral-card img{transition:none}.floral-card:hover img{transform:none}}
-.floral-star{display:flex;justify-content:center;align-items:center;gap:clamp(20px,4vw,72px);padding:16px 4%;max-width:1600px;margin:auto;color:var(--wine);text-decoration:none;background:linear-gradient(108deg,#f3def1,#fff6ed 54%,#f9d9d8)}
-.floral-star img{width:clamp(120px,12vw,162px);height:auto;mix-blend-mode:multiply}
-.star-info,.star-buy{display:grid;gap:8px}
-.star-label{font:600 12px/1.4 system-ui;letter-spacing:.13em;text-transform:uppercase}
-.star-info strong{font:400 clamp(25px,2.6vw,40px)/1.08 Georgia,serif}
-.star-detail{font:16px/1.4 Georgia,serif}
-.star-buy{text-align:center;white-space:nowrap}
-.star-buy b{font:600 24px/1.2 Georgia,serif}
-.star-buy span{padding:12px 23px;border-radius:32px;background:var(--wine);color:#fff;font:600 15px/1.3 Georgia,serif}
-.floral-star:hover .star-buy span{background:#a11545}
-.floral-star:focus-visible{outline:3px solid var(--wine);outline-offset:-4px}
+.floral-star{display:flex;align-items:center;gap:clamp(12px,1.25vw,20px);max-width:580px;margin-top:clamp(20px,2vw,34px);padding-top:clamp(16px,1.45vw,24px);border-top:1px solid #710b2a40;text-decoration:none;text-align:left;color:var(--wine)}
+.star-photo{position:relative;flex:none;width:clamp(70px,6.7vw,106px);aspect-ratio:1;border-radius:50%;background:#fff6ef;overflow:hidden;transform:rotate(12deg)}
+.star-photo img{position:absolute;max-width:none;width:160%;height:160%;left:-77.2%;top:-49.2%;clip-path:inset(36% 6% 12% 65%);mix-blend-mode:multiply}
+.star-info,.star-buy{display:grid;gap:4px}
+.star-label{font:600 clamp(10px,.75vw,12px)/1.4 system-ui;letter-spacing:.13em;text-transform:uppercase}
+.star-info strong{font:400 clamp(24px,2.1vw,34px)/1.1 Georgia,serif}
+.star-detail{font:clamp(14px,1.05vw,17px)/1.35 Georgia,serif}
+.star-buy{margin-left:auto;white-space:nowrap;justify-items:end;font:16px/1.5 Georgia,serif}
+.star-buy b{font:600 clamp(20px,1.65vw,26px)/1.3 Georgia,serif}
+.star-buy small{font:600 11px system-ui;letter-spacing:.06em}
+.star-buy>span{border-bottom:1px solid currentColor}
+.floral-star:hover .star-buy>span{color:#a11545;border-bottom-color:transparent}
+.floral-star:focus-visible{outline:3px solid var(--wine);outline-offset:4px}
+@media(min-width:741px) and (max-width:1000px), (max-width:420px){
+ .floral-star{display:grid;grid-template-columns:auto 1fr;gap:5px 14px}
+ .star-photo{grid-row:1/3;width:72px}
+ .star-buy{display:flex;align-items:center;margin:0;gap:14px;font-size:14px}
+ .star-buy b{font-size:18px}
+ .star-info{gap:2px}
+}
+@media(min-width:741px) and (max-width:900px){
+ .floral-copy{padding:24px 20px}
+ .floral-intro{margin:12px 0 16px}
+ .floral-cta{font-size:15px;padding:10px 20px}
+}
 @media(max-width:740px){
- .floral-star{display:grid;grid-template-columns:32% minmax(0,1fr);gap:10px 12px;padding:18px 4%}
- .floral-star img{width:100%;grid-row:1/3}
- .star-info{gap:5px}.star-label{font-size:10px;letter-spacing:.06em}
- .star-info strong{font-size:clamp(20px,5vw,26px)}.star-detail{font-size:14px}
- .star-buy{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
- .star-buy b{font-size:17px}.star-buy span{font-size:13px;padding:9px 12px}
+ .floral-star{max-width:440px;margin:22px auto 0}
+ .floral-scene{width:100%;max-width:100%}
+}
+@media(max-width:360px){
+ .floral-copy{padding:26px 14px}
+ .star-photo{width:56px}
+ .floral-star{column-gap:9px}
+ .star-detail{font-size:13px}
 }
 </style>
-
