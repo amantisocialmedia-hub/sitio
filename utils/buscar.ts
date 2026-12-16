@@ -43,15 +43,25 @@ export function normalizar(s: unknown): string {
  * descripción. Como los sabores viven en la descripción, en el del encabezado
  * «coco» no encontraba nada ni siquiera escribiéndolo solo.
  */
-export function textoBuscable(p: {
+type ProductoBuscable = {
+  sku?: string
+  features?: string[]
   name?: string
   catalogName?: string
   subtitle?: string
   brand?: string
   category?: string
   description?: string
-}): string {
-  return normalizar([p.name, p.subtitle, p.brand, p.category, p.description, p.catalogName].filter(Boolean).join(' '))
+}
+
+export function textoBuscable(p: ProductoBuscable): string {
+  const codigos = [p.sku, ...(p.features || []).flatMap(f => f.match(/\b\d{8,14}\b/g) || [])]
+  const equivalentes = codigos.map(c => {
+    if (c && /^\d{12}$/.test(c)) return '0' + c
+    if (c && /^0\d{12}$/.test(c)) return c.slice(1)
+    return ''
+  })
+  return normalizar([...codigos, ...equivalentes, p.name, p.subtitle, p.brand, p.category, p.description, p.catalogName].filter(Boolean).join(' '))
 }
 
 /**
@@ -61,10 +71,12 @@ export function textoBuscable(p: {
  * "sin filtro", no "sin resultados".
  */
 export function coincideBusqueda(
-  p: { name?: string; subtitle?: string; brand?: string; description?: string },
+  p: ProductoBuscable,
   consulta: string,
 ): boolean {
-  const palabras = normalizar(consulta).split(/\s+/).filter(Boolean)
+  const q = normalizar(consulta).trim()
+  const compacto = q.replace(/[\s-]/g, '')
+  const palabras = (/^\d{7,14}$/.test(compacto) ? compacto : q).split(/\s+/).filter(Boolean)
   if (!palabras.length) return true
   const texto = textoBuscable(p)
   return palabras.every((w) => texto.includes(w))
