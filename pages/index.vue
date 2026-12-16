@@ -21,9 +21,9 @@ const recentProducts = computed(() => personal.recentProducts.value.filter(paraP
 const seleccion = products.filter(paraPortada)
 const novedades = seleccion.slice(-8).reverse()
 const masVendido = bestsellers().filter(paraPortada)
-const populares = [...seleccion]
-  .sort((a, b) => (b.rating - a.rating) || ((b.hot ? 1 : 0) - (a.hot ? 1 : 0)) || ((b.featured ? 1 : 0) - (a.featured ? 1 : 0)))
-  .slice(0, 12)
+const destacados = ['rosa-loving-joy', 'whisper-micro-heated-purple-716770050205', 'ultra-power-bullet-8', 'ovo-s2']
+const orden = (slug: string) => destacados.includes(slug) ? destacados.indexOf(slug) : destacados.length
+const populares = [...seleccion].sort((a, b) => orden(a.slug) - orden(b.slug) || b.rating - a.rating).slice(0, 4)
 const special = onSale().find(paraPortada)
 // Mosaico "Explora por categoría": las categorías del catálogo MÁS las puertas de entrada
 // transversales. "Oral" no es una categoría de `product.category` —sus productos viven en
