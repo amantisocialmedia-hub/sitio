@@ -1,4 +1,7 @@
 <script setup lang="ts">
+const { getBySlug, peso } = useProducts()
+const estrella = getBySlug('whisper-micro-heated-purple-716770050205')
+
 const collections = [
   { title: 'Novedades', to: '#novedades', image: 'collection-0.jpg', alt: 'Rosa Loving Joy sobre un fondo floral rosa' },
   { title: 'Más por descubrir', to: '#categorias', image: 'collection-1-v3.jpg', alt: 'Bolas Kegel moradas con detalles de lavanda' },
@@ -20,6 +23,18 @@ const collections = [
         <span class="floral-seal">Date<br>un gusto</span>
       </div>
     </section>
+    <NuxtLink v-if="estrella?.featured && !estrella.agotado" class="floral-star" :to="`/tienda/${estrella.slug}`">
+      <img v-if="estrella.images?.[0]" class="floral-product-image" :src="estrella.images[0]" alt="" width="144" height="144">
+      <div class="star-info">
+        <span class="star-label">✦ Producto estrella · {{ estrella.brand }}</span>
+        <strong>Whisper Micro-Heated</strong>
+        <span class="star-detail">Bala vibradora morada con calor y 2 velocidades</span>
+      </div>
+      <div class="star-buy">
+        <b>{{ peso(estrella.price) }} MXN</b>
+        <span>Ver producto →</span>
+      </div>
+    </NuxtLink>
     <div class="floral-benefits" aria-label="Beneficios de compra">
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="m3 6 9-4 9 4v12l-9 4-9-4zM3 6l9 4 9-4M12 10v12M7 4l10 4v5" /></svg>Envío discreto</span>
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 5h12v13H2zM14 10h4l4 4v4h-8M4 9h6" /><circle cx="6" cy="19" r="2" /><circle cx="18" cy="19" r="2" /></svg>Envío gratis desde $1,000</span>
@@ -72,5 +87,24 @@ const collections = [
  .floral-card{max-width:460px;width:100%;margin:auto}.floral-card-title{font-size:25px;top:22px;left:22px;right:22px}
 }
 @media(prefers-reduced-motion:reduce){.floral-card img{transition:none}.floral-card:hover img{transform:none}}
+.floral-star{display:flex;justify-content:center;align-items:center;gap:clamp(20px,4vw,72px);padding:16px 4%;max-width:1600px;margin:auto;color:var(--wine);text-decoration:none;background:linear-gradient(108deg,#f3def1,#fff6ed 54%,#f9d9d8)}
+.floral-star img{width:clamp(120px,12vw,162px);height:auto;mix-blend-mode:multiply}
+.star-info,.star-buy{display:grid;gap:8px}
+.star-label{font:600 12px/1.4 system-ui;letter-spacing:.13em;text-transform:uppercase}
+.star-info strong{font:400 clamp(25px,2.6vw,40px)/1.08 Georgia,serif}
+.star-detail{font:16px/1.4 Georgia,serif}
+.star-buy{text-align:center;white-space:nowrap}
+.star-buy b{font:600 24px/1.2 Georgia,serif}
+.star-buy span{padding:12px 23px;border-radius:32px;background:var(--wine);color:#fff;font:600 15px/1.3 Georgia,serif}
+.floral-star:hover .star-buy span{background:#a11545}
+.floral-star:focus-visible{outline:3px solid var(--wine);outline-offset:-4px}
+@media(max-width:740px){
+ .floral-star{display:grid;grid-template-columns:32% minmax(0,1fr);gap:10px 12px;padding:18px 4%}
+ .floral-star img{width:100%;grid-row:1/3}
+ .star-info{gap:5px}.star-label{font-size:10px;letter-spacing:.06em}
+ .star-info strong{font-size:clamp(20px,5vw,26px)}.star-detail{font-size:14px}
+ .star-buy{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ .star-buy b{font-size:17px}.star-buy span{font-size:13px;padding:9px 12px}
+}
 </style>
 
