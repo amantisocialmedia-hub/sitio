@@ -2,7 +2,7 @@
 const { getBySlug, peso } = useProducts()
 const estrella = getBySlug('whisper-micro-heated-purple-716770050205')
 
-const aros = getBySlug('donut-rings-set-de-3')
+const bellami = getBySlug('bella-pussy-azul')
 
 const collections = [
   { title: 'Novedades', to: '#novedades', image: 'collection-0.jpg', alt: 'Rosa Loving Joy sobre un fondo floral rosa' },
@@ -19,7 +19,7 @@ const collections = [
         <h1 id="floral-title">El arte de<br>consentirte.</h1>
         <p class="floral-intro">Un poco de curiosidad. Mucho por descubrir.</p>
         <NuxtLink to="/tienda" class="floral-cta">Explorar la tienda <span aria-hidden="true">→</span></NuxtLink>
-        <div v-if="(estrella?.featured && !estrella.agotado) || (aros && !aros.agotado)" class="star-pair">
+        <div v-if="(estrella?.featured && !estrella.agotado) || (bellami && !bellami.agotado)" class="star-pair">
           <NuxtLink v-if="estrella?.featured && !estrella.agotado" class="floral-star" :to="`/tienda/${estrella.slug}`">
             <span v-if="estrella.images?.[0]" class="star-photo" aria-hidden="true">
               <img class="floral-product-image" :src="estrella.images[0]" alt="" width="800" height="800">
@@ -34,17 +34,17 @@ const collections = [
               <span>Ver <span aria-hidden="true">→</span></span>
             </span>
           </NuxtLink>
-          <NuxtLink v-if="aros && !aros.agotado" class="floral-star" :to="`/tienda/${aros.slug}`">
-            <span v-if="aros.images?.[1]" class="star-photo rings" aria-hidden="true">
-              <img class="floral-product-image" :src="aros.images[1]" alt="" width="800" height="800">
+          <NuxtLink v-if="bellami && !bellami.agotado" class="floral-star" :to="`/tienda/${bellami.slug}`">
+            <span v-if="bellami.images?.[1]" class="star-photo bellami" aria-hidden="true">
+              <img class="floral-product-image" :src="bellami.images[1]" alt="" width="800" height="800">
             </span>
             <span class="star-info">
               <span class="star-label">Para él</span>
-              <strong>{{ aros.name }}</strong>
-              <span class="star-detail">3 anillos elásticos</span>
+              <strong>{{ bellami.name }}</strong>
+              <span class="star-detail">Masturbador suave</span>
             </span>
             <span class="star-buy">
-              <b>{{ peso(aros.price) }} <small>MXN</small></b>
+              <b>{{ peso(bellami.price) }} <small>MXN</small></b>
               <span>Ver <span aria-hidden="true">→</span></span>
             </span>
           </NuxtLink>
@@ -111,11 +111,11 @@ const collections = [
 .floral-star+.floral-star{border-left:1px solid #710b2a40;padding-left:clamp(12px,1.5vw,24px)}
 .star-photo{grid-row:1/3;position:relative;width:clamp(62px,5.5vw,88px);aspect-ratio:1;border-radius:50%;background:#fff6ef;overflow:hidden;transform:rotate(12deg)}
 .star-photo img{position:absolute;max-width:none;width:160%;height:160%;left:-77.2%;top:-49.2%;clip-path:inset(36% 6% 12% 65%);mix-blend-mode:multiply}
-.star-photo.rings{transform:none;background:#fff5e9}
-.star-photo.rings img{width:145%;height:145%;left:-55%;top:-26%;clip-path:inset(0 0 0 50%);mask-image:linear-gradient(to right,transparent 50%,black 54%,black 94%,transparent)}
+.star-photo.bellami{transform:none;background:#fff5e9}
+.star-photo.bellami img{width:135%;height:135%;left:-12%;top:-25%;clip-path:none;object-fit:cover}
 .star-info{display:grid;gap:3px}
 .star-label{font:600 11px/1.35 system-ui;letter-spacing:.14em;text-transform:uppercase}
-.star-info strong{font:400 clamp(20px,1.65vw,27px)/1.1 Georgia,serif}
+.star-info strong{font:400 clamp(18px,1.49vw,25px)/1.1 Georgia,serif}
 .star-detail{font:14px/1.35 Georgia,serif}
 .star-buy{display:flex;align-items:baseline;gap:10px;white-space:nowrap;font:14px/1.4 Georgia,serif}
 .star-buy b{font:600 clamp(17px,1.25vw,21px)/1.3 Georgia,serif}
@@ -128,7 +128,7 @@ const collections = [
  .floral-star+.floral-star{padding:0}
  .star-buy{margin-top:auto}
  .star-photo{width:58px}
- .star-info strong{font-size:20px}
+ .star-info strong{font-size:19px}
 }
 @media(min-width:741px) and (max-width:1100px){
  .floral-copy{padding:24px 20px}
@@ -142,7 +142,7 @@ const collections = [
  .floral-scene{width:100%}
 }
 @media(max-width:370px){
- .star-info strong{font-size:18px}
+ .star-info strong{font-size:16px}
  .star-detail{font-size:13px}
  .star-buy{gap:6px}
 }
