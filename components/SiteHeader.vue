@@ -1,6 +1,7 @@
 <script setup lang="ts">
 const route = useRoute()
 const isFloralHome = computed(() => route.path === '/')
+const nombreMenu = (nombre: string) => isFloralHome.value ? tituloPortada(nombre) : nombre
 const cart = useCartStore()
 const wishlist = useWishlistStore()
 const router = useRouter()
@@ -157,10 +158,10 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
 
       <ul class="menu">
         <li v-for="m in mega" :key="m.label">
-          <NuxtLink :to="m.to">{{ m.label }}</NuxtLink>
+          <NuxtLink :to="m.to">{{ nombreMenu(m.label) }}</NuxtLink>
           <div v-if="m.items.length" class="dropdown">
             <NuxtLink v-for="it in m.items" :key="it" :to="itemHref(m, it)">
-              {{ it }}<span class="chev">›</span>
+              {{ nombreMenu(it) }}<span class="chev">›</span>
             </NuxtLink>
           </div>
         </li>
@@ -251,11 +252,11 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
     <nav class="panel">
       <div v-for="m in mega" :key="m.label" class="drawer-group">
         <details v-if="m.items.length">
-          <summary>{{ m.label }}</summary>
-          <NuxtLink :to="m.to" class="sub" @click="drawerOpen = false">Ver todo {{ m.label }}</NuxtLink>
-          <NuxtLink v-for="it in m.items" :key="it" :to="itemHref(m, it)" class="sub" @click="drawerOpen = false">{{ it }}</NuxtLink>
+          <summary>{{ nombreMenu(m.label) }}</summary>
+          <NuxtLink :to="m.to" class="sub" @click="drawerOpen = false">Ver todo {{ nombreMenu(m.label) }}</NuxtLink>
+          <NuxtLink v-for="it in m.items" :key="it" :to="itemHref(m, it)" class="sub" @click="drawerOpen = false">{{ nombreMenu(it) }}</NuxtLink>
         </details>
-        <NuxtLink v-else :to="m.to" @click="drawerOpen = false">{{ m.label }}</NuxtLink>
+        <NuxtLink v-else :to="m.to" @click="drawerOpen = false">{{ nombreMenu(m.label) }}</NuxtLink>
       </div>
       <NuxtLink to="/cuenta" @click="drawerOpen = false">{{ user ? 'Mi cuenta' : 'Entrar' }}</NuxtLink>
       <NuxtLink to="/favoritos" @click="drawerOpen = false">Favoritos <ClientOnly>({{ wishlist.count }})</ClientOnly></NuxtLink>
