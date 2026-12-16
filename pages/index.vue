@@ -3,26 +3,34 @@ import kitsData from '~/data/kits.json'
 const { products, categories, bestsellers, onSale, peso, categoryName } = useProducts()
 const kits = kitsData.kits.slice(0, 2)
 // Personalización: recomendaciones del quiz + vistos recientemente (cliente).
-const { recommendations, recentProducts } = usePersonalization()
-// Novedades: los últimos productos dados de alta, el más reciente primero. Antes era
-// `featured().slice(0, 8)`, que no es "lo nuevo" sino los primeros 8 destacados en orden
-// de archivo — o sea, catálogo de junio: lo que se subía después nunca llegaba al rail
-// (lo reportó César el 14-sep-2026). El orden de data/products.json ES el orden de alta
-// (cada alta agrega al final, verificado en el historial), así que el final del arreglo es
-// lo más nuevo. Si algún día se reordena ese JSON, este rail deja de decir la verdad.
-const novedades = [...products].slice(-8).reverse()
-const masVendido = bestsellers()
-// Más populares: mejor calificados (con desempate por hot/featured) para el carrusel de fotos.
-const populares = [...products]
+const personal = usePersonalization()
+// Selección visual exclusiva de la portada. La tienda conserva el catálogo completo.
+const modelosPortada = new Set([
+  'rosa-loving-joy', 'ovo-s2', 'ultra-power-bullet-8', 'tamina-majestic',
+  'venus-butterfly', 'invincible-pink', 'invincible-black', 'lipstick-recharge-nude',
+  'lipstick-wireless-purple', 'donut-rings-set-de-3', 'duo-vibrating-super-ring',
+  'lubricantes-sunny', 'lociones-masaje-sunny', 'sterling-silver-bullet',
+  'power-play-dual-silver-bullets', 'vibrating-super-ring', 'sun-ring',
+])
+function paraPortada(p: (typeof products)[number]) {
+  return !p.agotado && (modelosPortada.has(p.slug) ||
+    /^(ovo-[rsw]\d-|whisper-micro-|wet-|1-fl-oz-wet-|slick-prosecco-|wand-massager-purple-|sh-6x-forbiddenapple-)/.test(p.slug))
+}
+const recommendations = computed(() => personal.recommendations.value.filter(paraPortada))
+const recentProducts = computed(() => personal.recentProducts.value.filter(paraPortada))
+const seleccion = products.filter(paraPortada)
+const novedades = seleccion.slice(-8).reverse()
+const masVendido = bestsellers().filter(paraPortada)
+const populares = [...seleccion]
   .sort((a, b) => (b.rating - a.rating) || ((b.hot ? 1 : 0) - (a.hot ? 1 : 0)) || ((b.featured ? 1 : 0) - (a.featured ? 1 : 0)))
   .slice(0, 12)
-const special = onSale()[0]
+const special = onSale().find(paraPortada)
 // Mosaico "Explora por categoría": las categorías del catálogo MÁS las puertas de entrada
 // transversales. "Oral" no es una categoría de `product.category` —sus productos viven en
 // lubricantes y en parejas— pero el cliente la quiere visible aquí (César, 14-sep-2026), así
 // que se pinta como una tesela igual y enlaza a la subcategoría (/tienda?sub=oral).
 const circleCats = [
-  ...categories.map(c => ({ slug: c.slug, name: c.name, emoji: c.emoji, to: `/tienda?cat=${c.slug}` })),
+  ...categories.map(c => ({ slug: c.slug, name: tituloPortada(c.name), emoji: c.emoji, to: `/tienda?cat=${c.slug}` })),
   { slug: 'oral', name: 'Oral', emoji: '👄', to: '/tienda?sub=oral' },
 ]
 
@@ -103,7 +111,7 @@ useSeoMeta({
   <!-- mosaic -->
   <section class="section" style="padding-top:40px">
     <div class="wrap">
-      <div class="sec-head" v-reveal><h2>Sex toys más populares</h2><NuxtLink to="/tienda" class="link-all">Ver todos</NuxtLink></div>
+      <div class="sec-head" v-reveal><h2>Favoritos de Amanti</h2><NuxtLink to="/tienda" class="link-all">Ver todos</NuxtLink></div>
       <div class="poprail">
         <NuxtLink v-for="(p, i) in populares" :key="p.slug" :to="`/tienda/${p.slug}`" class="popcard" :style="{ background: p.bg }" v-reveal :data-reveal-index="i % 8">
           <template v-if="p.images?.length">

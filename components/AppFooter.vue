@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const route = useRoute()
 // El campo de suscripción era un mailto: abría el correo del visitante y el
 // dato no llegaba a ningún lado. Ahora es el formulario de GHL, que es de donde
 // César dispara los flujos de correo (ver components/NewsletterForm.vue).
@@ -21,8 +22,8 @@
           <h3>Juguetes Sexuales</h3>
           <ul>
             <li><NuxtLink to="/tienda?cat=vibradores">Vibradores</NuxtLink></li>
-            <li><NuxtLink to="/tienda?cat=masturbadores">Masturbadores</NuxtLink></li>
-            <li><NuxtLink to="/tienda?cat=dildos">Dildos</NuxtLink></li>
+            <li><NuxtLink to="/tienda?cat=masturbadores">{{ route.path === '/' ? tituloPortada('Masturbadores') : 'Masturbadores' }}</NuxtLink></li>
+            <li><NuxtLink to="/tienda?cat=dildos">{{ route.path === '/' ? tituloPortada('Dildos') : 'Dildos' }}</NuxtLink></li>
             <li><NuxtLink to="/tienda?cat=anal">Anales</NuxtLink></li>
             <li><NuxtLink to="/tienda?cat=bdsm">BDSM</NuxtLink></li>
             <li><NuxtLink to="/tienda?cat=parejas">Parejas</NuxtLink></li>
