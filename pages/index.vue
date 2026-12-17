@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import kitsData from '~/data/kits.json'
-const { products, categories, bestsellers, onSale, peso, categoryName } = useProducts()
+const { products, categories, bestsellers, onSale, peso } = useProducts()
 const kits = kitsData.kits.slice(0, 2)
 // Personalización: recomendaciones del quiz + vistos recientemente (cliente).
 const personal = usePersonalization()
@@ -21,9 +21,9 @@ const recentProducts = computed(() => personal.recentProducts.value.filter(paraP
 const seleccion = products.filter(paraPortada)
 const novedades = seleccion.slice(-8).reverse()
 const masVendido = bestsellers().filter(paraPortada)
-const populares = [...seleccion]
-  .sort((a, b) => (b.rating - a.rating) || ((b.hot ? 1 : 0) - (a.hot ? 1 : 0)) || ((b.featured ? 1 : 0) - (a.featured ? 1 : 0)))
-  .slice(0, 12)
+const destacados = ['rosa-loving-joy', 'whisper-micro-heated-purple-716770050205', 'ultra-power-bullet-8', 'ovo-s2']
+const orden = (slug: string) => destacados.includes(slug) ? destacados.indexOf(slug) : destacados.length
+const populares = [...seleccion].sort((a, b) => orden(a.slug) - orden(b.slug) || b.rating - a.rating).slice(0, 4)
 const special = onSale().find(paraPortada)
 // Mosaico "Explora por categoría": las categorías del catálogo MÁS las puertas de entrada
 // transversales. "Oral" no es una categoría de `product.category` —sus productos viven en
@@ -111,21 +111,14 @@ useSeoMeta({
   <!-- mosaic -->
   <section class="section" style="padding-top:40px">
     <div class="wrap">
-      <div class="sec-head" v-reveal><h2>Favoritos de Amanti</h2><NuxtLink to="/tienda" class="link-all">Ver todos</NuxtLink></div>
-      <div class="poprail">
-        <NuxtLink v-for="(p, i) in populares" :key="p.slug" :to="`/tienda/${p.slug}`" class="popcard" :style="{ background: p.bg }" v-reveal :data-reveal-index="i % 8">
-          <template v-if="p.images?.length">
-            <NuxtImg :src="p.images[0]" :alt="p.name" class="popcard-img" format="webp" width="420" height="540" sizes="(max-width:560px) 78vw, 270px" loading="lazy" />
-            <NuxtImg v-if="p.images.length > 1" :src="p.images[1]" :alt="p.name" class="popcard-img popcard-img2" format="webp" width="420" height="540" sizes="(max-width:560px) 78vw, 270px" loading="lazy" />
-          </template>
-          <span v-else class="popcard-emo">{{ p.emoji }}</span>
-          <div class="popcard-ov">
-            <span class="popcard-cat">{{ categoryName(p.category) }}</span>
-            <h3>{{ p.name }}</h3>
-            <div class="popcard-foot"><span class="popcard-price">{{ peso(p.price) }}</span><span class="popcard-cta">Ver →</span></div>
-          </div>
-        </NuxtLink>
+      <div class="bloom-heading" v-reveal>
+        <span>✦　Selección Amanti　✦</span>
+        <h2>Encuentra tu <em>favorito</em></h2>
       </div>
+      <div class="grid bloom-grid">
+        <ProductCard v-for="(p, i) in populares" :key="p.slug" :product="p" v-reveal :data-reveal-index="i" />
+      </div>
+      <div class="bloom-all"><NuxtLink to="/tienda" class="link-all">Ver todos →</NuxtLink></div>
     </div>
   </section>
 
@@ -134,7 +127,7 @@ useSeoMeta({
     <section v-if="recommendations.length" class="section" style="padding-top:0">
       <div class="wrap">
         <div class="sec-head" v-reveal><h2>Elegidos para ti ✨</h2><NuxtLink to="/quiz" class="link-all">Rehacer el quiz</NuxtLink></div>
-        <div class="rail">
+        <div class="rail bloom-rail">
           <ProductCard v-for="(p, i) in recommendations" :key="p.slug" :product="p" v-reveal :data-reveal-index="i % 8" />
         </div>
       </div>
@@ -197,7 +190,7 @@ useSeoMeta({
   <section id="novedades" class="section" style="padding-top:0;scroll-margin-top:110px">
     <div class="wrap">
       <div class="sec-head" v-reveal><h2>Novedades</h2><NuxtLink to="/tienda" class="link-all">Ver todos</NuxtLink></div>
-      <div class="rail">
+      <div class="rail bloom-rail">
         <ProductCard v-for="(p, i) in novedades" :key="p.slug" :product="p" :is-new="true" v-reveal :data-reveal-index="i" />
       </div>
     </div>
@@ -221,7 +214,7 @@ useSeoMeta({
   <section class="section" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head" v-reveal><h2>Lo más vendido</h2><NuxtLink to="/tienda" class="link-all">Ver todos</NuxtLink></div>
-      <div class="rail">
+      <div class="rail bloom-rail">
         <ProductCard v-for="(p, i) in masVendido" :key="p.slug" :product="p" v-reveal :data-reveal-index="i" />
       </div>
     </div>
@@ -249,7 +242,7 @@ useSeoMeta({
     <section v-if="recentProducts.length" class="section" style="padding-top:0">
       <div class="wrap">
         <div class="sec-head" v-reveal><h2>Vistos recientemente</h2></div>
-        <div class="rail">
+        <div class="rail bloom-rail">
           <ProductCard v-for="(p, i) in recentProducts" :key="p.slug" :product="p" v-reveal :data-reveal-index="i % 8" />
         </div>
       </div>
@@ -301,3 +294,11 @@ useSeoMeta({
     </div>
   </section>
 </template>
+
+<style scoped>
+.bloom-heading{text-align:center;margin:0 0 30px}
+.bloom-heading span{font:600 11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#ac4756}
+.bloom-heading h2{color:#70112f;font:400 clamp(30px,5vw,58px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:9px 0;text-transform:none}
+.bloom-heading em{color:#b92e4d}
+.bloom-all{text-align:center;margin-top:20px}
+</style>

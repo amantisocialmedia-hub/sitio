@@ -252,7 +252,7 @@ const bannerProducts = computed(() => {
           </select>
         </div>
 
-        <div v-if="filtered.length" class="grid">
+        <div v-if="filtered.length" class="grid bloom-grid">
           <ProductCard v-for="(p, i) in filtered" :key="p.slug" :product="p" :priority="i < 4" v-reveal :data-reveal-index="i % 8" />
         </div>
         <div v-else class="emptybox">

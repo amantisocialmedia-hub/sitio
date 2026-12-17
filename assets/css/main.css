@@ -1156,3 +1156,14 @@ body.sticky-on{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
   .nav-right{gap:6px}
 }
 @media(hover:none){ .cb-thumb:hover{transform:none} }        /* sin hover pegado en táctil */
+
+.grid.bloom-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.rail.bloom-rail .pcard{height:auto;flex:0 0 calc((100% - 54px)/4)}
+@media(max-width:860px){
+  .grid.bloom-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .rail.bloom-rail{gap:12px}
+  .rail.bloom-rail .pcard{flex-basis:calc((100% - 12px)/2)}
+}
+@media(max-width:380px){.grid.bloom-grid{gap:8px}}
+
+html.discreet .bloom .detail{filter:blur(6px)}
