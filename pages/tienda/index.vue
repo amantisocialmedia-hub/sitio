@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import editorial from '~/data/editorialSeo.json'
+import { categoryPath } from '~/utils/seoPaths'
+
 const route = useRoute()
 const { products, categories, peso, subcatBySlug, bySubcategory } = useProducts()
 
@@ -120,10 +123,29 @@ const blurb = computed(() => {
   return 'Descubre el universo del placer en AMANTI: vibradores, juguetes para parejas, lubricantes y más. Calidad, discreción y mucha variedad — sin tabúes.'
 })
 
-// SEO por-página (reactivo a los filtros). El canonical lo pone app.vue vía route.path.
+const pages: Record<string, { title: string; description: string; guide: string }> = editorial.categories
+const collection = computed(() => {
+  if (q.value || selectedSub.value || selectedCats.value.length !== 1) return
+  const slug = selectedCats.value[0]
+  if (Object.hasOwn(pages, slug)) return pages[slug]
+})
+const guide = computed(() => {
+  const slug = collection.value?.guide
+  return slug && Object.hasOwn(editorial.articles, slug)
+    ? { slug, title: editorial.articles[slug as keyof typeof editorial.articles].title }
+    : null
+})
+const shopTitle = computed(() => {
+  const generic = !q.value && !selectedSub.value && !selectedCats.value.length
+  return (collection.value?.title || (generic ? 'Juguetes sexuales y bienestar íntimo en México' : title.value)) + ' — AMANTI'
+})
+const summary = computed(() => collection.value?.description || blurb.value)
 useSeoMeta({
-  title: () => `${title.value} — AMANTI`,
-  description: () => blurb.value,
+  title: () => shopTitle.value,
+  description: () => summary.value,
+  ogTitle: () => shopTitle.value,
+  ogDescription: () => summary.value,
+  ogType: 'website',
 })
 
 function toggleCat(slug: string) {
@@ -168,14 +190,14 @@ const bannerProducts = computed(() => {
          escondidas tras "Filtrar" en móvil → al entrar no se veían las secciones (reporte de
          Raúl, jul-2026). Tocar una filtra al instante y vuelve arriba (ver watcher). -->
     <nav class="catrow" aria-label="Categorías">
-      <button class="catchip" :class="{ on: !selectedCats.length && !selectedSub && !quick && !onlyAmanti }" @click="pickCat('')">✨ Todas</button>
-      <button
+      <NuxtLink to="/tienda" class="catchip" :class="{ on: !selectedCats.length && !selectedSub && !quick && !onlyAmanti }" @click="pickCat('')">✨ Todas</NuxtLink>
+      <NuxtLink :to="categoryPath(c.slug)"
         v-for="c in categories" :key="c.slug" class="catchip"
         :class="{ on: selectedCats.length === 1 && selectedCats[0] === c.slug }"
         @click="pickCat(c.slug)"
       >
         <span class="catchip-emo" aria-hidden="true">{{ c.emoji }}</span>{{ c.name }}
-      </button>
+      </NuxtLink>
     </nav>
 
     <section class="collbanner" v-reveal>
@@ -264,11 +286,15 @@ const bannerProducts = computed(() => {
       </div>
     </div>
 
+    <p v-if="guide" class="collection-guide">
+      <NuxtLink :to="'/blog/' + guide.slug">Guía de Amanti · {{ guide.title }} →</NuxtLink>
+    </p>
+
     <!-- mini-FAQ de la tienda (confianza + SEO, sin muro de texto) -->
     <section class="section" style="padding:30px 0 6px">
       <div class="faq" style="max-width:820px;margin:0 auto">
         <details><summary>¿El envío es discreto?</summary><p>Sí. Tu pedido llega en caja sin marca, con remitente genérico y un cargo neutral en tu estado de cuenta. Nadie sabrá qué contiene.</p></details>
-        <details><summary>¿Qué materiales usan los juguetes?</summary><p>Materiales body-safe (silicona hipoalergénica y ABS de grado médico). Revisa la ficha de cada producto para el detalle.</p></details>
+        <details><summary>¿Qué materiales usan los juguetes?</summary><p>Los materiales varían según el modelo. Consulta la ficha de cada producto para conocer su composición y la <NuxtLink to="/blog/limpieza-y-cuidado">guía de limpieza y cuidado</NuxtLink> para saber cómo conservarlo.</p></details>
         <details><summary>Es mi primera vez, ¿cuál me recomiendan?</summary><p>Haz nuestro <NuxtLink to="/quiz" style="color:var(--magenta);text-decoration:underline">quiz de 4 preguntas</NuxtLink> y te recomendamos tu match ideal, o escríbenos por WhatsApp sin pena.</p></details>
       </div>
     </section>
@@ -276,6 +302,8 @@ const bannerProducts = computed(() => {
 </template>
 
 <style scoped>
+.collection-guide { text-align: center; margin: 24px auto 0; max-width: 820px; line-height: 1.6; }
+.collection-guide a { color: var(--purple, #5E1B33); text-decoration: underline; text-underline-offset: 4px; }
 /* Fila de categorías siempre visible (chips con scroll horizontal en móvil). */
 .catrow {
   display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 12px; margin: 0 0 4px;
