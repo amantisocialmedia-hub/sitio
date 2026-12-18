@@ -50,18 +50,18 @@ const selection = [
 .kicker{display:flex;align-items:center;gap:12px;font:600 11px/1.3 Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase}
 .kicker:before{content:'';width:30px;height:1px;background:currentColor}
 .copy h1,.title-row h2{font:400 clamp(56px,5.8vw,82px)/.97 Georgia,serif;letter-spacing:-.05em;color:inherit;text-transform:none;margin:17px 0}
-.boutique em{font-family:Georgia,serif;font-style:italic;color:#ab2046}
+.boutique em{margin-left:.05em;font-family:Georgia,serif;font-style:italic;color:#ab2046}
 .copy p{font:400 clamp(15px,1.32vw,19px)/1.45 Georgia,serif;margin:0 0 22px;color:inherit}
 .shop{display:inline-flex;gap:24px;align-items:center;padding:0 24px;min-height:48px;color:white;background:var(--wine);border-radius:40px;font:600 15px Arial,sans-serif;text-decoration:none}
 .shop span{font:23px Georgia,serif}
 .shop:hover{background:#a52046}
-.scene{position:absolute;inset:0 0 0 auto;height:100%;aspect-ratio:708/542;max-width:55%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 19%)}
+.scene{position:absolute;inset:0 0 0 auto;height:100%;aspect-ratio:708/542;max-width:55%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 7%)}
 .scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 :global(html.discreet) .floral-product-image{filter:blur(12px)}
 .edit{margin:clamp(32px,3.5vw,52px) 0}
 .title-row,.floral-benefits,.advice{display:flex;align-items:center;justify-content:space-between}
 .title-row{margin-bottom:22px;gap:8px}
-.title-row h2{font-size:clamp(32px,3.3vw,48px);margin:0;line-height:1.1}
+.title-row h2{font-size:clamp(32px,3.1vw,45px);margin:0;line-height:1.1}
 .title-row a,.quiz-link,.floral-benefits a{color:inherit;text-decoration:none;font:500 15px/1.4 Arial,sans-serif}
 .title-row a,.quiz-link strong{white-space:nowrap;border-bottom:1px solid currentColor;padding-bottom:3px}
 .lineup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,22px)}
@@ -94,7 +94,7 @@ const selection = [
  .kicker{justify-content:center;font-size:9px}
  .kicker:before{display:none}
  .shop{min-height:44px;font-size:14px;gap:16px}
- .scene{position:relative;inset:auto;border-radius:0;height:auto;width:100%;max-width:none;aspect-ratio:1.45;margin-top:0;mask-image:linear-gradient(transparent,#000 15%)}
+ .scene{position:relative;inset:auto;border-radius:0;height:auto;width:100%;max-width:none;aspect-ratio:708/542;margin-top:12px;mask-image:linear-gradient(transparent,#000 5%)}
  .scene img{object-fit:cover;object-position:50% 48%}
  .title-row{margin-bottom:14px}
  .title-row h2{font-size:clamp(24px,6.8vw,34px)}

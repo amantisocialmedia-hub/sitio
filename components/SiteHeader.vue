@@ -159,7 +159,7 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
 <template>
   <div v-if="isFloralHome && CAMPANA.activa" class="floral-announcement">{{ CAMPANA_PCT }}% de descuento · Tu precio ya lo incluye</div>
   <div v-else class="strip0"></div>
-  <header class="nav" :class="{ 'nav--hidden': navHidden, 'nav--floral': isFloralHome }">
+  <header class="nav" :class="{ 'nav--hidden': navHidden && !searchOpen, 'nav--floral': isFloralHome }">
     <div class="nav-in">
       <NuxtLink to="/" class="logo" aria-label="AMANTI — Inicio">
         <span class="logo-iso" aria-hidden="true"></span>
@@ -239,7 +239,7 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
     <button class="x" @click="showDiscreta = false" aria-label="Cerrar">✕</button>
   </div>
 
-  <div id="search-panel" v-show="!isFloralHome || searchOpen" class="searchrow" @keydown.esc="searchOpen = false">
+  <div id="search-panel" v-show="!isFloralHome || searchOpen" class="searchrow" :class="{ 'boutique-search': isFloralHome }" @keydown.esc="searchOpen = false">
     <div class="wrap search-with-links">
       <div class="searchbox" :class="{ open: showResults }">
         <input ref="searchInput" v-model="q" placeholder="Búsqueda Rápida" aria-label="Buscar productos"
@@ -289,7 +289,9 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
 .nav.nav--floral{background:#fffaf5!important}
 .nav--floral .nav-in{max-width:calc(1260px + 8vw);padding-inline:4vw;height:76px;min-height:0;padding-block:0}
 .boutique-menu>li>a{font:500 15px Arial,sans-serif;text-transform:none;letter-spacing:.01em;padding:12px}
-.nav--floral .home-search{display:inline-flex;align-items:center;justify-content:center}
+.boutique-search{position:sticky;top:76px;background:#fffaf5;z-index:99;padding:8px 0 14px}
+@media(max-width:700px){.boutique-search{top:62px}}
+.nav--floral .home-search{background:transparent;border:0;cursor:pointer;padding:0;min-width:26px;min-height:36px;display:inline-flex;align-items:center;justify-content:center}
 @media(max-width:700px){
  .nav--floral .nav-in{height:62px}
  .nav--floral .nav-right{gap:8px}
