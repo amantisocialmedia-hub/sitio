@@ -1,129 +1,108 @@
 <script setup lang="ts">
-const { getBySlug, peso } = useProducts()
-const estrella = getBySlug('whisper-micro-heated-purple-716770050205')
-
-const collections = [
-  { title: 'Novedades', to: '#novedades', image: 'collection-0.jpg', alt: 'Rosa Loving Joy sobre un fondo floral rosa' },
-  { title: 'Más por descubrir', to: '#categorias', image: 'collection-1-v3.jpg', alt: 'Bolas Kegel moradas con detalles de lavanda' },
-  { title: 'Toda la colección', to: '/tienda', image: 'collection-2-v3.jpg', alt: 'Rosa en tonos durazno' },
-]
+const { getBySlug } = useProducts()
+const selection = [
+  'whisper-micro-heated-purple-716770050205', 'rosa-loving-joy',
+  'ovo-s2', 'ultra-power-bullet-8', 'lipstick-recharge-nude', 'tamina-majestic',
+].flatMap(slug => {
+  const item = getBySlug(slug)
+  return item && !item.agotado && item.price > 0 ? [item] : []
+}).slice(0, 4)
 </script>
 
 <template>
-  <div class="floral-home">
-    <section class="floral-hero" aria-labelledby="floral-title">
-      <div class="floral-copy">
-        <p class="floral-eyebrow">UN MOMENTO SOLO PARA TI</p>
-        <h1 id="floral-title">El arte de<br>consentirte.</h1>
-        <p class="floral-intro">Un poco de curiosidad. Mucho por descubrir.</p>
-        <NuxtLink to="/tienda" class="floral-cta">Explorar la tienda <span aria-hidden="true">→</span></NuxtLink>
-        <NuxtLink v-if="estrella?.featured && !estrella.agotado" class="floral-star" :to="`/tienda/${estrella.slug}`">
-          <span v-if="estrella.images?.[0]" class="star-photo" aria-hidden="true">
-            <img class="floral-product-image" :src="estrella.images[0]" alt="" width="800" height="800">
-          </span>
-          <span class="star-info">
-            <span class="star-label">✦ Selección Amanti</span>
-            <strong>{{ estrella.name.split(' – ')[0] }}</strong>
-            <span class="star-detail">Un toque de calor a dos velocidades</span>
-          </span>
-          <span class="star-buy">
-            <b>{{ peso(estrella.price) }} <small>MXN</small></b>
-            <span>Ver producto <span aria-hidden="true">→</span></span>
-          </span>
-        </NuxtLink>
+  <div class="boutique">
+    <section class="cover" aria-labelledby="cover-title">
+      <div class="copy">
+        <span class="kicker">Un momento solo para ti</span>
+        <h1 id="cover-title">El arte de<br><em>consentirte.</em></h1>
+        <p>Un poco de curiosidad. Mucho por descubrir.</p>
+        <NuxtLink class="shop" to="/tienda">Explorar la tienda <span aria-hidden="true">→</span></NuxtLink>
       </div>
-      <div class="floral-scene">
+      <div class="scene">
         <img class="floral-product-image" src="/home/floral/hero-floral.jpg" alt="Rosa Loving Joy, Pulso Turquesa y OVO S2 entre flores y listones color vino" width="708" height="542" fetchpriority="high">
       </div>
     </section>
-    <div class="floral-benefits" aria-label="Beneficios de compra">
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="m3 6 9-4 9 4v12l-9 4-9-4zM3 6l9 4 9-4M12 10v12M7 4l10 4v5" /></svg>Envío discreto</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 5h12v13H2zM14 10h4l4 4v4h-8M4 9h6" /><circle cx="6" cy="19" r="2" /><circle cx="18" cy="19" r="2" /></svg>Envío gratis desde $1,000</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="m12 2 9 4v7c0 5-9 9-9 9s-9-4-9-9V6zM7 12l3 3 7-7" /></svg>Pago seguro</span>
-    </div>
-    <StarterGuide compact />
-    <section class="floral-collections" aria-labelledby="floral-collections-title">
-      <h2 id="floral-collections-title">Encuentra tu próximo favorito</h2>
-      <div class="floral-cards">
-        <NuxtLink v-for="card in collections" :key="card.title" :to="card.to" class="floral-card">
-          <img class="floral-product-image" :src="`/home/floral/${card.image}`" :alt="card.alt" width="718" height="691" loading="lazy">
-          <span class="floral-card-title">{{ card.title }}<span aria-hidden="true">→</span></span>
-        </NuxtLink>
+    <StarterGuide compact class="first-time" />
+    <section v-if="selection.length" class="edit" aria-labelledby="edit-title">
+      <div class="title-row">
+        <h2 id="edit-title">Selección <em>Amanti</em></h2>
+        <NuxtLink to="/tienda">Ver todo →</NuxtLink>
+      </div>
+      <div class="lineup">
+        <ProductCard v-for="item in selection" :key="item.slug" :product="item" />
       </div>
     </section>
+    <div class="advice">
+      <NuxtLink class="quiz-link" to="/quiz">¿Qué va contigo? <strong>Haz el quiz →</strong></NuxtLink>
+    </div>
+    <div class="floral-benefits" aria-label="Beneficios de compra">
+      <NuxtLink to="/envios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="m3 6 9-4 9 4v12l-9 4-9-4zM3 6l9 4 9-4M12 10v12M7 4l10 4v5" /></svg>Envío discreto</NuxtLink>
+      <NuxtLink to="/envios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 5h12v13H2zM14 10h4l4 4v4h-8M4 9h6" /><circle cx="6" cy="19" r="2" /><circle cx="18" cy="19" r="2" /></svg>Envío gratis desde $1,000</NuxtLink>
+      <NuxtLink to="/pagos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="m12 2 9 4v7c0 5-9 9-9 9s-9-4-9-9V6zM7 12l3 3 7-7" /></svg>Pago seguro</NuxtLink>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.floral-home{--wine:#710b2a;background:#fff8f0;color:var(--wine)}
-.floral-hero{display:grid;grid-template-columns:1fr 1fr;max-width:1600px;margin:auto;background:linear-gradient(115deg,#f6e4f3 0%,#ffe5dc 23%,#f7d0c3 49%);overflow:hidden}
-.floral-copy{align-self:center;padding:clamp(24px,3vw,48px) clamp(24px,4vw,68px);position:relative;z-index:1}
-.floral-eyebrow{font-size:clamp(10px,1vw,15px);letter-spacing:.24em;margin:0 0 1.1vw}
-.floral-copy h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(44px,5.65vw,90px);font-weight:400;letter-spacing:-.045em;line-height:1.03;margin:0;text-transform:none;color:var(--wine)}
-.floral-intro{font-size:clamp(15px,1.6vw,23px);font-style:italic;line-height:1.5;margin:1.2vw 0 1.6vw;max-width:30em}
-.floral-cta{display:inline-flex;align-items:center;gap:26px;background:var(--wine);color:#fff8f0;padding:13px 26px;border-radius:50px;font-size:clamp(16px,1.5vw,22px);text-decoration:none}
-.floral-cta:hover{background:#511026}
-.floral-scene{position:relative;min-width:0;align-self:stretch;min-height:min(38vw,612px)}
-.floral-scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-
-.floral-benefits{display:flex;justify-content:center;gap:0;max-width:1400px;margin:auto;padding:24px 18px}
-.floral-benefits>span{display:flex;align-items:center;justify-content:center;gap:16px;padding:0 34px;font-size:clamp(14px,1.5vw,20px)}
-.floral-benefits>span+span{border-left:1px solid #dfb9aa}
-.floral-benefits svg{width:32px;height:32px;flex:none}
-.floral-collections{max-width:1500px;padding:16px 28px 40px;margin:auto}
-.floral-collections h2{font:400 clamp(27px,3vw,43px)/1.2 Georgia,serif;text-align:center;margin:0 0 28px;color:var(--wine);text-transform:none}
-.floral-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.floral-card{position:relative;display:block;overflow:hidden;color:var(--wine);text-decoration:none;background:#f5dcd4}
-.floral-card img{display:block;width:100%;height:auto;transition:transform .3s ease}
-.floral-card-title{position:absolute;top:22px;left:22px;right:22px;display:flex;justify-content:space-between;gap:8px;font:400 clamp(16px,1.8vw,27px)/1.3 Georgia,serif}
-.floral-card:hover img{transform:scale(1.025)}
-.floral-card:last-child img{transform-origin:bottom left;transform:scale(2.28)}
-.floral-card:last-child:hover img{transform:scale(2.32)}
-.floral-card:focus-visible,.floral-cta:focus-visible{outline:3px solid #710b2a;outline-offset:5px}
+.boutique{--wine:#710b2a;color:var(--wine);background:#fffaf5;padding:0 max(4vw,calc((100% - 1260px)/2)) 16px}
+.cover{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(335px,31vw,425px);background:linear-gradient(108deg,#f8e2ef 0%,#ffdfd4 37%,#f5bda9 80%);overflow:hidden;border-radius:24px}
+.copy{padding:32px 0 32px 6%;width:49%;z-index:1}
+.kicker{display:flex;align-items:center;gap:12px;font:600 11px/1.3 Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase}
+.kicker:before{content:'';width:30px;height:1px;background:currentColor}
+.copy h1,.title-row h2{font:400 clamp(56px,5.8vw,82px)/.97 Georgia,serif;letter-spacing:-.05em;color:inherit;text-transform:none;margin:17px 0}
+.boutique em{margin-left:.05em;font-family:Georgia,serif;font-style:italic;color:#ab2046}
+.copy p{font:400 clamp(15px,1.32vw,19px)/1.45 Georgia,serif;margin:0 0 22px;color:inherit}
+.shop{display:inline-flex;gap:24px;align-items:center;padding:0 24px;min-height:48px;color:white;background:var(--wine);border-radius:40px;font:600 15px Arial,sans-serif;text-decoration:none}
+.shop span{font:23px Georgia,serif}
+.shop:hover{background:#a52046}
+.scene{position:absolute;inset:0 0 0 auto;height:100%;aspect-ratio:708/542;max-width:55%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 7%)}
+.scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 :global(html.discreet) .floral-product-image{filter:blur(12px)}
-@media(max-width:900px){.floral-benefits>span{padding:0 18px;gap:8px}.floral-copy{padding:34px 24px}.floral-card-title{top:16px;left:14px;right:14px}}
-@media(max-width:740px){
- .floral-hero{grid-template-columns:1fr}.floral-copy{padding:32px 24px 30px;text-align:center}.floral-copy h1{font-size:clamp(48px,12vw,72px)}
- .floral-eyebrow{font-size:10px;margin-bottom:16px}.floral-intro{margin:18px auto 22px;font-size:16px}.floral-cta{padding:14px 24px}
- .floral-scene{aspect-ratio:708/542}.floral-scene>img{object-fit:contain}
- .floral-benefits{padding:18px 12px;gap:12px;flex-wrap:wrap}.floral-benefits>span{font-size:12px;padding:0;gap:5px}.floral-benefits>span+span{border:0}.floral-benefits svg{width:23px;height:23px}
- .floral-collections{padding:20px 16px 28px}.floral-collections h2{font-size:29px;margin-bottom:22px}.floral-cards{grid-template-columns:1fr;gap:16px}
- .floral-card{max-width:460px;width:100%;margin:auto}.floral-card-title{font-size:25px;top:22px;left:22px;right:22px}
+.edit{margin:clamp(32px,3.5vw,52px) 0}
+.title-row,.floral-benefits,.advice{display:flex;align-items:center;justify-content:space-between}
+.title-row{margin-bottom:22px;gap:8px}
+.title-row h2{font-size:clamp(32px,3.1vw,45px);margin:0;line-height:1.1}
+.title-row a,.quiz-link,.floral-benefits a{color:inherit;text-decoration:none;font:500 15px/1.4 Arial,sans-serif}
+.title-row a,.quiz-link strong{white-space:nowrap;border-bottom:1px solid currentColor;padding-bottom:3px}
+.lineup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,22px)}
+.lineup :deep(.bloom){box-shadow:none;background:#fff;border:0;border-radius:16px;overflow:hidden}
+.lineup :deep(.pbadge),.lineup :deep(.petals){display:none}
+.lineup :deep(.pthumb){border-radius:16px}
+.lineup :deep(.pbody){padding:15px}
+.advice{border-block:1px solid #ead4d1;gap:14px;justify-content:space-evenly;padding:26px 0}
+.first-time{max-width:none;margin:0;padding:20px 0;border-bottom:1px solid #ead4d1}
+.first-time + .edit{margin-top:clamp(22px,2vw,32px)}
+.first-time :deep(.shortcut){background:none;padding:0;margin:0;gap:12px;font:17px Georgia,serif}
+.first-time :deep(.shortcut strong){font-weight:400}
+.first-time :deep(.go),.quiz-link strong{font:600 14px Arial,sans-serif}
+.quiz-link{font:17px Georgia,serif}
+.quiz-link strong{margin-left:8px}
+.floral-benefits{justify-content:center;gap:5vw;padding:26px 0 10px}
+.floral-benefits a{display:flex;align-items:center;gap:10px;font-size:14px}
+.floral-benefits svg{width:23px;height:23px;flex:none}
+@media(max-width:980px){
+ .lineup{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .advice{flex-direction:column;gap:22px}
+ .copy{padding-left:4%;width:47%}
+ .scene{max-width:53%}
+ .floral-benefits{gap:3vw}
 }
-@media(prefers-reduced-motion:reduce){.floral-card img{transition:none}.floral-card:not(:last-child):hover img{transform:none}.floral-card:last-child:hover img{transform:scale(2.28)}}
-.floral-star{display:flex;align-items:center;gap:clamp(12px,1.25vw,20px);max-width:580px;margin-top:clamp(20px,2vw,34px);padding-top:clamp(16px,1.45vw,24px);border-top:1px solid #710b2a40;text-decoration:none;text-align:left;color:var(--wine)}
-.star-photo{position:relative;flex:none;width:clamp(70px,6.7vw,106px);aspect-ratio:1;border-radius:50%;background:#fff6ef;overflow:hidden;transform:rotate(12deg)}
-.star-photo img{position:absolute;max-width:none;width:160%;height:160%;left:-77.2%;top:-49.2%;clip-path:inset(36% 6% 12% 65%);mix-blend-mode:multiply}
-.star-info,.star-buy{display:grid;gap:4px}
-.star-label{font:600 clamp(10px,.75vw,12px)/1.4 system-ui;letter-spacing:.13em;text-transform:uppercase}
-.star-info strong{font:400 clamp(24px,2.1vw,34px)/1.1 Georgia,serif}
-.star-detail{font:clamp(14px,1.05vw,17px)/1.35 Georgia,serif}
-.star-buy{margin-left:auto;white-space:nowrap;justify-items:end;font:16px/1.5 Georgia,serif}
-.star-buy b{font:600 clamp(20px,1.65vw,26px)/1.3 Georgia,serif}
-.star-buy small{font:600 11px system-ui;letter-spacing:.06em}
-.star-buy>span{border-bottom:1px solid currentColor}
-.floral-star:hover .star-buy>span{color:#a11545;border-bottom-color:transparent}
-.floral-star:focus-visible{outline:3px solid var(--wine);outline-offset:4px}
-@media(min-width:741px) and (max-width:1000px), (max-width:420px){
- .floral-star{display:grid;grid-template-columns:auto 1fr;gap:5px 14px}
- .star-photo{grid-row:1/3;width:72px}
- .star-buy{display:flex;align-items:center;margin:0;gap:14px;font-size:14px}
- .star-buy b{font-size:18px}
- .star-info{gap:2px}
-}
-@media(min-width:741px) and (max-width:900px){
- .floral-copy{padding:24px 20px}
- .floral-intro{margin:12px 0 16px}
- .floral-cta{font-size:15px;padding:10px 20px}
-}
-@media(max-width:740px){
- .floral-star{max-width:440px;margin:22px auto 0}
- .floral-scene{width:100%;max-width:100%}
-}
-@media(max-width:360px){
- .floral-copy{padding:26px 14px}
- .star-photo{width:56px}
- .floral-star{column-gap:9px}
- .star-detail{font-size:13px}
+@media(max-width:700px){
+ .cover{display:grid;min-height:0;border-radius:18px;background:linear-gradient(140deg,#fbe5ef,#ffdbca)}
+ .copy{width:100%;padding:25px 10px 0;text-align:center}
+ .copy h1{font-size:clamp(44px,11.6vw,58px);margin:11px 0}
+ .copy p{font-size:15px;margin:0 auto 15px;max-width:95%}
+ .kicker{justify-content:center;font-size:9px}
+ .kicker:before{display:none}
+ .shop{min-height:44px;font-size:14px;gap:16px}
+ .scene{position:relative;inset:auto;border-radius:0;height:auto;width:100%;max-width:none;aspect-ratio:708/542;margin-top:12px;mask-image:linear-gradient(transparent,#000 5%)}
+ .scene img{object-fit:cover;object-position:50% 48%}
+ .title-row{margin-bottom:14px}
+ .title-row h2{font-size:clamp(24px,6.8vw,34px)}
+ .title-row a{font-size:13px}
+ .lineup :deep(.pbody){padding:12px 9px}
+ .floral-benefits{align-items:flex-start;gap:4px}
+ .floral-benefits a{flex:1;flex-direction:column;text-align:center;font-size:12px;gap:6px}
+ .first-time :deep(.shortcut){font-size:16px;flex-direction:column;gap:8px;text-wrap:balance}
 }
 </style>
