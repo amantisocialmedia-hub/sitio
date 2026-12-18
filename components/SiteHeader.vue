@@ -10,6 +10,16 @@ const { user } = useAuth()
 const showDiscreta = ref(true)
 const drawerOpen = ref(false)
 const q = ref('')
+const searchOpen = ref(false)
+const searchInput = ref<HTMLInputElement>()
+async function toggleSearch() {
+  searchOpen.value = !searchOpen.value
+  if (searchOpen.value) {
+    await nextTick()
+    searchInput.value?.focus()
+  }
+}
+watch(() => route.path, () => { searchOpen.value = false })
 
 // Pop del badge al cambiar el carrito / favoritos.
 const cartBump = ref(false)
@@ -156,7 +166,13 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
         <span class="logo-word">AMANTI<span class="logo-r" aria-hidden="true">®</span></span>
       </NuxtLink>
 
-      <ul class="menu">
+      <ul v-if="isFloralHome" class="menu boutique-menu">
+        <li><NuxtLink to="/tienda">Tienda</NuxtLink></li>
+        <li><NuxtLink to="/blog/guia-para-principiantes#elige">Primera vez</NuxtLink></li>
+        <li><NuxtLink to="/quiz">Quiz</NuxtLink></li>
+        <li><NuxtLink to="/blog">Blog</NuxtLink></li>
+      </ul>
+      <ul v-else class="menu">
         <li v-for="m in mega" :key="m.label">
           <NuxtLink :to="m.to">{{ nombreMenu(m.label) }}</NuxtLink>
           <div v-if="m.items.length" class="dropdown">
@@ -168,6 +184,9 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
       </ul>
 
       <div class="nav-right">
+        <button v-if="isFloralHome" class="ic home-search" type="button" aria-label="Buscar productos" aria-controls="search-panel" :aria-expanded="searchOpen" @click="toggleSearch">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        </button>
         <NuxtLink to="/cuenta" class="hide-sm">{{ user ? '👤 Mi cuenta' : 'Entrar' }}</NuxtLink>
         <button class="ic discreet-btn" :class="{ on: discreetOn }" @click="toggleDiscreet" :aria-pressed="discreetOn" :aria-label="discreetOn ? 'Desactivar modo discreto' : 'Activar modo discreto'" title="Modo discreto (oculta lo sensible)">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -220,10 +239,10 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
     <button class="x" @click="showDiscreta = false" aria-label="Cerrar">✕</button>
   </div>
 
-  <div class="searchrow">
+  <div id="search-panel" v-show="!isFloralHome || searchOpen" class="searchrow" @keydown.esc="searchOpen = false">
     <div class="wrap search-with-links">
       <div class="searchbox" :class="{ open: showResults }">
-        <input v-model="q" placeholder="Búsqueda Rápida" aria-label="Buscar productos"
+        <input ref="searchInput" v-model="q" placeholder="Búsqueda Rápida" aria-label="Buscar productos"
                @keyup.enter="goSearch" @focus="searchFocused = true" @blur="onSearchBlur" />
         <button class="sic" @click="goSearch" aria-label="Buscar">🔍</button>
         <div v-if="showResults" class="searchpop">
@@ -267,6 +286,18 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
 </template>
 
 <style scoped>
+.nav.nav--floral{background:#fffaf5!important}
+.nav--floral .nav-in{max-width:calc(1260px + 8vw);padding-inline:4vw;height:76px;min-height:0;padding-block:0}
+.boutique-menu>li>a{font:500 15px Arial,sans-serif;text-transform:none;letter-spacing:.01em;padding:12px}
+.nav--floral .home-search{display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:700px){
+ .nav--floral .nav-in{height:62px}
+ .nav--floral .nav-right{gap:8px}
+ .nav--floral .logo-word{font-size:17px;letter-spacing:.14em}
+ .nav--floral .logo-iso{width:32px}
+}
+@media(max-width:390px){.nav--floral .logo-iso{display:none}.nav--floral .nav-right{gap:5px}}
+
 .floral-announcement{background:#710b2a;color:#fff8f0;text-align:center;padding:9px 16px;font-size:clamp(12px,1.3vw,18px)}
 .nav.nav--floral{background:#fff8f0}
 .nav--floral .logo,.nav--floral .logo-word,.nav--floral .menu>li>a,.nav--floral .nav-right>a,.nav--floral .ic,.nav--floral .burger{color:#710b2a}

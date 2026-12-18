@@ -5,7 +5,7 @@ const route = useRoute()
 // César dispara los flujos de correo (ver components/NewsletterForm.vue).
 </script>
 <template>
-  <section class="news">
+  <section class="news" :class="{ quiet: route.path === '/' }">
     <div class="wrap">
       <h2>Info &amp; Blog en tu correo</h2>
       <p>Recibe promociones, novedades y ofertas exclusivas. Sin spam.</p>
@@ -17,8 +17,8 @@ const route = useRoute()
 
   <footer class="footer">
     <div class="wrap">
-      <div class="fg">
-        <div>
+      <div class="fg" :class="{ condensed: route.path === '/' }">
+        <div v-if="route.path !== '/'">
           <h3>Juguetes Sexuales</h3>
           <ul>
             <li><NuxtLink to="/tienda?cat=vibradores">Vibradores</NuxtLink></li>
@@ -71,3 +71,10 @@ const route = useRoute()
     </div>
   </footer>
 </template>
+
+<style scoped>
+.news.quiet{background:#f7e6e3;color:#710b2a;padding:36px 0}
+.quiet h2{font:normal 30px Georgia,serif;letter-spacing:-.03em;color:inherit}
+.quiet p{color:inherit}
+@media(min-width:900px){.footer .fg.condensed{grid-template-columns:1fr 1fr 1.35fr}}
+</style>
