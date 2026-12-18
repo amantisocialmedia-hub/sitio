@@ -60,6 +60,17 @@ const whyItems = [
 // SEO de la home: og/twitter + reafirma título/descripción. El canonical lo pone app.vue.
 const config = useRuntimeConfig()
 const siteUrl = config.public.siteUrl
+useHead({
+  script: [{
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'OnlineStore',
+      '@id': siteUrl + '/#amanti', name: 'AMANTI', url: siteUrl + '/',
+      areaServed: { '@type': 'Country', name: 'México' },
+      sameAs: ['https://www.facebook.com/amanti.mx/', 'https://www.instagram.com/amanti.wellness/', 'https://www.tiktok.com/@amanti.wellness'],
+    }).replace(/</g, '\\u003c'),
+  }],
+})
 useSeoMeta({
   title: 'AMANTI — Sex Shop en línea | Juguetes sexuales discretos en México',
   description:
