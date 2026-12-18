@@ -289,7 +289,7 @@ watch(showSticky, (v) => { if (import.meta.client) document.body.classList.toggl
 
 // SEO: título + meta description + Open Graph + JSON-LD de Producto (rich results).
 // El canonical lo pone app.vue globalmente vía route.path (no se duplica aquí).
-const snippets: Record<string, { title: string; description: string }> = productSearch
+const snippets: Record<string, { title: string; description: string; lead?: string }> = productSearch
 
 function productCode(sku?: string) {
   if (!sku || !/^\d{12,13}$/.test(sku)) return {}
@@ -320,8 +320,8 @@ useHead(() => ({
           sku: seo.value.p.sku || undefined,
           ...productCode(seo.value.p.sku),
           image: seo.value.img ? [seo.value.img] : undefined,
-          description: seo.value.p.description || seo.value.p.subtitle,
-          brand: { '@type': 'Brand', name: seo.value.p.brand },
+          description: snippets[seo.value.p.slug]?.lead ? seo.value.description : (seo.value.p.description || seo.value.p.subtitle),
+          brand: seo.value.p.brand ? { '@type': 'Brand', name: seo.value.p.brand } : undefined,
           offers: {
             '@type': 'Offer',
             price: seo.value.p.price,
@@ -407,8 +407,8 @@ useSeoMeta({
             <span class="rcount">{{ ratingCount }} reseña{{ ratingCount === 1 ? '' : 's' }}</span>
           </a>
           <div v-else class="stars" style="margin-top:8px">{{ stars(product.rating) }}</div>
-          <div class="sub">{{ product.subtitle }}</div>
-          <div class="brand">MARCA: <b>{{ product.brand }}</b></div>
+          <div class="sub">{{ snippets[product.slug]?.lead || product.subtitle }}</div>
+          <div v-if="product.brand" class="brand">MARCA: <b>{{ product.brand }}</b></div>
 
           <div class="badges-circ">
             <div v-for="b in product.badges" :key="b" class="bcirc">
