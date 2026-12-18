@@ -27,7 +27,6 @@ useHead(() => ({
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
-  <WelcomeModal />
   <InstallPrompt />
   <ChatWidget />
 </template>
