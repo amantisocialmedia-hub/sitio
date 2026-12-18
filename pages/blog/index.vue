@@ -2,7 +2,7 @@
 import data from '~/data/articles.json'
 const articles = data.articles
 const { bestsellers } = useProducts()
-const masVendido = bestsellers()
+const masVendido = bestsellers().filter(p => !p.agotado)
 
 // Hub: filtro por categoría + artículo destacado + carril de productos.
 const cats = ['Todo', ...Array.from(new Set(articles.map(a => a.category)))]
@@ -13,9 +13,21 @@ const list = computed(() =>
     ? articles.slice(1)
     : articles.filter(a => a.category === activeCat.value),
 )
-useHead({ title: 'Blog Eroteca — AMANTI' })
-useSeoMeta({
-  description: 'Eroteca de AMANTI: guías, salud sexual y tips de placer sin tabúes. Aprende y disfruta mejor.',
+const site = useRuntimeConfig().public.siteUrl
+const title = 'Eroteca · Guías de juguetes y bienestar íntimo — AMANTI'
+const description = 'Desde elegir tu primer juguete hasta explorar en pareja. Encuentra guías de lubricantes, cuidado de accesorios y comunicación en la Eroteca de Amanti.'
+useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogType: 'website', ogUrl: site + '/blog' })
+useHead({
+  script: [{
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'Blog', name: 'Eroteca',
+      url: site + '/blog', inLanguage: 'es-MX', description,
+      blogPost: articles.map(a => ({
+        '@type': 'BlogPosting', headline: a.title, url: site + '/blog/' + a.slug,
+      })),
+    }).replace(/</g, '\\u003c'),
+  }],
 })
 </script>
 

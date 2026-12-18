@@ -1,13 +1,48 @@
 <script setup lang="ts">
 import data from '~/data/articles.json'
+import editorial from '~/data/editorialSeo.json'
+import { categoryPath } from '~/utils/seoPaths'
+const site = useRuntimeConfig().public.siteUrl
 const route = useRoute()
-const { relatedForArticle } = useProducts()
+const { relatedForArticle, categories, products } = useProducts()
 const article = computed(() => data.articles.find(a => a.slug === route.params.slug))
-const more = computed(() => data.articles.filter(a => a.slug !== route.params.slug).slice(0, 3))
-// Productos relacionados al tema del artículo (con fallback a destacados).
-const relatedProds = computed(() => (article.value ? relatedForArticle(article.value) : []))
-useHead(() => ({ title: article.value ? `${article.value.title} — AMANTI` : 'Eroteca — AMANTI' }))
-useSeoMeta({ description: () => article.value?.excerpt })
+const entries: Record<string, { title: string; description: string; more: string[]; products: string[] }> = editorial.articles
+const entry = computed(() => article.value && entries[article.value.slug])
+const more = computed(() => {
+  const others = data.articles.filter(a => a.slug !== route.params.slug)
+  const picks = entry.value?.more || []
+  const ranked = picks.flatMap(slug => others.filter(a => a.slug === slug))
+  return [...ranked, ...others.filter(a => !picks.includes(a.slug))].slice(0, 3)
+})
+const collection = computed(() => categories.find(c => c.slug === article.value?.relatedCategory))
+const relatedProds = computed(() => {
+  const a = article.value
+  if (!a) return []
+  const picks = entry.value?.products || a.relatedProducts || []
+  const selected = picks.flatMap(slug => products.filter(p => p.slug === slug && !p.agotado))
+  return picks.length ? selected : relatedForArticle(a).filter(p => !p.agotado)
+})
+const pageTitle = computed(() => (entry.value?.title || article.value?.title || 'Eroteca') + ' — AMANTI')
+const summary = computed(() => entry.value?.description || article.value?.excerpt)
+const url = computed(() => article.value ? site + '/blog/' + article.value.slug : undefined)
+useSeoMeta({
+  title: () => pageTitle.value, description: () => summary.value,
+  ogTitle: () => pageTitle.value, ogDescription: () => summary.value,
+  ogType: 'article', ogUrl: () => url.value,
+  robots: () => article.value ? undefined : 'noindex',
+})
+useHead(() => ({
+  script: article.value ? [{
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'BlogPosting',
+      headline: article.value.title, description: summary.value, inLanguage: 'es-MX',
+      articleSection: article.value.category, mainEntityOfPage: url.value,
+      isPartOf: { '@type': 'Blog', name: 'Eroteca', url: site + '/blog' },
+      publisher: { '@type': 'Organization', name: 'AMANTI', url: site },
+    }).replace(/</g, '\\u003c'),
+  }] : [],
+}))
 </script>
 
 <template>
@@ -28,6 +63,7 @@ useSeoMeta({ description: () => article.value?.excerpt })
         <ul v-else-if="b.ul"><li v-for="(li, j) in b.ul" :key="j">{{ li }}</li></ul>
         <p v-else :class="{ lead: i === 0 }">{{ b.p }}</p>
       </template>
+      <p v-if="collection"><NuxtLink :to="categoryPath(collection.slug)">Explorar la colección de {{ collection.name }} →</NuxtLink></p>
       <div class="note"><p>¿Tienes dudas? Escríbenos por WhatsApp y te orientamos sin juicios 💜. ¿Buscas tu match? <NuxtLink to="/quiz">Haz el quiz →</NuxtLink></p></div>
       <p><NuxtLink to="/blog">← Volver a la Eroteca</NuxtLink></p>
     </article>
