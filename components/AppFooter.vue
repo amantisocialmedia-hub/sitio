@@ -1,20 +1,7 @@
 <script setup lang="ts">
 const route = useRoute()
-// El campo de suscripción era un mailto: abría el correo del visitante y el
-// dato no llegaba a ningún lado. Ahora es el formulario de GHL, que es de donde
-// César dispara los flujos de correo (ver components/NewsletterForm.vue).
 </script>
 <template>
-  <section class="news" :class="{ quiet: route.path === '/' }">
-    <div class="wrap">
-      <h2>Info &amp; Blog en tu correo</h2>
-      <p>Recibe promociones, novedades y ofertas exclusivas. Sin spam.</p>
-      <div class="nf-embed"><NewsletterForm /></div>
-      <p style="font-size:.8rem;opacity:.8;margin-top:8px">Al suscribirte aceptas nuestro <NuxtLink to="/privacidad" style="color:#5E1B33;text-decoration:underline">Aviso de Privacidad</NuxtLink>.</p>
-      <SocialLinks />
-    </div>
-  </section>
-
   <footer class="footer">
     <div class="wrap">
       <div class="fg" :class="{ condensed: route.path === '/' }">
@@ -59,6 +46,7 @@ const route = useRoute()
             <span class="flogo-word">AMANTI<span class="flogo-r" aria-hidden="true">®</span></span>
           </NuxtLink>
           <p>Sex shop en México con juguetes sexuales para mujeres, hombres y parejas. Vibradores, succionadores, juguetes para parejas y más. Envíos discretos a todo el país.</p>
+          <SocialLinks class="footer-social" />
         </div>
       </div>
       <div class="fbottom">
@@ -73,8 +61,7 @@ const route = useRoute()
 </template>
 
 <style scoped>
-.news.quiet{background:#f7e6e3;color:#710b2a;padding:36px 0}
-.quiet h2{font:normal 30px Georgia,serif;letter-spacing:-.03em;color:inherit}
-.quiet p{color:inherit}
+.fbrand .footer-social{justify-content:flex-start;margin-top:12px}
+.fbrand .footer-social :deep(a:hover),.fbrand .footer-social :deep(a:focus-visible){background:#ffddd8;color:#710b2a;outline-color:white}
 @media(min-width:900px){.footer .fg.condensed{grid-template-columns:1fr 1fr 1.35fr}}
 </style>
