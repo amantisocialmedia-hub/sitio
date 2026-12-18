@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import productSearch from '~/data/productSearch.json'
 import reviewsData from '~/data/reviews.json'
 import { nombreResena } from '~/utils/nombreResena'
 const route = useRoute()
@@ -288,15 +289,27 @@ watch(showSticky, (v) => { if (import.meta.client) document.body.classList.toggl
 
 // SEO: título + meta description + Open Graph + JSON-LD de Producto (rich results).
 // El canonical lo pone app.vue globalmente vía route.path (no se duplica aquí).
+const snippets: Record<string, { title: string; description: string }> = productSearch
+
+function productCode(sku?: string) {
+  if (!sku || !/^\d{12,13}$/.test(sku)) return {}
+  const sum = [...sku].reverse().reduce((total, digit, i) =>
+    total + Number(digit) * (i % 2 ? 3 : 1), 0)
+  return sum % 10 === 0 ? { [`gtin${sku.length}`]: sku } : {}
+}
+
 const seo = computed(() => {
   const p = product.value
   if (!p) return null
   const base = config.public.siteUrl
-  return { p, url: `${base}/tienda/${p.slug}`, img: p.images?.length ? base + p.images[0] : undefined }
+  const copy = snippets[p.slug]
+  const title = (copy?.title || p.seoTitle || p.name) + ' — AMANTI'
+  const description = copy?.description || p.subtitle || p.description
+  return { p, title, description, url: `${base}/tienda/${p.slug}`, img: p.images?.length ? base + p.images[0] : undefined }
 })
 
 useHead(() => ({
-  title: seo.value ? `${seo.value.p.seoTitle || seo.value.p.name} — AMANTI` : 'Producto — AMANTI',
+  title: seo.value?.title || 'Producto — AMANTI',
   script: seo.value
     ? [{
         type: 'application/ld+json',
@@ -304,6 +317,8 @@ useHead(() => ({
           '@context': 'https://schema.org',
           '@type': 'Product',
           name: seo.value.p.name,
+          sku: seo.value.p.sku || undefined,
+          ...productCode(seo.value.p.sku),
           image: seo.value.img ? [seo.value.img] : undefined,
           description: seo.value.p.description || seo.value.p.subtitle,
           brand: { '@type': 'Brand', name: seo.value.p.brand },
@@ -330,9 +345,9 @@ useHead(() => ({
 }))
 
 useSeoMeta({
-  description: () => seo.value?.p.subtitle || seo.value?.p.description,
-  ogTitle: () => (seo.value ? `${seo.value.p.name} — AMANTI` : undefined),
-  ogDescription: () => seo.value?.p.subtitle || seo.value?.p.description,
+  description: () => seo.value?.description,
+  ogTitle: () => seo.value?.title,
+  ogDescription: () => seo.value?.description,
   ogType: 'product',
   ogUrl: () => seo.value?.url,
   ogImage: () => seo.value?.img,
