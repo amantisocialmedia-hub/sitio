@@ -22,6 +22,7 @@ const selection = [
         <img class="floral-product-image" src="/home/floral/hero-floral.jpg" alt="Rosa Loving Joy, Pulso Turquesa y OVO S2 entre flores y listones color vino" width="708" height="542" fetchpriority="high">
       </div>
     </section>
+    <StarterGuide compact class="first-time" />
     <section v-if="selection.length" class="edit" aria-labelledby="edit-title">
       <div class="title-row">
         <h2 id="edit-title">Selección <em>Amanti</em></h2>
@@ -32,7 +33,6 @@ const selection = [
       </div>
     </section>
     <div class="advice">
-      <StarterGuide compact />
       <NuxtLink class="quiz-link" to="/quiz">¿Qué va contigo? <strong>Haz el quiz →</strong></NuxtLink>
     </div>
     <div class="floral-benefits" aria-label="Beneficios de compra">
@@ -70,10 +70,11 @@ const selection = [
 .lineup :deep(.pthumb){border-radius:16px}
 .lineup :deep(.pbody){padding:15px}
 .advice{border-block:1px solid #ead4d1;gap:14px;justify-content:space-evenly;padding:26px 0}
-.advice :deep(.starter){margin:0}
-.advice :deep(.shortcut){background:none;padding:0;margin:0;gap:12px;font:17px Georgia,serif}
-.advice :deep(.shortcut strong){font-weight:400}
-.advice :deep(.go),.quiz-link strong{font:600 14px Arial,sans-serif}
+.first-time{max-width:none;margin:0;padding:20px 0;border-bottom:1px solid #ead4d1}
+.first-time + .edit{margin-top:clamp(22px,2vw,32px)}
+.first-time :deep(.shortcut){background:none;padding:0;margin:0;gap:12px;font:17px Georgia,serif}
+.first-time :deep(.shortcut strong){font-weight:400}
+.first-time :deep(.go),.quiz-link strong{font:600 14px Arial,sans-serif}
 .quiz-link{font:17px Georgia,serif}
 .quiz-link strong{margin-left:8px}
 .floral-benefits{justify-content:center;gap:5vw;padding:26px 0 10px}
@@ -102,6 +103,6 @@ const selection = [
  .lineup :deep(.pbody){padding:12px 9px}
  .floral-benefits{align-items:flex-start;gap:4px}
  .floral-benefits a{flex:1;flex-direction:column;text-align:center;font-size:12px;gap:6px}
- .advice :deep(.shortcut){font-size:16px;flex-direction:column;gap:8px}
+ .first-time :deep(.shortcut){font-size:16px;flex-direction:column;gap:8px;text-wrap:balance}
 }
 </style>
