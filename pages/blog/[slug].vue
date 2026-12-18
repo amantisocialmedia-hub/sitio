@@ -57,6 +57,9 @@ useHead(() => ({
       </div>
     </section>
 
+    <div v-if="article.slug === 'guia-para-principiantes'" class="wrap" style="max-width:850px">
+      <StarterGuide />
+    </div>
     <article class="prose blogprose">
       <template v-for="(b, i) in article.body" :key="i">
         <h2 v-if="b.h2">{{ b.h2 }}</h2>
