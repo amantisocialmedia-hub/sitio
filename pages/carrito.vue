@@ -21,10 +21,6 @@ const errorMsg = ref('')
 // Muestra el botón "Pagar con tarjeta" (Stripe) solo si NUXT_PUBLIC_STRIPE_ENABLED está activo.
 const stripeEnabled = computed(() => !!useRuntimeConfig().public.stripeEnabled)
 
-// A dónde manda el botón "Pagar". Desde el 24-oct-2026 va a PayPal, a pedido de
-// AMANTI; Mercado Pago sigue en el código detrás de NUXT_PUBLIC_PASARELA=mercadopago.
-const pasarela = computed(() => (String(useRuntimeConfig().public.pasarela || 'paypal') === 'mercadopago' ? 'mercadopago' : 'paypal'))
-const nombrePasarela = computed(() => (pasarela.value === 'mercadopago' ? 'Mercado Pago' : 'PayPal'))
 
 // --- Cupón de descuento ---
 const couponInput = ref('')
@@ -139,7 +135,7 @@ function guardarEnvio() {
 /** Lo minimo para que la paqueteria pueda entregar. */
 const envioCompleto = computed(() =>
   // El correo es tan obligatorio como la calle: sin el no hay a quien avisarle
-  // que su compra salio (y con Mercado Pago ni se habilitaba el boton de pagar).
+  // que su compra salio.
   // Ver server/utils/comprador.ts.
   (CORREO.test(envio.value.email.trim()) || !!usuario.value?.email) &&
   !!envio.value.recipient.trim() && !!envio.value.phone.trim() && !!envio.value.line1.trim() &&
@@ -177,27 +173,17 @@ async function checkout() {
   errorMsg.value = ''
   loading.value = true
   try {
-    // El correo viaja dentro de `envio`: el servidor lo necesita para avisarle
-    // al cliente que su compra salió, y con Mercado Pago ademas va al `payer`
-    // (sin el, MP pinta el checkout completo pero nunca habilita el boton de
-    // pagar). Si hay sesion, el servidor usa el de la cuenta y este se ignora.
     const body = {
       items: cart.items.map(i => ({ slug: i.slug, name: i.name, price: i.price, quantity: i.quantity })),
       gift: cart.gift,
       coupon: cart.coupon?.code,
       envio: envio.value,
     }
-    if (pasarela.value === 'paypal') {
-      // El servidor crea el pedido y la orden de PayPal; el cliente aprueba en
-      // PayPal y regresa a /api/paypal-return, que cobra y lo trae a /carrito.
-      const res = await $fetch<{ url: string }>('/api/paypal-checkout', { method: 'POST', body })
-      if (res?.url) window.location.href = res.url
-      else errorMsg.value = 'No se recibió el enlace de pago.'
-    } else {
-      const res = await $fetch<{ init_point: string }>('/api/checkout', { method: 'POST', body })
-      if (res?.init_point) window.location.href = res.init_point
-      else errorMsg.value = 'No se recibió el enlace de pago.'
-    }
+    // El servidor crea el pedido y la orden de PayPal; el cliente aprueba en
+    // PayPal y regresa a /api/paypal-return, que cobra y lo trae a /carrito.
+    const res = await $fetch<{ url: string }>('/api/paypal-checkout', { method: 'POST', body })
+    if (res?.url) window.location.href = res.url
+    else errorMsg.value = 'No se recibió el enlace de pago.'
   } catch (e: any) {
     errorMsg.value = e?.data?.message || 'No se pudo iniciar el pago. Intenta de nuevo o usa WhatsApp.'
   } finally {
@@ -206,7 +192,7 @@ async function checkout() {
 }
 async function checkoutStripe() {
   if (!checkAvailability()) return
-  // Mismo freno que el pago con Mercado Pago: cobrar y no poder enviar es peor
+  // Mismo freno que el pago con PayPal: cobrar y no poder enviar es peor
   // que no vender. Este camino esta apagado hoy (NUXT_PUBLIC_STRIPE_ENABLED),
   // pero el dia que lo enciendan tiene que pedir lo mismo que el otro.
   if (!envioCompleto.value) {
@@ -440,13 +426,12 @@ useHead({ title: 'Tu carrito — AMANTI' })
           <span class="pt-disc">🕵️ Entrega 100% discreta · caja sin logo</span>
           <div class="pay-icons" aria-hidden="true">
             <span class="pi pi-visa">Visa</span><span class="pi pi-mc">MC</span><span class="pi pi-amex">Amex</span>
-            <template v-if="pasarela === 'paypal'"><span class="pi pi-pp">PayPal</span></template>
-            <template v-else><span class="pi pi-mp">MercadoPago</span><span class="pi pi-oxxo">OXXO</span><span class="pi pi-msi">MSI</span></template>
+            <span class="pi pi-pp">PayPal</span>
           </div>
           <!-- Raul (27-ago-2026): la gente le pica a "Visa" creyendo que es un
                boton y no pasa nada. Los logos dicen QUE se acepta, no COMO se
                paga: todo entra por la pasarela y ahi se elige. -->
-          <p class="pt-como">Eliges cuál al pagar, dentro de {{ nombrePasarela }}.</p>
+          <p class="pt-como">Eliges cuál al pagar, dentro de PayPal.</p>
         </div>
 
         <button ref="payBtnEl" class="btn magenta block" :disabled="loading || cart.hasUnavailableItems" @click="checkout">

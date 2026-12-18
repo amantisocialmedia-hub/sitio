@@ -357,9 +357,7 @@ useSeoMeta({
 <template>
   <div class="wrap">
     <template v-if="product">
-      <!-- Solo la banda delgada de Mercado Pago, para que el producto se vea
-           sin hacer scroll. -->
-      <PromoBanners v-if="MOSTRAR_CUPONES" show="mp" />
+      <PromoBanners v-if="MOSTRAR_CUPONES" />
 
       <div class="breadcrumb">
         <NuxtLink to="/">AMANTI</NuxtLink><span class="sep">›</span>
@@ -436,8 +434,6 @@ useSeoMeta({
             <p class="paynote">Eliges cuál al pagar, dentro de PayPal.</p>
           </div>
 
-          <!-- Con Mercado Pago aquí se anunciaban 3 meses sin intereses, OXXO y
-               SPEI. PayPal no los garantiza, así que no se prometen (24-oct-2026). -->
           <div class="msi-note">
             Pago 100% seguro con PayPal · tarjeta de crédito, débito o saldo PayPal
           </div>

@@ -4,7 +4,7 @@
 // 3) Guarda el paypal_order_id en el order y devuelve la URL de aprobación.
 // Requiere NUXT_PAYPAL_CLIENT_ID + NUXT_PAYPAL_CLIENT_SECRET y SUPABASE_SERVICE_ROLE_KEY.
 //
-// Espeja /api/checkout (Mercado Pago): precios AUTORITATIVOS del servidor,
+// Precios AUTORITATIVOS del servidor,
 // cupón re-validado server-side, sin dirección no se cobra, sin correo no se
 // cobra. El cobro real lo hace /api/paypal-return al volver el cliente (y el
 // webhook como respaldo); esa captura es la autoridad sobre el estado final.
@@ -74,7 +74,7 @@ export default defineEventHandler(async (event) => {
 
     return { url: pp.url, paypalOrderId: pp.id, orderId: order.id }
   } catch (e: any) {
-    // El order queda 'pending' (igual que con MP: la captura es la autoridad).
+    // El order queda 'pending' (la captura es la autoridad).
     const d = detalleErrorPaypal(e)
     console.error('[paypal-checkout] no se pudo crear la orden en PayPal:', d, 'order:', order.id)
     throw createError({ statusCode: 502, message: 'No se pudo iniciar el pago con PayPal. Intenta de nuevo en un momento o escríbenos por WhatsApp.' })

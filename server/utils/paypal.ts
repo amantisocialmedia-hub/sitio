@@ -1,10 +1,5 @@
 // Cliente mínimo de la API REST de PayPal (Checkout Orders v2), sin SDK.
 //
-// POR QUÉ PAYPAL: Raúl y Nancy lo pidieron el 02-oct-2026 («cambiar la pasarela
-// de pago a paypal») y el equipo nuevo de AMANTI mandó su cuenta el 21-oct-2026.
-// Mercado Pago se queda en el código, apagado con NUXT_PUBLIC_PASARELA, para
-// poder regresar sin tocar código si hiciera falta.
-//
 // POR QUÉ SIN SDK: son cuatro llamadas HTTP y el SDK oficial de PayPal para
 // Node está deprecado. Menos dependencias, menos sorpresas en Vercel.
 //
@@ -134,7 +129,7 @@ export function direccionPaypal(e: EnvioInfo | null | undefined) {
 /**
  * La purchase_unit de la orden de PayPal.
  *
- * Igual que con Mercado Pago, los precios son los AUTORITATIVOS que ya resolvió
+ * Los precios son los AUTORITATIVOS que ya resolvió
  * el servidor, y la suma de lo que se manda DEBE dar exactamente order.total:
  * si no, se cobra distinto de lo que dice el pedido.
  *
