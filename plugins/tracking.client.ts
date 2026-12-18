@@ -11,7 +11,7 @@
 // El banner (CookieConsent.vue) llama a $loadTrackers() al Aceptar.
 import { gtagPush } from '~/utils/gtag'
 
-const GA_ID = 'G-HE23F0TWMG'
+const GA_ID = 'G-XF1KWMRR60'
 const ADS_ID = 'AW-17872915568'
 const CLARITY_ID = 'u8nz8w7mf3'
 const PIXEL_ID = '947187697884149'
