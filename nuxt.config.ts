@@ -86,10 +86,6 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    // privado (servidor) — NUXT_MP_ACCESS_TOKEN
-    mpAccessToken: '',
-    // privado (servidor) — NUXT_MP_WEBHOOK_SECRET (panel MP → Webhooks → secreto). Valida la firma HMAC.
-    mpWebhookSecret: '',
     // privado (servidor) — NUXT_STRIPE_SECRET_KEY (Stripe → Developers → API keys). sk_test_… (pruebas) o sk_live_… (real).
     stripeSecretKey: '',
     // privado (servidor) — NUXT_STRIPE_WEBHOOK_SECRET (Stripe → Developers → Webhooks → Signing secret, whsec_…). Valida la firma.
@@ -126,10 +122,6 @@ export default defineNuxtConfig({
       publicBaseUrl: 'http://localhost:3000',
       // NUXT_PUBLIC_STRIPE_ENABLED — "1" para mostrar el botón "Pagar con tarjeta" (Stripe); vacío = oculto.
       stripeEnabled: '',
-      // NUXT_PUBLIC_PASARELA — a dónde manda el botón "Pagar": 'paypal' (desde el
-      // 24-oct-2026, a pedido de AMANTI) o 'mercadopago' (lo anterior; sigue en el
-      // código por si hay que regresar sin tocar nada más que esta variable).
-      pasarela: 'paypal',
 
     },
   },
