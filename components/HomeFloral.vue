@@ -88,13 +88,21 @@ const stories = [
 .scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 :global(html.discreet) .scene{filter:blur(14px)}
 .scene{isolation:isolate}
+@media(min-width:801px){.scene .piece{width:auto;height:60%}.scene .aqua{height:64%}.scene .lilac{height:42.67%}}
 .scene .stage{object-fit:fill}
-.piece{position:absolute;display:block;aspect-ratio:1;mix-blend-mode:multiply}
-.piece:focus-visible{outline:3px solid var(--wine)}
-.scene .piece img{object-fit:contain}
-.rose{width:45%;left:10%;bottom:43%;mix-blend-mode:normal;filter:drop-shadow(3px 6px 4px #75242a35)}
-.aqua{width:48%;left:46%;bottom:35%;clip-path:polygon(46% 0,69% 0,65% 40%,52% 100%,32% 100%,34% 45%)}
-.lilac{width:29%;left:34%;bottom:4%;rotate:26deg;clip-path:ellipse(27% 50% at center)}
+.piece{position:absolute;display:block;aspect-ratio:1;filter:drop-shadow(4px 6px 5px #57103233);pointer-events:none}
+.piece:focus-visible{filter:drop-shadow(0 0 3px #710b2a)}
+.scene .piece img{object-fit:contain;pointer-events:auto}
+.rose{width:45%;left:10%;bottom:43.1%}
+.rose img{clip-path:inset(18% 22% 5% 15%)}
+.aqua{width:48%;left:47%;bottom:35%}
+.aqua img{clip-path:polygon(58.2% 12.47%,58.53% 12.6%,59.13% 13.47%,61.53% 20.07%,62.53% 23.2%,62.93% 24.73%,62.8% 25.93%,60.33% 34.67%,45.53% 83.13%,44.93% 84.53%,44.2% 85.73%,43.27% 86.67%,42.33% 87.33%,41.4% 87.67%,40.33% 87.53%,39.4% 87.07%,38.67% 86.33%,38.07% 85.33%,37.73% 84%,37.67% 82.33%,37.93% 80.27%,46.27% 33.33%,48.2% 23.33%,48.73% 21.73%,49.93% 20.13%,56.6% 13.6%)}
+.lilac{width:32%;left:34%;bottom:1%;rotate:32deg}
+.lilac img{clip-path:polygon(45.45% 3.27%,48.73% 3.45%,51.27% 4.18%,54% 5.45%,56.91% 7.45%,59.64% 10.18%,62.55% 13.45%,65.09% 17.09%,67.45% 21.09%,69.45% 25.27%,71.27% 29.64%,72.73% 34.73%,73.64% 39.27%,74.36% 44.36%,74.55% 49.09%,74.36% 54.18%,73.82% 59.09%,72.91% 63.82%,71.64% 68.36%,70% 72.55%,68.18% 76.73%,65.82% 80.73%,63.09% 84.55%,60.36% 87.82%,57.64% 90.36%,54.73% 92.73%,51.82% 94.73%,48.55% 96.18%,46% 96.73%,43.45% 96.55%,40.91% 95.27%,38.36% 92.91%,34.36% 88.73%,31.64% 84.91%,29.27% 80.55%,27.64% 76.36%,26.36% 71.64%,25.64% 66.91%,25.45% 60.55%,25.82% 54.73%,26.73% 48.73%,28% 42.55%,29.64% 36.18%,31.82% 29.09%,34.55% 20.91%,36.55% 13.45%,38.36% 9.27%,40.18% 6.55%,42.73% 4.36%)}
+.scene::before{content:'';position:absolute;inset:0;pointer-events:none;background:
+ radial-gradient(ellipse 14% 1.6% at 31% 52.9%,#6d122da6,transparent),
+ radial-gradient(ellipse 7% 1.3% at 67% 57%,#391557a3,transparent),
+ radial-gradient(ellipse 14% 2.2% at 46% 94.2%,#69234591,transparent)}
 .edit{margin:clamp(32px,3.5vw,52px) 0}
 .title-row,.floral-benefits,.advice{display:flex;align-items:center;justify-content:space-between}
 .title-row{margin-bottom:22px;gap:8px}
@@ -122,9 +130,10 @@ const stories = [
  .advice{flex-direction:column;gap:22px}
  .copy{padding-left:4%;width:47%}
  .scene{max-width:53%}
+ .scene .piece{height:auto}
  .floral-benefits{gap:3vw}
 }
-@media(max-width:700px){
+@media(max-width:800px){
  .cover{display:grid;min-height:0;border-radius:18px;background:linear-gradient(140deg,#fbe5ef,#ffdbca)}
  .copy{width:100%;padding:25px 10px 0;text-align:center}
  .copy h1{font-size:clamp(44px,11.6vw,58px);margin:11px 0}
