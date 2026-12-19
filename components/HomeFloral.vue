@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { availableBundles } from '~/utils/amantiBundles'
 const { getBySlug } = useProducts()
+const showBundles = availableBundles(getBySlug).length > 0
 const selection = [
   'whisper-micro-heated-purple-716770050205', 'rosa-loving-joy',
   'ovo-s2', 'ultra-power-bullet-8', 'lipstick-recharge-nude', 'tamina-majestic',
@@ -22,6 +24,7 @@ const stories = [
         <h1 id="cover-title">El arte de<br><em>consentirte.</em></h1>
         <p>Un poco de curiosidad. Mucho por descubrir.</p>
         <NuxtLink class="shop" to="/tienda">Explorar la tienda <span aria-hidden="true">→</span></NuxtLink>
+        <a v-if="showBundles" class="sets-link" href="#hoy-se-antoja">Ver paquetes ↓</a>
       </div>
       <div class="scene">
         <img class="stage" src="/home/cristal/escena.webp" alt="" width="1448" height="1086" fetchpriority="high">
@@ -40,6 +43,7 @@ const stories = [
         <ProductCard v-for="item in selection" :key="item.slug" :product="item" />
       </div>
     </section>
+    <AmantiBundles v-if="showBundles" />
     <section class="duo" aria-labelledby="duo-title">
       <div>
         <span class="kicker">En pareja</span>
@@ -84,6 +88,7 @@ const stories = [
 .shop{display:inline-flex;gap:24px;align-items:center;padding:0 24px;min-height:48px;color:white;background:var(--wine);border-radius:40px;font:600 15px Arial,sans-serif;text-decoration:none}
 .shop span{font:23px Georgia,serif}
 .shop:hover{background:#a52046}
+.sets-link{display:inline-flex;align-items:center;min-height:44px;margin:0 12px;color:inherit;text-underline-offset:4px;font:600 14px Arial,sans-serif}
 .scene{position:absolute;inset:0 0 0 auto;height:100%;aspect-ratio:4/3;max-width:55%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 7%)}
 .scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 :global(html.discreet) .scene{filter:blur(14px)}
