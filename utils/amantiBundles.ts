@@ -12,11 +12,6 @@ const sets = [
     parts: [violet, { slug: '1-fl-oz-wet-juicy-watermelon-f-716222215084', label: 'Beso de Sandía', art: 'melon' },
       { slug: 'lociones-masaje-sunny', label: 'Loción para masaje Sunny', art: 'sunny' }],
   },
-  {
-    id: 'cereza', name: 'Sin prisa', copy: 'Tres velocidades y una nota de cereza.',
-    parts: [{ slug: 'shane-s-world-sparkle-bllt-pink-716770088772', label: 'Chispa Rosa', art: 'pink' },
-      { slug: 'feminine-arousal-gel-cereza', label: 'Despertar Cereza', art: 'cherry' }],
-  },
 ]
 
 export function availableBundles(find: (slug: string) => Product | undefined) {

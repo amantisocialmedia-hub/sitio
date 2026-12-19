@@ -24,9 +24,26 @@ const priceBySlug: Record<string, number> = Object.fromEntries(
   aplicarCampana(productsData.products as { slug: string; price: number }[]).map((p) => [p.slug, p.price]),
 )
 
-const agotados = new Set(
-  (productsData.products as { slug: string; agotado?: boolean }[]).filter(p => p.agotado).map(p => p.slug),
-)
+// Bloquea los productos retirados en carritos guardados antes del cambio.
+const agotados = new Set([
+  'admiral-erect-sta-hard-serum',
+  'super-load-delay-spray-10-ml',
+  'fire-ant-delay-spray-10-ml',
+  'sta-hard-crema-1-5-oz',
+  'sta-hard-crema-0-5-oz',
+  'extra-maximum-delay-lubricant',
+  'sunny-side-up-retardante-1-oz',
+  'dickalicious-pina-colada',
+  'orgasmix-gel-intensificador',
+  'feminine-arousal-gel-cereza',
+  'after-dark-spray-retardante-melon',
+  'pink-pussycat-honey',
+  'royal-honey-vip',
+  'rocco-plus-5000',
+  'ibiza-woman-1250',
+  'ae-tightening-serum-1-oz-844477015040',
+  ...(productsData.products as { slug: string; agotado?: boolean }[]).filter(p => p.agotado).map(p => p.slug),
+])
 
 export interface CartItem {
   slug: string

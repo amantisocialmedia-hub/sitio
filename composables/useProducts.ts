@@ -121,7 +121,6 @@ export const subcategories: SubCategory[] = [
   { slug: 'bombas-vacio', label: 'Bombas De Vacío', category: 'masturbadores', keywords: ['bomba', 'vacio'] },
   { slug: 'munecas-torsos', label: 'Muñecas Y Torsos', category: 'masturbadores', keywords: ['torso', 'muneca'] },
   { slug: 'masajeador-prostata', label: 'Masajeador De Próstata', category: 'masturbadores', keywords: ['prostata'] },
-  { slug: 'anillos-retardantes', label: 'Anillos Retardantes', category: 'retardantes' },
   { slug: 'fundas-extensiones', label: 'Fundas Y Extensiones', category: 'hombre', keywords: ['funda', 'extension'] },
   { slug: 'porn-stars', label: '★ Porn Stars', category: 'masturbadores', keywords: ['realista', 'porn'] },
 

@@ -117,7 +117,7 @@ const megaBase = [
   },
   {
     label: 'Masturbadores', to: '/tienda?cat=masturbadores',
-    items: ['Pocket Pussy', 'Masturbador Vibrador', 'Masturbador Con App', 'Huevo Masturbador', 'Bombas De Vacío', 'Muñecas Y Torsos', 'Masajeador De Próstata', 'Anillos Retardantes', 'Fundas Y Extensiones', '★ Porn Stars'],
+    items: ['Pocket Pussy', 'Masturbador Vibrador', 'Masturbador Con App', 'Huevo Masturbador', 'Bombas De Vacío', 'Muñecas Y Torsos', 'Masajeador De Próstata', 'Fundas Y Extensiones', '★ Porn Stars'],
   },
   {
     label: 'Dildos', to: '/tienda?cat=dildos',

@@ -65,7 +65,6 @@ function add(id: string) {
 .sets article{border-radius:20px;overflow:hidden;background:white;display:flex;flex-direction:column;border:1px solid #70163212}
 .fresa{--light:#f9f1ff;--base:#e3cbfa;--rim:#b699e0}
 .sandia{--light:#fff8e9;--base:#ffc8ad;--rim:#f1987d}
-.cereza{--light:#fff3f9;--base:#f9bcd0;--rim:#df87ac}
 .still{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:1.65;background:radial-gradient(ellipse at 54% 85%,#fff9,transparent 43%),linear-gradient(135deg,var(--base),var(--light) 48%,var(--base))}
 .still:before,.still:after{content:"";position:absolute;inset:14% 17% -40%;border-radius:50%;transform:rotate(-28deg);box-shadow:inset 3px 1px 4px white,inset -4px 1px 6px var(--rim),0 6px 16px #69244618}
 .still:after{inset:84% 6% -9%;background:linear-gradient(100deg,#fff2,#fffa,#fff1);transform:none}
@@ -82,10 +81,6 @@ function add(id: string) {
 .melon img{width:108%;left:-3%;top:-4%;clip-path:inset(13% 43.2% 12% 42.2% round 4% 4% 7% 7%)}
 .sunny{left:70%;top:11%;height:89%;--r:13deg}
 .sunny img{width:119%;left:-8%;top:-29%;clip-path:polygon(42.5% 33.3%,55.5% 33%,55.5% 39.4%,58% 40.5%,58% 62.2%,57% 63.3%,40.5% 63.3%,39.5% 62%,40% 41%,42.5% 39%)}
-.pink{left:38%;--r:-14deg;}
-.pink img{width:185%;left:-92%;top:-70%;clip-path:inset(46% 18% 13% 72%)}
-.cherry{left:61%;--r:12deg}
-.cherry img{width:144%;left:-10%;top:-38%;clip-path:polygon(35.6% 36%,36.5% 35.3%,47% 35.3%,48% 36%,48% 44.5%,48.4% 45%,47.1% 84%,46.4% 85.4%,36% 85.4%,35.5% 84%,35.6% 44%)}
 .count{position:absolute;top:14px;left:14px;z-index:2;background:#fffc;color:#710b2a;padding:6px 12px;border-radius:40px;font:600 12px Arial,sans-serif}
 .details{padding:clamp(16px,1.6vw,24px);display:flex;flex:1;flex-direction:column}
 .details h3{font-size:clamp(26px,2.1vw,32px)}
@@ -99,6 +94,6 @@ function add(id: string) {
 .buy small{font:11px Arial,sans-serif}
 .buy button{background:#710b2a;border:0;color:white;font:600 14px Arial,sans-serif;padding:0 18px;min-height:44px;cursor:pointer;border-radius:28px}
 .buy button:hover{background:#a52046}
-@media(max-width:960px) and (min-width:761px){.sets{grid-template-columns:repeat(3,minmax(0,1fr))}.buy button{width:100%}}
+@media(max-width:960px) and (min-width:761px){.sets{grid-template-columns:repeat(2,minmax(0,1fr))}.buy button{width:100%}}
 @media(max-width:760px){.sets{grid-template-columns:1fr}.details h3{font-size:28px}.antojos header{display:grid}.still{max-height:290px}.antojos{scroll-margin-top:86px}}
 </style>
