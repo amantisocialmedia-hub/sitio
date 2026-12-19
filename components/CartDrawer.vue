@@ -66,6 +66,7 @@ watch(open, (v) => { if (typeof document !== 'undefined') document.body.style.ov
                     <button class="cd-rm" @click="cart.removeItem(i.slug)" aria-label="Quitar">✕</button>
                   </div>
                 </TransitionGroup>
+                <CartShippingPick />
               </div>
 
               <footer class="cd-foot">
