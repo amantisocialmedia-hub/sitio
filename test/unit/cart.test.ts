@@ -61,29 +61,29 @@ describe('cart store', () => {
     expect(c.totalPrice).toBe(3000)
   })
 
-  describe('envío gratis (umbral $1,000)', () => {
-    it('el umbral es 1000', () => {
-      expect(FREE_SHIPPING_THRESHOLD).toBe(1000)
+  describe('envío gratis (umbral $600)', () => {
+    it('el umbral es 600', () => {
+      expect(FREE_SHIPPING_THRESHOLD).toBe(600)
     })
 
-    it('NO aplica con subtotal por debajo del umbral (caso del bug: $818)', () => {
+    it('NO aplica con subtotal por debajo del umbral (caso del bug: $418)', () => {
       const c = useCartStore()
-      c.addItem(P({ price: 818 }))
-      expect(c.totalPrice).toBe(818)
+      c.addItem(P({ price: 418 }))
+      expect(c.totalPrice).toBe(418)
       expect(c.freeShipping).toBe(false)
       expect(c.freeShippingRemaining).toBe(182)
     })
 
-    it('NO aplica justo por debajo del umbral ($999)', () => {
+    it('NO aplica justo por debajo del umbral ($599)', () => {
       const c = useCartStore()
-      c.addItem(P({ price: 999 }))
+      c.addItem(P({ price: 599 }))
       expect(c.freeShipping).toBe(false)
       expect(c.freeShippingRemaining).toBe(1)
     })
 
-    it('aplica con subtotal exactamente igual al umbral ($1,000) — comparador >=', () => {
+    it('aplica con subtotal exactamente igual al umbral ($600) — comparador >=', () => {
       const c = useCartStore()
-      c.addItem(P({ price: 1000 }))
+      c.addItem(P({ price: 600 }))
       expect(c.freeShipping).toBe(true)
       expect(c.freeShippingRemaining).toBe(0)
     })
@@ -104,7 +104,7 @@ describe('cart store', () => {
       expect(c.freeShipping).toBe(false)
       // Un solo artículo caro: 1 ítem pero subtotal sobre el umbral → gratis.
       c.clearCart()
-      c.addItem(P({ slug: 'caro', price: 1200 }), 1)
+      c.addItem(P({ slug: 'caro', price: 800 }), 1)
       expect(c.totalItems).toBe(1)
       expect(c.freeShipping).toBe(true)
     })
@@ -113,7 +113,7 @@ describe('cart store', () => {
   // El carrito y el servidor tienen que medir el umbral IGUAL. Hasta el
   // 27-ago-2026 el carrito lo mediía sobre el subtotal sin descuento y el
   // servidor (server/utils/costoEnvio.ts) sobre el subtotal con descuento: una
-  // compra de $1,200 con cupón de $300 decía "Envío GRATIS" en pantalla y
+  // compra de $800 con cupón de $300 decía "Envío GRATIS" en pantalla y
   // Mercado Pago cobraba el envío de todos modos. El cliente veía un total y
   // pagaba otro.
   describe('envío gratis y cupones', () => {
@@ -121,17 +121,17 @@ describe('cart store', () => {
 
     it('el umbral se mide sobre lo que el cliente REALMENTE paga', () => {
       const c = useCartStore()
-      c.addItem(P({ price: 1200 }))
+      c.addItem(P({ price: 800 }))
       expect(c.freeShipping).toBe(true) // sin cupón sí califica
       c.applyCoupon(CUPON)
-      expect(c.totalWithDiscount).toBe(900)
-      expect(c.freeShipping).toBe(false) // paga $900: no califica
+      expect(c.totalWithDiscount).toBe(500)
+      expect(c.freeShipping).toBe(false) // paga $500: no califica
       expect(c.freeShippingRemaining).toBe(100)
     })
 
     it('quitar el cupón devuelve el envío gratis', () => {
       const c = useCartStore()
-      c.addItem(P({ price: 1200 }))
+      c.addItem(P({ price: 800 }))
       c.applyCoupon(CUPON)
       expect(c.freeShipping).toBe(false)
       c.removeCoupon()
@@ -150,7 +150,7 @@ describe('cart store', () => {
   })
 
   // El mensaje que le sale al cliente y el pedido que /api/order-whatsapp guarda
-  // son la MISMA venta. Si el mensaje dijera $824 y en la pantalla de Nancy
+  // son la MISMA venta. Si el mensaje dijera $424 y en la pantalla de Nancy
   // apareciera $894, alguien acaba cobrando de menos.
   describe('whatsappOrderUrl con cobro de envío', () => {
     const conEnvio = (costo: number) =>
@@ -165,11 +165,11 @@ describe('cart store', () => {
     it('desglosa el envío y suma el total bajo el umbral', () => {
       conEnvio(70) // Una variable antigua ya no altera la regla de $80
       const c = useCartStore()
-      c.addItem(P({ price: 412 }), 2) // subtotal 824
+      c.addItem(P({ price: 212 }), 2) // subtotal 424
       const text = decodeURIComponent(c.whatsappOrderUrl().split('text=')[1])
-      expect(text).toContain('Subtotal: $824 MXN')
+      expect(text).toContain('Subtotal: $424 MXN')
       expect(text).toContain('Envío: $80 MXN')
-      expect(text).toContain('Total: $904 MXN')
+      expect(text).toContain('Total: $504 MXN')
     })
 
     it('sobre el umbral no menciona envío y el total es el subtotal', () => {
@@ -183,10 +183,10 @@ describe('cart store', () => {
 
     it('sin variable también cobra $80', () => {
       const c = useCartStore()
-      c.addItem(P({ price: 412 }), 2)
+      c.addItem(P({ price: 212 }), 2)
       const text = decodeURIComponent(c.whatsappOrderUrl().split('text=')[1])
       expect(text).toContain('Envío: $80 MXN')
-      expect(text).toContain('Total: $904 MXN')
+      expect(text).toContain('Total: $504 MXN')
     })
   })
 

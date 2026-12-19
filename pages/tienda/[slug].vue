@@ -472,7 +472,7 @@ useSeoMeta({
           <div class="trustlist">
             <div class="ti"><span class="e">🔒</span><div><b>Compra Segura</b><p>Pago cifrado y cargo neutral en tu estado de cuenta.</p></div></div>
             <div class="ti"><span class="e">🕵️</span><div><b>100% Discreto</b><p>Caja sin marca y remitente genérico. Nadie sabrá qué contiene.</p></div></div>
-            <div class="ti"><span class="e">🚚</span><div><b>Envío Gratis desde $1,000</b><p>Entrega de 3 a 5 días hábiles a todo México.</p></div></div>
+            <div class="ti"><span class="e">🚚</span><div><b>Envíos nacionales</b><p>Entrega de 3 a 5 días hábiles a todo México.</p></div></div>
             <div class="ti"><span class="e">✅</span><div><b>Body-safe</b><p>Materiales hipoalergénicos, aptos para tu cuerpo.</p></div></div>
             <div class="ti"><span class="e">🛡️</span><div><b>Garantía</b><p>Contra defectos de fábrica por 30 días.</p></div></div>
           </div>
@@ -502,7 +502,7 @@ useSeoMeta({
             </div>
             <div v-else-if="tab === 'env'" key="env">
               <p>Envío 100% discreto a todo México, en empaque neutro sin etiquetas que revelen el contenido.</p>
-              <p>Envío gratis en compras desde $1,000. Tiempo de entrega estimado: 3 a 5 días hábiles.</p>
+              <p>La entrega tarda de 3 a 5 días hábiles. Consulta el costo en tu carrito.</p>
             </div>
             <div v-else key="gar">
               <p>Todos nuestros productos tienen garantía contra defectos de fábrica por 30 días.</p>

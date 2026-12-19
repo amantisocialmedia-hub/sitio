@@ -1,4 +1,7 @@
-<script setup lang="ts">useHead({ title: 'Formas de envío — AMANTI' })</script>
+<script setup lang="ts">
+import { SHIPPING_COST } from '~/utils/shipping'
+useHead({ title: 'Formas de envío — AMANTI' })
+</script>
 <template>
   <PageHeader title="Formas de Envío" subtitle="Discreto, rápido y a todo México." current="Envíos" />
   <div class="prose">
@@ -17,9 +20,7 @@
 
     <h2>Costos de envío</h2>
     <ul>
-      <li><b>Envío gratis</b> en compras desde $1,000 MXN.</li>
-      <li><b>Envío estándar:</b> $99 MXN.</li>
-      <li><b>Envío express</b> (disponible): $199 MXN.</li>
+      <li>El envío cuesta <b>${{ SHIPPING_COST }} MXN</b> a todo México. Verás el importe final en tu carrito antes de pagar.</li>
     </ul>
 
     <h2>Empaque discreto</h2>

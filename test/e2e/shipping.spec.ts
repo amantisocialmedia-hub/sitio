@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-for (const [subtotal, envio, total] of [[262,80,342],[999.99,80,1079.99],[1000,0,1000],[1200,0,1200]]) {
+for (const [subtotal, envio, total] of [[262,80,342],[599.99,80,679.99],[600,0,600],[1200,0,1200]]) {
   test('resumen y botón: subtotal ' + subtotal, async ({ context, page, baseURL }) => {
     await context.addCookies([{ name: 'amanti_age_ok', value: '1', url: baseURL! }, { name: 'amanti_cookie_consent', value: 'rejected', url: baseURL! }])
     // Fixtures de UI: el servidor nunca acepta estos slugs (probado por resolveItems).

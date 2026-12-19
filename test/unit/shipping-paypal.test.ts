@@ -7,7 +7,7 @@ import { crearOrdenPaypal } from '~/server/utils/paypal'
 
 afterEach(() => vi.unstubAllGlobals())
 describe('carrito → precios autoritativos → solicitud PayPal (sin red)', () => {
-  it.each([[262,80],[999.99,80],[1000,0],[1000.01,0]])('subtotal %s: envío %s en el cuerpo HTTP', async (subtotal, shippingCost) => {
+  it.each([[262,80],[599.99,80],[600,0],[600.01,0]])('subtotal %s: envío %s en el cuerpo HTTP', async (subtotal, shippingCost) => {
     setActivePinia(createPinia())
     const cart = useCartStore()
     cart.items = [{ slug: 'fixture', name: 'Producto', price: subtotal, quantity: 1, emoji: '', bg: '' }]
@@ -32,16 +32,16 @@ describe('carrito → precios autoritativos → solicitud PayPal (sin red)', () 
     expect(cart.shippingCost).toBe(order.shippingCost)
     expect(cart.totalToPay).toBe(order.total)
   })
-  it('cupón que baja de 1200 a 900: cobra 80; carrito vacío no cobra', () => {
+  it('cupón que baja de 800 a 500: cobra 80; carrito vacío no cobra', () => {
     setActivePinia(createPinia())
     const cart = useCartStore()
     expect(cart.shippingCost).toBe(0)
     expect(cart.totalToPay).toBe(0)
-    cart.items = [{ slug: 'fixture', name: 'Producto', price: 1200, quantity: 1, emoji: '', bg: '' }]
+    cart.items = [{ slug: 'fixture', name: 'Producto', price: 800, quantity: 1, emoji: '', bg: '' }]
     cart.applyCoupon({ code: 'TEST', type: 'fixed', value: 300, discount: 300 })
     expect(cart.freeShipping).toBe(false)
     expect(cart.freeShippingRemaining).toBe(100)
-    expect(cart.shippingCost).toBe(calcularEnvio(900))
-    expect(cart.totalToPay).toBe(980)
+    expect(cart.shippingCost).toBe(calcularEnvio(500))
+    expect(cart.totalToPay).toBe(580)
   })
 })

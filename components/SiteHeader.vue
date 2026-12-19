@@ -165,7 +165,7 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
 
 <template>
   <div v-if="isFloralHome && CAMPANA.activa" class="floral-announcement">{{ CAMPANA_PCT }}% de descuento · Tu precio ya lo incluye</div>
-  <div v-else-if="isFloralHome" class="home-benefits"><span>Envío 100% discreto</span><span>Envío gratis desde $1,000</span><span>Pago seguro</span></div>
+  <div v-else-if="isFloralHome" class="home-benefits"><span>Envío 100% discreto</span><span>Envíos a todo México</span><span>Pago seguro</span></div>
   <div v-else class="strip0"></div>
   <header class="nav" :class="{ 'nav--hidden': navHidden && !searchOpen, 'nav--floral': isFloralHome }">
     <div class="nav-in">
