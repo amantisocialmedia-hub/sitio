@@ -47,8 +47,7 @@ describe('subcategorías — filtrado (bug 4: muestra SOLO sus productos)', () =
   })
 
   it('una subcategoría sin palabras clave equivale a la categoría completa', () => {
-    // "Anillos Retardantes" -> categoría retardantes completa.
-    expect(bySubcategory('anillos-retardantes').length).toBe(byCategory('retardantes').length)
+    expect(subcatBySlug('anillos-retardantes')).toBeUndefined()
   })
 
   it('bySubcategory con slug inexistente devuelve []', () => {

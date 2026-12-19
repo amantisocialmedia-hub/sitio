@@ -21,36 +21,6 @@
       "statusCode": 301
     },
     {
-      "source": "/product-page/retardante-extra-maximum-delay-lube-1-5-oz",
-      "destination": "/tienda/extra-maximum-delay-lubricant",
-      "statusCode": 301
-    },
-    {
-      "source": "/product-page/sta-hard-0-5oz-crema-retardante",
-      "destination": "/tienda/sta-hard-crema-0-5-oz",
-      "statusCode": 301
-    },
-    {
-      "source": "/product-page/sta-hard-1-5oz-crema-retardante",
-      "destination": "/tienda/sta-hard-crema-1-5-oz",
-      "statusCode": 301
-    },
-    {
-      "source": "/product-page/fireant-delay-spray",
-      "destination": "/tienda/fire-ant-delay-spray-10-ml",
-      "statusCode": 301
-    },
-    {
-      "source": "/product-page/super-load-delay-spray",
-      "destination": "/tienda/super-load-delay-spray-10-ml",
-      "statusCode": 301
-    },
-    {
-      "source": "/product-page/admiral-erect-sta-hard-serum-4oz",
-      "destination": "/tienda/admiral-erect-sta-hard-serum",
-      "statusCode": 301
-    },
-    {
       "source": "/product-page/goggy-masturbator-egg-box-x6",
       "destination": "/tienda/huevo-masturbador-goggy",
       "statusCode": 301

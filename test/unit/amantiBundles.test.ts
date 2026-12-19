@@ -8,11 +8,11 @@ const { getBySlug } = useProducts()
 const sets = availableBundles(getBySlug)
 beforeEach(() => setActivePinia(createPinia()))
 describe('Hoy se antoja', () => {
-  it('muestra tres combinaciones con sus componentes', () => {
-    expect(sets.map(s => s.id)).toEqual(['fresa','sandia','cereza'])
-    expect(sets.map(s => s.pieces.length)).toEqual([2,3,2])
+  it('muestra dos combinaciones con sus componentes', () => {
+    expect(sets.map(s => s.id)).toEqual(['fresa','sandia'])
+    expect(sets.map(s => s.pieces.length)).toEqual([2,3])
   })
-  it.each([0,1,2])('añade solo las piezas faltantes del paquete %s', i => {
+  it.each([0,1])('añade solo las piezas faltantes del paquete %s', i => {
     const cart = useCartStore()
     const set = sets[i]
     cart.addItem(set.pieces[0].item)
@@ -27,7 +27,7 @@ describe('Hoy se antoja', () => {
   it.each([undefined,{agotado:true},{images:[]},{price:0}])('oculta el paquete incompleto (%o)', patch => {
     const list=availableBundles(slug=>slug===sets[0].pieces[0].slug ?
       (patch ? {...getBySlug(slug)!,...patch} : undefined) : getBySlug(slug))
-    expect(list.map(s=>s.id)).toEqual(['cereza'])
+    expect(list.map(s=>s.id)).toEqual([])
   })
   it('actualiza el total al cambiar un precio', () => {
     const list=availableBundles(slug=>slug===sets[0].pieces[0].slug ?
