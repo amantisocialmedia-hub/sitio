@@ -12,7 +12,7 @@ const usuario = useSupabaseUser()
 
 // Umbral de envío gratis (regla compartida con el servidor): barra de progreso motivacional.
 const freeLeft = computed(() => cart.freeShippingRemaining)
-const freePct = computed(() => Math.min(100, Math.round((cart.totalWithDiscount / FREE_SHIPPING_THRESHOLD) * 100)))
+const freePct = computed(() => Math.min(100, Math.floor((cart.totalWithDiscount / FREE_SHIPPING_THRESHOLD) * 100)))
 
 const loading = ref(false)
 const stripeLoading = ref(false)
@@ -282,7 +282,7 @@ useHead({ title: 'Tu carrito — AMANTI' })
 <template>
   <div class="wrap">
     <div class="benefits">
-      <div class="b"><span class="e">🚚</span> Envíos Gratis desde $1,000</div>
+      <div class="b"><span class="e">🚚</span> Envío gratis desde ${{ FREE_SHIPPING_THRESHOLD }}</div>
       <div class="b"><span class="e">🕵️</span> 100% Discreto</div>
       <div class="b"><span class="e">💳</span> Facilidades de Pago</div>
     </div>
@@ -350,9 +350,9 @@ useHead({ title: 'Tu carrito — AMANTI' })
         <h3>Resumen del Pedido</h3>
 
         <!-- Barra de envío gratis con faltante exacto -->
-        <div class="freeship" :class="{ done: freeLeft === 0 }">
-          <p class="fs-msg" v-if="freeLeft > 0">Te faltan <b>{{ peso(freeLeft) }}</b> para <b>envío GRATIS</b> 🚚</p>
-          <p class="fs-msg" v-else>🎉 ¡Ya tienes <b>envío GRATIS</b>!</p>
+        <div class="freeship" aria-live="polite" :class="{ done: freeLeft === 0 }">
+          <p class="fs-msg" v-if="freeLeft > 0">Te faltan <b>{{ peso(freeLeft) }}</b> para recibir tu pedido con <b>envío gratis</b>.</p>
+          <p class="fs-msg" v-else>¡Ya tienes <b>envío gratis</b>!</p>
           <div class="cd-track"><div class="cd-fill" :style="{ width: freePct + '%' }"></div></div>
         </div>
 

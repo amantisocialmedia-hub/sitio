@@ -61,10 +61,7 @@ export const useCartStore = defineStore('cart', {
     // Comparación >= : con subtotal exactamente igual al umbral, ya es gratis.
     //
     // Se mide DESPUÉS del cupón, sobre lo que el cliente realmente paga. Tiene que
-    // ser el mismo criterio que server/utils/costoEnvio.ts: si aquí se midiera
-    // sobre el subtotal sin descuento, una compra de $1,200 con cupón de $300
-    // diría "Gratis" en el carrito y Mercado Pago cobraría el envío de todos
-    // modos — el cliente vería un total y pagaría otro.
+    // ser el mismo criterio que server/utils/costoEnvio.ts.
     freeShipping(): boolean {
       return this.totalWithDiscount >= FREE_SHIPPING_THRESHOLD
     },
@@ -76,7 +73,7 @@ export const useCartStore = defineStore('cart', {
     },
     // Cuánto falta para alcanzar el envío gratis (0 si ya califica).
     freeShippingRemaining(): number {
-      return Math.max(0, FREE_SHIPPING_THRESHOLD - this.totalWithDiscount)
+      return Math.max(0, round2(FREE_SHIPPING_THRESHOLD - this.totalWithDiscount))
     },
     // Descuento del cupón validado por el servidor (acotado al subtotal vigente por seguridad).
     // Solo previsualización; el servidor recalcula y es la autoridad al cobrar.

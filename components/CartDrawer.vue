@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { FREE_SHIPPING_THRESHOLD } from '~/utils/shipping'
 const cart = useCartStore()
-const { peso } = useProducts()
+const peso = (n: number) => '$ ' + n.toLocaleString('es-MX', { maximumFractionDigits: 2 })
 const { open, openCart, closeCart } = useCartUI()
 
 // Umbral de envío gratis: fuente única en el store (mismo que /carrito).
@@ -35,9 +35,9 @@ watch(open, (v) => { if (typeof document !== 'undefined') document.body.style.ov
               <button class="cd-x" @click="closeCart" aria-label="Cerrar">✕</button>
             </header>
 
-            <div class="cd-ship">
-              <p v-if="remaining > 0">Te faltan <b>{{ peso(remaining) }}</b> para <b>envío gratis</b> 🚚</p>
-              <p v-else>¡Listo! Tienes <b>envío gratis</b> 💜</p>
+            <div v-if="!cart.isEmpty" class="cd-ship" aria-live="polite">
+              <p v-if="remaining > 0"><b>Envío gratis desde ${{ FREE_SHIPPING_THRESHOLD }}</b>. Te faltan {{ peso(remaining) }}.</p>
+              <p v-else>¡Ya tienes <b>envío gratis</b>!</p>
               <div class="cd-track"><div class="cd-fill" :style="{ width: pct + '%' }"></div></div>
             </div>
 
@@ -69,7 +69,9 @@ watch(open, (v) => { if (typeof document !== 'undefined') document.body.style.ov
               </div>
 
               <footer class="cd-foot">
-                <div class="cd-sub"><span>Subtotal</span><span>{{ peso(cart.totalPrice) }}</span></div>
+                <div class="cd-sub"><span>{{ cart.discount ? 'Subtotal con descuento' : 'Subtotal' }}</span><span>{{ peso(cart.totalWithDiscount) }}</span></div>
+                <div class="cd-sub"><span>Envío</span><span>{{ cart.freeShipping ? 'Gratis' : peso(cart.shippingCost) }}</span></div>
+                <div class="cd-sub"><span>Total</span><span>{{ peso(cart.totalToPay) }}</span></div>
                 <NuxtLink to="/carrito" class="btn magenta block" @click="closeCart">Ir a pagar</NuxtLink>
                 <button class="btn outline block" @click="closeCart">Seguir comprando</button>
               </footer>
