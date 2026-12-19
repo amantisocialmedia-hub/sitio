@@ -15,7 +15,26 @@ const q = ref('')
 const quick = ref('') // chip rápido: '' | 'top' | 'nuevos'
 const showFilters = ref(false) // toggle de filtros en móvil (en desktop el aside siempre se muestra)
 
-function setQuick(v: string) { selectedSub.value = ''; quick.value = quick.value === v ? '' : v }
+// Selección por tipo de producto a partir de Top ventas de Platanomelón MX y Cake.
+const marketPicks = [
+  "rosa-loving-joy",
+  "duo-vibrating-super-ring",
+  "entice-isabella",
+  "ovo-s2",
+  "ultra-power-bullet-8",
+  "ovo-r6-remote-violet-4053856998270",
+  "invincible-pink",
+  "posh-7-function-lover-s-remote-716770075703",
+  "jack-rabbit-advanced",
+  "wet-flavored-lubricant-strawberry-3-1-oz-716222264044"
+]
+function setQuick(v: string) {
+  const { sub, seleccion, ...rest } = route.query
+  const next = quick.value === v ? '' : v
+  selectedSub.value = ''
+  quick.value = next
+  navigateTo({ path: '/tienda', query: next ? { ...rest, seleccion: next } : rest })
+}
 
 // Bloquea el scroll del fondo mientras el bottom-sheet de filtros está abierto (móvil).
 // Al CERRAR los filtros, vuelve al inicio para mostrar los resultados desde arriba (antes el
@@ -32,6 +51,8 @@ const amantiCount = computed(() => products.filter(p => p.brand === 'AMANTI Sele
 
 // Sincroniza con la URL (?cat= / ?sub= / ?q=)
 function syncFromRoute() {
+  const pick = route.query.seleccion
+  quick.value = pick === 'top' || pick === 'nuevos' ? pick : ''
   const cat = route.query.cat as string | undefined
   const sub = (route.query.sub as string) || ''
   selectedSub.value = sub
@@ -69,16 +90,16 @@ const filtered = computed(() => {
     if (sub) list = list.filter(p => matchesSub(p, sub))
   }
   if (onlyAmanti.value) list = list.filter(p => p.brand === 'AMANTI Select')
-  if (quick.value === 'top') list = list.filter(p => p.hot)
-  if (quick.value === 'nuevos') list = list.filter(p => p.featured)
+  if (quick.value === 'top') list = list.filter(p => !p.agotado && marketPicks.includes(p.slug)).sort((a,b) => marketPicks.indexOf(a.slug) - marketPicks.indexOf(b.slug))
+  if (quick.value === 'nuevos') list = list.filter(p => !p.agotado && p.badge === 'nuevo').reverse()
   // Parte la consulta en palabras y las pide todas, sin acentos. Ver utils/buscar.ts:
   // antes era un includes() de la frase completa y «Lubricante coco» daba cero.
   if (q.value) list = list.filter(p => coincideBusqueda(p, q.value))
   if (priceMin.value != null) list = list.filter(p => p.price >= priceMin.value!)
   if (priceMax.value != null) list = list.filter(p => p.price <= priceMax.value!)
   switch (sort.value) {
-    case 'top': list.sort((a, b) => (Number(b.hot) - Number(a.hot)) || (b.rating - a.rating)); break
-    case 'nuevos': list.sort((a, b) => (Number(b.featured) - Number(a.featured)) || (b.rating - a.rating)); break
+    case 'top': list.sort((a,b) => (marketPicks.indexOf(a.slug) < 0 ? Infinity : marketPicks.indexOf(a.slug)) - (marketPicks.indexOf(b.slug) < 0 ? Infinity : marketPicks.indexOf(b.slug))); break
+    case 'nuevos': list.sort((a,b) => products.indexOf(b) - products.indexOf(a)); break
     case 'precio-asc': list.sort((a, b) => a.price - b.price); break
     case 'precio-desc': list.sort((a, b) => b.price - a.price); break
     case 'az': list.sort((a, b) => a.name.localeCompare(b.name)); break
@@ -102,6 +123,8 @@ watch(q, (term) => {
 }, { immediate: true })
 
 const title = computed(() => {
+  if (quick.value === 'top') return 'Más vendidos'
+  if (quick.value === 'nuevos') return 'Novedades'
   if (q.value) return `Resultados: “${q.value}”`
   if (selectedSub.value) {
     const sub = subcatBySlug(selectedSub.value)
@@ -119,6 +142,8 @@ const heroImage = computed(() => {
   return ''
 })
 const blurb = computed(() => {
+  if (quick.value === 'top') return 'Una selección de Amanti inspirada en los tipos de juguetes más vendidos en otras tiendas de México.'
+  if (quick.value === 'nuevos') return 'Las últimas incorporaciones a la tienda, listas para descubrir.'
   if (selectedCats.value.length === 1) return categories.find(c => c.slug === selectedCats.value[0])?.blurb || ''
   return 'Descubre el universo del placer en AMANTI: vibradores, juguetes para parejas, lubricantes y más. Calidad, discreción y mucha variedad — sin tabúes.'
 })
@@ -136,7 +161,7 @@ const guide = computed(() => {
     : null
 })
 const shopTitle = computed(() => {
-  const generic = !q.value && !selectedSub.value && !selectedCats.value.length
+  const generic = !quick.value && !q.value && !selectedSub.value && !selectedCats.value.length
   return (collection.value?.title || (generic ? 'Juguetes sexuales y bienestar íntimo en México' : title.value)) + ' — AMANTI'
 })
 const summary = computed(() => collection.value?.description || blurb.value)
@@ -155,6 +180,7 @@ function toggleCat(slug: string) {
     : [...selectedCats.value, slug]
 }
 function clearAll() {
+  if (route.query.seleccion) navigateTo('/tienda')
   selectedCats.value = []; selectedSub.value = ''; onlyAmanti.value = false; quick.value = ''
   priceMin.value = null; priceMax.value = null; q.value = ''
 }
@@ -171,6 +197,7 @@ function pickCat(slug: string) {
 // manda sobre la categoría: sin esto, una transversal como "Oral" —que a propósito no fija
 // ?cat=— caía al "o del catálogo" y enseñaba vibradores en la página de sexo oral.
 const bannerProducts = computed(() => {
+  if (quick.value) return filtered.value.slice(0, 5)
   const base = selectedSub.value
     ? bySubcategory(selectedSub.value)
     : selectedCats.value.length === 1
