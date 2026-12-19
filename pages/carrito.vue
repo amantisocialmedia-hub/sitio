@@ -356,6 +356,8 @@ useHead({ title: 'Tu carrito — AMANTI' })
           <div class="cd-track"><div class="cd-fill" :style="{ width: freePct + '%' }"></div></div>
         </div>
 
+        <CartShippingPick :busy="couponBusy || loading || stripeLoading" />
+
         <!-- Cupón de descuento. Durante una campaña global el servidor no los
              acepta (el precio ya viene rebajado), así que ni se ofrece el campo. -->
         <div v-if="CUPONES_ACEPTADOS" class="couponbox">
