@@ -1,3 +1,4 @@
+import { bundleSavings } from '~/utils/amantiBundles'
 import { defineStore } from 'pinia'
 import productsData from '~/data/products.json'
 import { aplicarCampana } from '~/utils/campana'
@@ -69,6 +70,7 @@ export const useCartStore = defineStore('cart', {
   }),
 
   getters: {
+    bundles: state => bundleSavings(state.items),
     totalItems: (state) => state.items.reduce((s, i) => s + i.quantity, 0),
     totalPrice: (state) => state.items.reduce((s, i) => s + i.price * i.quantity, 0),
     isEmpty: (state) => state.items.length === 0,
@@ -95,6 +97,7 @@ export const useCartStore = defineStore('cart', {
     // Descuento del cupón validado por el servidor (acotado al subtotal vigente por seguridad).
     // Solo previsualización; el servidor recalcula y es la autoridad al cobrar.
     discount(): number {
+      if (this.bundles.discount) return this.bundles.discount
       if (!this.coupon) return 0
       return Math.min(round2(this.coupon.discount), this.totalPrice)
     },
@@ -165,7 +168,9 @@ export const useCartStore = defineStore('cart', {
       // dijera un total y en la pantalla de Nancy apareciera otro, alguien acaba
       // cobrando de menos. El monto sale de la misma regla que usa el servidor.
       const envio = this.shippingCost
-      if (this.coupon && this.discount > 0) {
+      if (this.bundles.discount) {
+        for (const b of this.bundles.applied) msg += '\n' + b.name + ' × ' + b.count + ': −$' + b.amount.toLocaleString('es-MX') + ' MXN'
+      } else if (this.coupon && this.discount > 0) {
         msg += `\nSubtotal: $${this.totalPrice.toLocaleString('es-MX')} MXN`
         msg += `\nCupón ${this.coupon.code}: −$${this.discount.toLocaleString('es-MX')} MXN`
       } else if (envio > 0) {

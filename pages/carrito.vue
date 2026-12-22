@@ -360,7 +360,7 @@ useHead({ title: 'Tu carrito — AMANTI' })
 
         <!-- Cupón de descuento. Durante una campaña global el servidor no los
              acepta (el precio ya viene rebajado), así que ni se ofrece el campo. -->
-        <div v-if="CUPONES_ACEPTADOS" class="couponbox">
+        <div v-if="CUPONES_ACEPTADOS && !cart.bundles.discount" class="couponbox">
           <div v-if="cart.coupon" class="coupon-applied">
             <span class="ca-info">✓ Cupón <b>{{ cart.coupon.code }}</b> aplicado</span>
             <button type="button" class="ca-remove" @click="removeCoupon">Quitar</button>
@@ -380,7 +380,11 @@ useHead({ title: 'Tu carrito — AMANTI' })
         </div>
 
         <div class="sline"><span>Subtotal</span><span>{{ peso(cart.totalPrice) }}</span></div>
-        <div v-if="cart.discount > 0" class="sline discount">
+        <div v-for="offer in cart.bundles.applied" :key="offer.id" class="sline discount">
+          <span>{{ offer.name }} <small v-if="offer.count > 1">× {{ offer.count }}</small></span>
+          <span class="disc-val">−{{ peso(offer.amount) }}</span>
+        </div>
+        <div v-if="cart.discount > 0 && !cart.bundles.discount" class="sline discount">
           <span>Descuento <b class="cpill">{{ cart.coupon?.code }}</b></span>
           <span class="disc-val">−{{ peso(cart.discount) }}</span>
         </div>
