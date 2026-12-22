@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { availableBundles } from '~/utils/amantiBundles'
 const { getBySlug } = useProducts()
+const drop = getBySlug('teardrop-716770064714')
 const showBundles = availableBundles(getBySlug).length > 0
 const selection = [
   'whisper-micro-heated-purple-716770050205', 'rosa-loving-joy',
@@ -34,6 +35,27 @@ const stories = [
       </div>
     </section>
     <StarterGuide compact class="first-time" />
+    <NuxtLink v-if="drop && !drop.agotado && drop.price > 0" class="drop" :to="'/tienda/' + drop.slug">
+      <svg class="drop-art" viewBox="0 0 510 310" aria-hidden="true">
+        <defs>
+          <clipPath id="teardrop-outline">
+            <path d="M339 146 C369 132 390 163 377 206 C367 246 332 273 317 320 L290 400 C281 432 301 444 293 476 L273 532 Q269 544 239 534 Q210 524 213 513 L229 455 C239 422 254 422 265 395 L290 312 C305 265 292 230 308 188 Q320 155 339 146Z"/>
+          </clipPath>
+        </defs>
+        <g transform="translate(255 155) rotate(38) translate(-296 -342)">
+          <image :href="drop.images[0]" width="600" height="600" clip-path="url(#teardrop-outline)" />
+        </g>
+      </svg>
+      <div class="drop-copy">
+        <span>En foco · {{ drop.brand }}</span>
+        <h2>Gota <em>Violeta</em></h2>
+        <p>Una gota, varios ritmos. Tú eliges.</p>
+      </div>
+      <div class="drop-action">
+        <strong>${{ drop.price.toLocaleString('es-MX') }} <small>MXN</small></strong>
+        <span>Ver producto <b aria-hidden="true">→</b></span>
+      </div>
+    </NuxtLink>
     <section v-if="selection.length" class="edit" aria-labelledby="edit-title">
       <div class="title-row">
         <h2 id="edit-title">Selección <em>Amanti</em></h2>
@@ -77,6 +99,28 @@ const stories = [
 </template>
 
 <style scoped>
+.drop{display:flex;align-items:center;justify-content:center;gap:clamp(24px,5vw,78px);margin-top:22px;padding:0 5%;border-radius:22px;color:var(--wine);text-decoration:none;background:radial-gradient(ellipse 24% 90% at 22% 95%,#c6abea88,transparent),linear-gradient(112deg,#e3d3fc,#f1e8ff 44%,#ffebe4);overflow:hidden}
+.drop-art{width:28%;max-width:278px;filter:drop-shadow(5px 12px 9px #45296847);transition:transform .3s}
+.drop-copy{padding:20px 0}
+.drop-copy span,.drop-action small{font:600 11px/1.3 Arial,sans-serif;text-transform:uppercase;letter-spacing:.15em}
+.drop-copy h2{font:normal clamp(34px,3.5vw,54px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:7px 0}
+.drop-copy p{font:17px/1.35 Georgia,serif;margin:0}
+.drop-action{display:grid;justify-items:center;gap:12px}
+.drop-action strong{font:600 28px Georgia,serif}
+.drop-action span{display:flex;align-items:center;gap:16px;border-radius:30px;background:var(--wine);color:white;padding:12px 22px;font:600 14px Arial,sans-serif}
+.drop-action b{font:20px/1 Georgia,serif}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.drop:hover .drop-art{transform:rotate(-5deg)}}
+@media(max-width:760px){
+ .drop{display:grid;grid-template-columns:37% 1fr;gap:8px 0;padding:20px 12px 20px 0;margin-top:14px}
+ .drop-art{grid-row:1/3;width:154%;max-width:none;justify-self:center;transform:rotate(-34deg)}
+ .drop-copy{padding:0}
+ .drop-copy h2{font-size:clamp(26px,7.8vw,36px)}
+ .drop-copy span,.drop-action small{font-size:10px}
+ .drop-copy p{font-size:15px;text-wrap:balance}
+ .drop-action{justify-items:start;gap:8px}
+ .drop-action strong{font-size:22px}
+ .drop-action span{font-size:13px;padding:10px 18px}
+}
 .boutique{--wine:#710b2a;color:var(--wine);background:#fffaf5;padding:0 max(4vw,calc((100% - 1260px)/2)) 16px}
 .cover{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(335px,31vw,425px);background:linear-gradient(108deg,#f8e2ef 0%,#ffdfd4 37%,#f5bda9 80%);overflow:hidden;border-radius:24px}
 .copy{padding:32px 0 32px 6%;width:49%;z-index:1}
