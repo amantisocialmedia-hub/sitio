@@ -58,7 +58,7 @@ export default defineEventHandler(async (event) => {
     form.set('line_items[0][quantity]', '1')
     form.set('line_items[0][price_data][currency]', 'mxn')
     form.set('line_items[0][price_data][unit_amount]', String(cents(order.total)))
-    form.set('line_items[0][price_data][product_data][name]', `Pedido AMANTI · cupón ${order.couponCode}`)
+    form.set('line_items[0][price_data][product_data][name]', order.couponCode ? `Pedido AMANTI · cupón ${order.couponCode}` : 'Pedido AMANTI · paquetes')
   } else {
     order.items.forEach((i, idx) => {
       form.set(`line_items[${idx}][quantity]`, String(i.quantity))

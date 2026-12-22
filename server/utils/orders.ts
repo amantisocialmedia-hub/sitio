@@ -1,3 +1,4 @@
+import { bundleSavings } from '../../utils/amantiBundles'
 import type { H3Event } from 'h3'
 import { serverSupabaseUser } from '#supabase/server'
 import {
@@ -92,8 +93,9 @@ export async function createPendingOrder(
   // Cupón: se RE-VALIDA y RE-CALCULA server-side contra el subtotal REAL. Nunca confiamos en el
   // descuento que mande el cliente. Si el código viene pero es inválido, rechazamos con mensaje.
   let couponCode: string | null = null
-  let discount = 0
+  let discount = bundleSavings(resolved).discount
   const codeNorm = normalizeCode(couponCodeRaw)
+  if (codeNorm && discount) throw createError({ statusCode: 400, message: 'Los paquetes no se combinan con cupones.' })
   if (codeNorm) {
     const { data: coupon, error: cErr } = await admin
       .from('coupons')

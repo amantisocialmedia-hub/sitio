@@ -70,6 +70,9 @@ watch(open, (v) => { if (typeof document !== 'undefined') document.body.style.ov
               </div>
 
               <footer class="cd-foot">
+                <div v-for="offer in cart.bundles.applied" :key="offer.id" class="cd-sub">
+                  <span>{{ offer.name }} × {{ offer.count }}</span><span>−{{ peso(offer.amount) }}</span>
+                </div>
                 <div class="cd-sub"><span>{{ cart.discount ? 'Subtotal con descuento' : 'Subtotal' }}</span><span>{{ peso(cart.totalWithDiscount) }}</span></div>
                 <div class="cd-sub"><span>Envío</span><span>{{ cart.freeShipping ? 'Gratis' : peso(cart.shippingCost) }}</span></div>
                 <div class="cd-sub"><span>Total</span><span>{{ peso(cart.totalToPay) }}</span></div>
