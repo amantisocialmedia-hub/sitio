@@ -21,14 +21,13 @@ const stories = [
   <div class="boutique">
     <section class="cover" aria-labelledby="cover-title">
       <div class="copy">
-        <span class="kicker">Un momento solo para ti</span>
-        <h1 id="cover-title">El arte de<br><em>consentirte.</em></h1>
-        <p>Un poco de curiosidad. Mucho por descubrir.</p>
-        <NuxtLink class="shop" to="/tienda">Explorar la tienda <span aria-hidden="true">→</span></NuxtLink>
-        <a v-if="showBundles" class="sets-link" href="#hoy-se-antoja">Ver paquetes ↓</a>
+        <span class="kicker">Esta Navidad, regala algo diferente</span>
+        <h1 id="cover-title">Hay regalos que<br>se disfrutan<br><em>en privado.</em></h1>
+        <p>Para ti, para dos o para sorprender a alguien especial.</p>
+        <a class="shop" :href="selection.length ? '#regalos' : '/tienda'">Descubrir regalos <span aria-hidden="true">→</span></a>
       </div>
       <div class="scene">
-        <img class="stage" src="/home/cristal/escena.webp" alt="" width="1448" height="1086" fetchpriority="high">
+        <img class="stage" src="/home/navidad.webp" alt="" width="1536" height="1024" fetchpriority="high">
         <NuxtLink class="piece rose" to="/tienda/rosa-loving-joy"><NuxtImg src="/products/rosa-loving-joy_2.png" width="520" format="webp" alt="Rosa Loving Joy" /></NuxtLink>
         <NuxtLink class="piece aqua" to="/tienda/ultra-power-bullet-8"><NuxtImg src="/products/ultra-power-bullet-8_1.png" width="600" format="webp" alt="Pulso Turquesa" /></NuxtLink>
         <NuxtLink class="piece lilac" to="/tienda/ovo-s2"><NuxtImg src="/products/ovo-s2_1.png" width="360" format="webp" alt="OVO S2" /></NuxtLink>
@@ -56,7 +55,7 @@ const stories = [
         <span>Ver producto <b aria-hidden="true">→</b></span>
       </div>
     </NuxtLink>
-    <section v-if="selection.length" class="edit" aria-labelledby="edit-title">
+    <section v-if="selection.length" id="regalos" class="edit" aria-labelledby="edit-title">
       <div class="title-row">
         <h2 id="edit-title">Selección <em>Amanti</em></h2>
         <NuxtLink to="/tienda">Ver todo →</NuxtLink>
@@ -122,36 +121,35 @@ const stories = [
  .drop-action span{font-size:13px;padding:10px 18px}
 }
 .boutique{--wine:#710b2a;color:var(--wine);background:#fffaf5;padding:0 max(4vw,calc((100% - 1260px)/2)) 16px}
-.cover{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(335px,31vw,425px);background:linear-gradient(108deg,#f8e2ef 0%,#ffdfd4 37%,#f5bda9 80%);overflow:hidden;border-radius:24px}
-.copy{padding:32px 0 32px 6%;width:49%;z-index:1}
-.kicker{display:flex;align-items:center;gap:12px;font:600 11px/1.3 Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase}
-.kicker:before{content:'';width:30px;height:1px;background:currentColor}
-.copy h1,.title-row h2{font:400 clamp(56px,5.8vw,82px)/.97 Georgia,serif;letter-spacing:-.05em;color:inherit;text-transform:none;margin:17px 0}
+.cover{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(300px,36.25vw,497px);background:linear-gradient(112deg,#f9dce1,#ffdbcc 45%,#f3ab97);overflow:hidden;border-radius:24px}
+.copy{padding:20px 0 20px 4.4%;width:42%;box-sizing:border-box;z-index:1}
+.kicker{display:flex;align-items:center;gap:12px;font:600 clamp(9px,.8vw,11px)/1.3 Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase}
+.kicker:before{content:'✦';font-size:1.25em}
+.copy h1,.title-row h2{font:400 clamp(35px,4.75vw,65px)/1.035 Georgia,serif;letter-spacing:-.05em;color:inherit;text-transform:none;margin:17px 0}
 .boutique em{margin-left:.05em;font-family:Georgia,serif;font-style:italic;color:#ab2046}
-.copy p{font:400 clamp(15px,1.32vw,19px)/1.45 Georgia,serif;margin:0 0 22px;color:inherit}
+.copy p{text-wrap:balance;font:400 clamp(14px,1.3vw,18px)/1.45 Georgia,serif;margin:0 0 22px;color:inherit}
 .shop{display:inline-flex;gap:24px;align-items:center;padding:0 24px;min-height:48px;color:white;background:var(--wine);border-radius:40px;font:600 15px Arial,sans-serif;text-decoration:none}
 .shop span{font:23px Georgia,serif}
 .shop:hover{background:#a52046}
-.sets-link{display:inline-flex;align-items:center;min-height:44px;margin:0 12px;color:inherit;text-underline-offset:4px;font:600 14px Arial,sans-serif}
-.scene{position:absolute;inset:0 0 0 auto;height:100%;aspect-ratio:4/3;max-width:55%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 7%)}
+.edit{scroll-margin-top:105px}
+.scene{position:absolute;inset:0 0 0 auto;height:100%;width:59%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 14%)}
 .scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 :global(html.discreet) .scene{filter:blur(14px)}
 .scene{isolation:isolate}
-@media(min-width:801px){.scene .piece{width:auto;height:60%}.scene .aqua{height:64%}.scene .lilac{height:42.67%}}
 .scene .stage{object-fit:fill}
-.piece{position:absolute;display:block;aspect-ratio:1;filter:drop-shadow(4px 6px 5px #57103233);pointer-events:none}
+.piece{position:absolute;z-index:1;display:block;aspect-ratio:1;filter:drop-shadow(-5px 6px 5px #56072233);pointer-events:none}
 .piece:focus-visible{filter:drop-shadow(0 0 3px #710b2a)}
 .scene .piece img{object-fit:contain;pointer-events:auto}
-.rose{width:45%;left:10%;bottom:43.1%}
+.rose{width:37.82%;left:23.56%;bottom:19.8%}
 .rose img{clip-path:inset(18% 22% 5% 15%)}
-.aqua{width:48%;left:47%;bottom:35%}
+.aqua{width:54.25%;left:35.17%;bottom:16%;rotate:-6deg}
 .aqua img{clip-path:polygon(58.2% 12.47%,58.53% 12.6%,59.13% 13.47%,61.53% 20.07%,62.53% 23.2%,62.93% 24.73%,62.8% 25.93%,60.33% 34.67%,45.53% 83.13%,44.93% 84.53%,44.2% 85.73%,43.27% 86.67%,42.33% 87.33%,41.4% 87.67%,40.33% 87.53%,39.4% 87.07%,38.67% 86.33%,38.07% 85.33%,37.73% 84%,37.67% 82.33%,37.93% 80.27%,46.27% 33.33%,48.2% 23.33%,48.73% 21.73%,49.93% 20.13%,56.6% 13.6%)}
-.lilac{width:32%;left:34%;bottom:1%;rotate:32deg}
+.lilac{width:21.95%;left:38.74%;bottom:9.65%;rotate:56deg}
 .lilac img{clip-path:polygon(45.45% 3.27%,48.73% 3.45%,51.27% 4.18%,54% 5.45%,56.91% 7.45%,59.64% 10.18%,62.55% 13.45%,65.09% 17.09%,67.45% 21.09%,69.45% 25.27%,71.27% 29.64%,72.73% 34.73%,73.64% 39.27%,74.36% 44.36%,74.55% 49.09%,74.36% 54.18%,73.82% 59.09%,72.91% 63.82%,71.64% 68.36%,70% 72.55%,68.18% 76.73%,65.82% 80.73%,63.09% 84.55%,60.36% 87.82%,57.64% 90.36%,54.73% 92.73%,51.82% 94.73%,48.55% 96.18%,46% 96.73%,43.45% 96.55%,40.91% 95.27%,38.36% 92.91%,34.36% 88.73%,31.64% 84.91%,29.27% 80.55%,27.64% 76.36%,26.36% 71.64%,25.64% 66.91%,25.45% 60.55%,25.82% 54.73%,26.73% 48.73%,28% 42.55%,29.64% 36.18%,31.82% 29.09%,34.55% 20.91%,36.55% 13.45%,38.36% 9.27%,40.18% 6.55%,42.73% 4.36%)}
-.scene::before{content:'';position:absolute;inset:0;pointer-events:none;background:
- radial-gradient(ellipse 14% 1.6% at 31% 52.9%,#6d122da6,transparent),
- radial-gradient(ellipse 7% 1.3% at 67% 57%,#391557a3,transparent),
- radial-gradient(ellipse 14% 2.2% at 46% 94.2%,#69234591,transparent)}
+.scene::after{content:'';position:absolute;inset:0;pointer-events:none;background:
+ radial-gradient(ellipse 11% 1.7% at 41% 75%,#6d122da6,transparent),
+ radial-gradient(ellipse 4% 1.2% at 59.6% 74.5%,#6a212a70,transparent),
+ radial-gradient(ellipse 8% 1.9% at 46% 83.5%,#69234591,transparent)}
 .edit{margin:clamp(32px,3.5vw,52px) 0}
 .title-row,.floral-benefits,.advice{display:flex;align-items:center;justify-content:space-between}
 .title-row{margin-bottom:22px;gap:8px}
@@ -177,20 +175,20 @@ const stories = [
 @media(max-width:980px){
  .lineup{grid-template-columns:repeat(2,minmax(0,1fr))}
  .advice{flex-direction:column;gap:22px}
- .copy{padding-left:4%;width:47%}
- .scene{max-width:53%}
- .scene .piece{height:auto}
+ .copy{padding:16px 0 16px 3%}
+ .copy h1{margin:11px 0}
+ .copy p{margin-bottom:12px}
  .floral-benefits{gap:3vw}
 }
 @media(max-width:800px){
  .cover{display:grid;min-height:0;border-radius:18px;background:linear-gradient(140deg,#fbe5ef,#ffdbca)}
  .copy{width:100%;padding:25px 10px 0;text-align:center}
- .copy h1{font-size:clamp(44px,11.6vw,58px);margin:11px 0}
+ .copy h1{font-size:clamp(32px,10.9vw,58px);margin:11px 0}
  .copy p{font-size:15px;margin:0 auto 15px;max-width:95%}
  .kicker{justify-content:center;font-size:9px}
  .kicker:before{display:none}
  .shop{min-height:44px;font-size:14px;gap:16px}
- .scene{position:relative;inset:auto;border-radius:0;height:auto;width:100%;max-width:none;aspect-ratio:4/3;margin-top:12px;mask-image:linear-gradient(transparent,#000 5%)}
+ .scene{position:relative;inset:auto;border-radius:0;height:auto;width:100%;max-width:none;aspect-ratio:3/2;margin-top:10px;mask-image:linear-gradient(transparent,#000 10%)}
  .scene img{object-fit:cover;object-position:50% 48%}
  .title-row{margin-bottom:14px}
  .title-row h2{font-size:clamp(24px,6.8vw,34px)}
