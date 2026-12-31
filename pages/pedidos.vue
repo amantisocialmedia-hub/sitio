@@ -32,7 +32,7 @@ async function confirmPayment(p:any){
   if(cargando.value || verifying.value!==p.id)return
   cargando.value=true
   try{
-    const aviso=await $fetch<{notificado:boolean}>('/api/spei-confirmar',{method:'POST',headers:{'x-pedidos-pin':pin.value},body:{id:p.id,amount:Number(p.total),concept:concept(p.id)}})
+    const aviso=await $fetch<{notificado:boolean}>('/api/spei-confirmar',{method:'POST',headers:{'x-pedidos-pin':pin.value},body:{id:p.id,amount:Number(p.total),concept:p.shipping_address?.spei_concept || concept(p.id)}})
     verifying.value=''
     await cargar()
     feedback.value=aviso.notificado?'Pago confirmado. Zoho aceptó el correo de confirmación.':'Pago confirmado. Revisa el correo del cliente y el registro de Zoho antes de reenviar.'
@@ -140,7 +140,8 @@ definePageMeta({ layout: 'default' })
       <details v-if="transfers.length" open class="bank-list">
 <summary>SPEI · {{transfers.length}} pendientes de verificar</summary>
 <article v-for="p in transfers" :key="p.id" class="card">
-<strong>{{concept(p.id)}} · {{peso(p.total)}}</strong>
+<strong>Concepto {{p.shipping_address?.spei_concept || concept(p.id)}} · {{peso(p.total)}}</strong>
+<p v-if="p.shipping_address?.spei_concept">Folio {{concept(p.id)}}</p>
 <p>{{fecha(p.created_at)}} · {{p.shipping_address?.recipient}}</p>
 <p>{{p.shipping_address?.spei_notice?'Transferencia reportada':'Sin aviso de transferencia'}}</p>
 <button class="btn mini" @click="verifying=verifying===p.id?'':p.id">{{verifying===p.id?'Cerrar revisión':'Verificar depósito'}}</button>

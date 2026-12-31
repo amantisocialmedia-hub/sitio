@@ -24,5 +24,5 @@ export default defineEventHandler(async event => {
     throw createError({ statusCode: 503, message: 'SPEI no está disponible. Elige tarjeta o WhatsApp.' })
   }
   const order = await createPendingOrder(event, items, 'spei', body.gift, body.coupon, shipping)
-  return { id:order.id, bank, holder, clabe, total: Number(order.total), concept: 'AM' + order.id.replace(/-/g, '').slice(0,12).toUpperCase() }
+  return { id:order.id, bank, holder, clabe, total: Number(order.total), concept: order.speiConcept! }
 })

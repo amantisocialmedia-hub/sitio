@@ -21,7 +21,7 @@ async function consultar(){
 <section class="track-order">
   <span>AMANTI · ENVÍOS</span>
   <h1>Rastrear <em>mi pedido</em></h1>
-  <p>Usa el folio de tu compra o el concepto de tu transferencia SPEI. Puedes consultar sin iniciar sesión.</p>
+  <p>Usa el folio que empieza con AM y el correo de compra. El concepto numérico SPEI es solo para el banco. Puedes consultar sin iniciar sesión.</p>
   <form @submit.prevent="consultar" @input="info=null;error=''">
     <label>Folio del pedido<input required v-model.trim="folio" placeholder="AM123456789ABC" maxlength="40" :disabled="busy" autocapitalize="characters"></label>
     <label>Correo de compra<input type="email" autocomplete="email" required v-model.trim="email" maxlength="254" :disabled="busy"></label>

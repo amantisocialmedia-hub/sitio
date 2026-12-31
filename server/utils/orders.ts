@@ -1,3 +1,4 @@
+import { randomInt } from 'node:crypto'
 import { bundleSavings } from '../../utils/amantiBundles'
 import type { H3Event } from 'h3'
 import { serverSupabaseUser } from '#supabase/server'
@@ -35,6 +36,7 @@ export interface CreatedOrder {
   discount: number
   couponCode: string | null
   /** Direccion con la que se va a enviar. null = el pedido no se puede surtir. */
+  speiConcept?: string
   shippingAddress: EnvioInfo | null
   /** Lo que se cobro de envio. 0 = gratis (por umbral o porque esta apagado). */
   shippingCost: number
@@ -127,7 +129,7 @@ export async function createPendingOrder(
   // para clientes con cuenta que no capturaron nada.
   const shipping = normalizarEnvio(envio) ?? (await defaultAddressSnapshot(userId))
 
-  const { data: order, error: oErr } = await admin
+  const insertOrder = (code?:string) => admin
     .from('orders')
     .insert({
       user_id: userId,
@@ -135,12 +137,22 @@ export async function createPendingOrder(
       total,
       currency: 'MXN',
       payment_method: paymentMethod,
-      shipping_address: shipping,
+      shipping_address: code ? {...shipping, spei_concept:code} : shipping,
       coupon_code: couponCode,
       discount_amount: discount,
     })
     .select('id, total')
     .single()
+  // The partial unique index reserves the number while the transfer is pending.
+  const nextCode = () => String(randomInt(10000,100000))
+  let speiConcept = paymentMethod === 'spei' ? nextCode() : undefined
+  let result = await insertOrder(speiConcept)
+  for(let n=0; speiConcept && n<5 && result.error?.code==='23505'
+      && result.error.message.includes('orders_pending_spei_concept'); n++){
+    speiConcept = nextCode()
+    result = await insertOrder(speiConcept)
+  }
+  const {data:order,error:oErr} = result
   if (oErr || !order) {
     console.error('[orders] insert order falló:', oErr?.message)
     throw createError({ statusCode: 500, message: 'No se pudo crear el pedido.' })
@@ -172,5 +184,5 @@ export async function createPendingOrder(
     if (gErr) console.warn('[orders] no se pudo guardar gift (¿falta la columna?):', gErr.message)
   }
 
-  return { id: order.id as string, total: order.total as number, userId, items: resolved, discount, couponCode, shippingAddress: shipping, shippingCost: envioCosto }
+  return { ...(speiConcept ? {speiConcept} : {}), id: order.id as string, total: order.total as number, userId, items: resolved, discount, couponCode, shippingAddress: shipping, shippingCost: envioCosto }
 }

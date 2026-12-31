@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {suggestDestination,addressOnly} from '~/utils/deliveryHint'
 import {readCardAttempt, matchesPaidCart} from '~/utils/cardReturn'
-import {basketDigest, pendingReference, readPending, sameBasket, type PendingSpei} from '~/utils/speiSession'
+import {folioSpei, basketDigest, pendingReference, readPending, sameBasket, type PendingSpei} from '~/utils/speiSession'
 import { FREE_SHIPPING_THRESHOLD } from '~/utils/shipping'
 const route = useRoute()
 const cart = useCartStore()
@@ -301,7 +301,7 @@ async function cancelTransfer(){
   loading.value=true
   try{
     await $fetch('/api/spei-cancelar',{method:'POST',body:{id:order.id,email}})
-    cancelledCode.value=order.concept
+    cancelledCode.value=folioSpei(order.id)
     loading.value=false
     restart()
   }catch{errorMsg.value='No se pudo cancelar. Verifica el correo y consulta tu pedido antes de volver a pagar.'}
@@ -341,7 +341,7 @@ async function report(){
   const order=pending.value
   try{
     await $fetch('/api/spei-aviso',{method:'POST',body:{id:order.id}})
-    reported.value=order.concept
+    reported.value=folioSpei(order.id)
     try{sessionStorage.setItem('amanti_spei_report',reported.value)}catch{}
     const snapshot=basketSnapshot.value
     const digest=await basketDigest(snapshot)
@@ -375,7 +375,7 @@ useHead({title:'Tu carrito — AMANTI'})
 <p v-if="paidCode || reported || pending"><NuxtLink class="link" to="/seguimiento">Consultar mi pedido</NuxtLink> con el folio y mi correo.</p>
 <p v-else-if="status==='failure'">El pago no se completó. Puedes volver a intentarlo.</p>
 <p v-else-if="status==='unknown'" role="status">No podemos verificar este pago en esta pestaña. Si ya pagaste, revisa tu correo o escríbenos antes de volver a pagar.</p>
-<p v-if="reported" role="status">Aviso de transferencia recibido · {{reported}}. Tu pedido queda pendiente de verificación bancaria. No repitas el pago.</p>
+<p v-if="reported" role="status">Aviso de transferencia recibido · Folio {{reported}}. Tu pedido queda pendiente de verificación bancaria. No repitas el pago.</p>
 <section v-if="status==='pending'||status==='retry'" class="transfer-panel recovery">
 <h1 role="status">{{checkingCard?'Verificando tu pago…':'Pago por confirmar'}}</h1>
 <p v-if="!checkingCard">Aún no podemos confirmar el pago. No vuelvas a pagar. Revisa tu correo o consulta el estado aquí.</p>
@@ -384,7 +384,7 @@ useHead({title:'Tu carrito — AMANTI'})
 </section>
 <section v-else-if="ready && recovering && pending" class="transfer-panel recovery" aria-label="Transferencia pendiente">
 <h1>¿Ya hiciste la transferencia?</h1>
-<p>Tu referencia es <strong>{{pending.concept}}</strong> por <strong>{{peso(pending.total)}} MXN</strong>.</p>
+<p>Folio {{folioSpei(pending.id)}} · Concepto SPEI <strong>{{pending.concept}}</strong> por <strong>{{peso(pending.total)}} MXN</strong>.</p>
 <p>Si ya transferiste, avísanos aquí. Verificaremos el depósito antes de enviar tu pedido. Evita pagar dos veces.</p>
 <p v-if="errorMsg" role="alert">{{errorMsg}}</p>
 <button class="notice" :disabled="busy" @click="report">{{busy?'Un momento…':'Ya hice mi transferencia'}}</button>
@@ -445,7 +445,9 @@ useHead({title:'Tu carrito — AMANTI'})
             <dt>Concepto de pago</dt><dd>{{ spei.concept }} <button type="button" @click="copySpei(spei.concept, 'Concepto')">Copiar concepto</button></dd>
           </dl>
           <span role="status">{{ copyStatus }}</span>
-          <p>Usa el concepto exacto y guarda tu comprobante. Tu pedido quedará pendiente hasta que confirmemos el depósito. Si ya transferiste, evita pagar de nuevo.</p>
+          <p>Escribe solo el número del concepto en tu app bancaria. Guarda tu comprobante.</p>
+          <p>Folio para seguimiento <strong>{{folioSpei(spei.id)}}</strong></p>
+          <p> Tu pedido quedará pendiente hasta que confirmemos el depósito. Si ya transferiste, evita pagar de nuevo.</p>
           <button type="button" class="link" :disabled="busy" @click="cancelTransfer">Cancelar pedido SPEI</button>
         </section>
 </div></template>

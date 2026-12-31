@@ -1,0 +1,1 @@
+create unique index if not exists orders_pending_spei_concept on public.orders ((shipping_address->>'spei_concept')) where payment_method='spei' and status='pending' and shipping_address->>'spei_concept' is not null;

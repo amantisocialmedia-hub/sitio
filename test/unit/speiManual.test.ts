@@ -18,7 +18,7 @@ beforeEach(async()=>{
     let changes={},filters:any={}
     return {count:table==='order_items'?1:0,select(){return this},update(v:any){changes=v;return this},
       eq(k:string,v:any){filters[k]=v;return this},is(k:string,v:any){return this.eq(k,v)},
-      maybeSingle(){return {data:Object.keys(filters).every(k=>row[k]===filters[k])?Object.assign(row,changes):null}}
+      maybeSingle(){return {data:Object.keys(filters).every(k=>(k==='shipping_address->>spei_concept' ? row.shipping_address.spei_concept ?? null : row[k])===filters[k])?Object.assign(row,changes):null}}
     }
   }})
 })
@@ -39,6 +39,16 @@ describe('Verificación manual SPEI',()=>{
     Object.assign(row,patch)
     await expect(confirm({body,pin:'fake-test'})).rejects.toMatchObject({statusCode:409})
     expect(notify).not.toHaveBeenCalled()
+  })
+  it('exige el concepto guardado si el pedido usa cinco cifras',async()=>{
+    row.shipping_address.spei_concept='12345'
+    for(const concept of [body.concept,'12346']){
+      await expect(confirm({body:{...body,concept},pin:'fake-test'})).rejects.toMatchObject({statusCode:409})
+    }
+    expect(row.status).toBe('pending')
+    await confirm({body:{...body,concept:'12345'},pin:'fake-test'})
+    expect(row.status).toBe('paid')
+    expect(notify).toHaveBeenCalledTimes(1)
   })
   it('solo se confirma una vez',async()=>{
     await confirm({body,pin:'fake-test'})

@@ -18,7 +18,7 @@ export function readPending(raw:string|null):PendingSpei|null {
   try {
     const {id,concept,total,basket}=JSON.parse(raw)
     if(typeof id!=='string'||!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id)
-      || concept!=='AM'+id.replace(/-/g,'').slice(0,12).toUpperCase()
+      || typeof concept!=='string' || (!/^[1-9]\d{4}$/.test(concept) && concept!==folioSpei(id))
       || !Number.isFinite(total)||total<=0
       || typeof basket!=='string'||(basket!==''&&!/^[a-f0-9]{64}$/.test(basket)))return null
     return pendingReference({id,concept,total},basket)
@@ -28,3 +28,5 @@ export function readPending(raw:string|null):PendingSpei|null {
 export function sameBasket(pending:PendingSpei, digest:string, total:number) {
   return !!digest && digest===pending.basket && total===pending.total
 }
+
+export function folioSpei(id:string){return 'AM'+id.replace(/-/g,'').slice(0,12).toUpperCase()}
