@@ -222,6 +222,55 @@ async function checkoutStripe() {
     stripeLoading.value = false
   }
 }
+const spei = ref<{ bank: string; holder: string; clabe: string; concept: string; total: number } | null>(null)
+const speiBusy = ref(false)
+const copyStatus = ref('')
+const transferBox = ref<HTMLElement | null>(null)
+const paymentKey = computed(() => JSON.stringify([cart.items, cart.gift, cart.coupon?.code, totalAPagar.value, envio.value]))
+watch(paymentKey, () => { spei.value = null; copyStatus.value = '' })
+async function copySpei(value: string, field: string) {
+  try {
+    await navigator.clipboard.writeText(value)
+    copyStatus.value = field + ' en el portapapeles.'
+  } catch { copyStatus.value = 'Selecciona el dato y cópialo manualmente.' }
+}
+async function openSpei() {
+  if (speiBusy.value || loading.value || !checkAvailability()) return
+  if (!envioCompleto.value) {
+    errorMsg.value = 'Completa ' + faltaEnvio.value.join(', ') + ' para generar tus datos de pago.'
+    document.getElementById('envio-form')?.scrollIntoView({ block: 'center' })
+    return
+  }
+  guardarEnvio()
+  errorMsg.value = ''
+  const key = paymentKey.value
+  speiBusy.value = true
+  try {
+    if (!spei.value) {
+      const result = await $fetch('/api/spei', { method: 'POST', body: {
+        items: cart.items.map(({slug, quantity}) => ({slug, quantity})),
+        gift: cart.gift, coupon: cart.coupon?.code, envio: envio.value,
+      } })
+      if (key !== paymentKey.value) return
+      if (Math.round(result.total * 100) !== Math.round(totalAPagar.value * 100) || !(result.total > 0)) {
+        errorMsg.value = 'El total cambió. Actualiza el carrito antes de transferir.'
+        return
+      }
+      spei.value = result
+      analytics.beginCheckout(cart.totalWithDiscount, cart.items)
+    }
+    await nextTick()
+    transferBox.value?.focus({ preventScroll: true })
+    transferBox.value?.scrollIntoView({ block: 'center' })
+  } catch (e: any) {
+    errorMsg.value = e?.data?.message || 'No se pudieron generar los datos SPEI. Intenta de nuevo o usa WhatsApp.'
+  } finally { speiBusy.value = false }
+}
+function choosePayment() {
+  payBtnEl.value?.focus({ preventScroll: true })
+  payBtnEl.value?.scrollIntoView({ block: 'center' })
+}
+
 async function orderWhatsApp() {
   if (!checkAvailability()) return
   if (envioCompleto.value) guardarEnvio()
@@ -427,26 +476,30 @@ useHead({ title: 'Tu carrito — AMANTI' })
 
         <div v-if="errorMsg" class="statusmsg bad" style="font-size:.86rem">{{ errorMsg }}</div>
 
-        <!-- Vence la última objeción: discreción + métodos de pago, pegado al botón -->
-        <div class="paytrust">
-          <span class="pt-disc">🕵️ Entrega 100% discreta · caja sin logo</span>
-          <div class="pay-icons" aria-hidden="true">
-            <span class="pi pi-visa">Visa</span><span class="pi pi-mc">MC</span><span class="pi pi-amex">Amex</span>
-            <span class="pi pi-pp">PayPal</span>
-          </div>
-          <!-- Raul (27-ago-2026): la gente le pica a "Visa" creyendo que es un
-               boton y no pasa nada. Los logos dicen QUE se acepta, no COMO se
-               paga: todo entra por la pasarela y ahi se elige. -->
-          <p class="pt-como">Eliges cuál al pagar, dentro de PayPal.</p>
-        </div>
-
-        <button ref="payBtnEl" class="btn magenta block" :disabled="loading || cart.hasUnavailableItems" @click="checkout">
-          {{ loading ? 'Redirigiendo…' : 'Pagar' }}
+        <div class="paytrust"><span class="pt-disc">Entrega discreta en caja sin logotipo</span></div>
+        <h3 class="methods-heading">Elige cómo pagar</h3>
+        <button ref="payBtnEl" class="btn magenta block" :disabled="loading || speiBusy || cart.hasUnavailableItems" @click="checkout">
+          {{ loading ? 'Redirigiendo…' : 'Tarjeta de crédito o débito' }}
         </button>
+        <button class="btn block transfer-btn" :disabled="loading || speiBusy || cart.hasUnavailableItems" @click="openSpei" :aria-expanded="!!spei">
+          {{ speiBusy ? 'Preparando transferencia…' : 'SPEI' }}
+        </button>
+        <section v-if="spei" class="transfer-panel" tabindex="-1" ref="transferBox" aria-label="Datos para transferencia SPEI">
+          <h3>Transferencia SPEI</h3>
+          <p>Transfiere <strong>{{ peso(spei.total) }} MXN</strong> desde tu app bancaria.</p>
+          <dl>
+            <dt>Banco</dt><dd>{{ spei.bank }}</dd>
+            <dt>Beneficiario</dt><dd>{{ spei.holder }}</dd>
+            <dt>CLABE</dt><dd>{{ spei.clabe }} <button type="button" @click="copySpei(spei.clabe, 'CLABE')">Copiar CLABE</button></dd>
+            <dt>Concepto de pago</dt><dd>{{ spei.concept }} <button type="button" @click="copySpei(spei.concept, 'Concepto')">Copiar concepto</button></dd>
+          </dl>
+          <span role="status">{{ copyStatus }}</span>
+          <p>Usa el concepto exacto y guarda tu comprobante. Tu pedido quedará pendiente hasta que confirmemos el depósito. Si ya transferiste, evita pagar de nuevo.</p>
+        </section>
         <button v-if="stripeEnabled" class="btn block" style="background:var(--purple,#5E1B33);color:#fff" :disabled="stripeLoading || cart.hasUnavailableItems" @click="checkoutStripe">
           {{ stripeLoading ? 'Redirigiendo…' : 'Pagar con tarjeta 💳' }}
         </button>
-        <button class="btn wa block" :disabled="cart.hasUnavailableItems" @click="orderWhatsApp">Ordenar por WhatsApp</button>
+        <button class="btn wa block" :disabled="loading || speiBusy || cart.hasUnavailableItems" @click="orderWhatsApp">WhatsApp</button>
         <NuxtLink to="/tienda" class="btn light block">Seguir Comprando</NuxtLink>
       </aside>
     </div>
@@ -461,9 +514,7 @@ useHead({ title: 'Tu carrito — AMANTI' })
           <span class="sb-meta">Total</span>
           <b class="cb-total">{{ peso(totalAPagar) }}</b>
         </div>
-        <button class="btn magenta sb-btn" :disabled="loading || cart.hasUnavailableItems" @click="checkout">
-          {{ loading ? 'Redirigiendo…' : 'Pagar' }}
-        </button>
+        <button class="btn magenta sb-btn" :disabled="loading || speiBusy || cart.hasUnavailableItems" @click="choosePayment">Elegir pago</button>
       </div>
     </Transition>
   </ClientOnly>
@@ -478,3 +529,13 @@ useHead({ title: 'Tu carrito — AMANTI' })
     </div>
   </section>
 </template>
+
+<style scoped>
+.methods-heading{font-size:1.1rem;margin:16px 0 10px}
+.summary .transfer-btn{background:#fffaf7;color:#70132f;border:1px solid #70132f;margin:10px 0}
+.transfer-panel{padding:16px;background:#fff8f4;border:1px solid #ebcdc9;border-radius:14px;color:#5d1731;margin:10px 0 16px;font:15px/1.5 system-ui;text-align:left;overflow-wrap:anywhere}
+.transfer-panel dt{font-size:13px;margin-top:10px}
+.transfer-panel dd{margin:0;font-weight:600;user-select:all;font-variant-numeric:tabular-nums}
+.transfer-panel button{display:block;color:inherit;background:transparent;text-decoration:underline;border:0;min-height:44px;cursor:pointer;padding:0 6px}
+.transfer-panel p{margin:8px 0}
+</style>

@@ -424,18 +424,8 @@ useSeoMeta({
           </div>
 
           <div class="payblock">
-            <div class="lbl">Formas de Pago:</div>
-            <div class="pay-icons">
-              <span class="pi pi-amex">AMEX</span><span class="pi pi-visa">VISA</span><span class="pi pi-mc">MC</span>
-              <span class="pi pi-pp">PayPal</span>
-            </div>
-            <!-- Aclaración: los logos son informativos, no botones. Raúl reportó que
-                 les daba clic esperando que abrieran algo. -->
-            <p class="paynote">Eliges cuál al pagar, dentro de PayPal.</p>
-          </div>
-
-          <div class="msi-note">
-            Pago 100% seguro con PayPal · tarjeta de crédito, débito o saldo PayPal
+            <div class="lbl">Formas de pago</div>
+            <p class="am-methods">Tarjeta de crédito o débito · SPEI · WhatsApp</p>
           </div>
 
           <div class="qtybox">
@@ -497,7 +487,7 @@ useSeoMeta({
               </div>
             </div>
             <div v-else-if="tab === 'pol'" key="pol">
-              <p>Compra 100% segura. El cobro lo procesa PayPal: puedes pagar con tarjeta de crédito o débito, o con tu saldo de PayPal.</p>
+              <p>Elige tarjeta de crédito o débito, transferencia SPEI o WhatsApp al finalizar tu pedido.</p>
               <p>Si tienes dudas antes de comprar, escríbenos por WhatsApp y te orientamos sin juicios.</p>
             </div>
             <div v-else-if="tab === 'env'" key="env">
@@ -618,6 +608,7 @@ useSeoMeta({
 </template>
 
 <style scoped>
+.am-methods{font:500 15px/1.6 system-ui;color:#651635;margin:6px 0 14px}
 /* Botón de favoritos del producto principal: estado "en favoritos" en magenta. */
 .pdp-wish{gap:8px}
 .pdp-wish.liked{background:var(--magenta);color:#fff;box-shadow:inset 0 0 0 2px var(--magenta)}
