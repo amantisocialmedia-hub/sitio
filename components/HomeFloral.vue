@@ -28,13 +28,13 @@ const stories = [
   <div class="boutique">
     <section class="cover" aria-labelledby="cover-title">
       <div class="copy">
-        <span class="kicker">Esta Navidad, regala algo diferente</span>
-        <h1 id="cover-title">Hay regalos que<br>se disfrutan<br><em>en privado.</em></h1>
-        <p>Para ti, para dos o para sorprender a alguien especial.</p>
-        <a class="shop" :href="selection.length ? '#regalos' : '/tienda'">Descubrir regalos <span aria-hidden="true">→</span></a>
+        <span class="kicker">Bienestar íntimo · Amanti</span>
+        <h1 id="cover-title">Se vale<br>tener <em>ganas.</em></h1>
+        <p>Explora a tu ritmo, a solas o en pareja.</p>
+        <a class="shop" href="/tienda">Explorar la tienda <span aria-hidden="true">→</span></a>
       </div>
       <div class="scene">
-        <img class="stage" src="/home/navidad.webp" alt="" width="1536" height="1024" fetchpriority="high">
+        <img class="stage" src="/home/cristal/escena.webp" alt="" width="1536" height="1024" fetchpriority="high">
         <NuxtLink class="piece rose" to="/tienda/rosa-loving-joy"><NuxtImg src="/products/rosa-loving-joy_2.png" width="520" format="webp" alt="Rosa Loving Joy" /></NuxtLink>
         <NuxtLink class="piece aqua" to="/tienda/ultra-power-bullet-8"><NuxtImg src="/products/ultra-power-bullet-8_1.png" width="600" format="webp" alt="Pulso Turquesa" /></NuxtLink>
         <NuxtLink class="piece lilac" to="/tienda/ovo-s2"><NuxtImg src="/products/ovo-s2_1.png" width="360" format="webp" alt="OVO S2" /></NuxtLink>
@@ -145,7 +145,7 @@ const stories = [
 .scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 :global(html.discreet) .scene{filter:blur(14px)}
 .scene{isolation:isolate}
-.scene .stage{object-fit:fill}
+.scene .stage{object-fit:cover}
 .piece{position:absolute;z-index:1;display:block;aspect-ratio:1;filter:drop-shadow(-5px 6px 5px #56072233);pointer-events:none}
 .piece:focus-visible{filter:drop-shadow(0 0 3px #710b2a)}
 .scene .piece img{object-fit:contain;pointer-events:auto}

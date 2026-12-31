@@ -24,7 +24,7 @@ async function logout() {
 <template>
   <PageHeader
     title="Mi cuenta"
-    :subtitle="user ? `Hola, ${firstName} 👋` : 'Entra o crea tu cuenta AMANTI'"
+    :subtitle="user ? `Hola, ${firstName} ` : 'Entra o crea tu cuenta AMANTI'"
     current="Cuenta" />
 
   <div class="acct">

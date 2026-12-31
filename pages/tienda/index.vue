@@ -105,7 +105,7 @@ const filtered = computed(() => {
     case 'az': list.sort((a, b) => a.name.localeCompare(b.name)); break
     case 'za': list.sort((a, b) => b.name.localeCompare(a.name)); break
   }
-  return list
+  return sort.value==='relevancia'?list.sort((a,b)=>Number(!!a.agotado)-Number(!!b.agotado)):list
 })
 
 // Busqueda del sitio -> GA4 / Pixel. Se dispara aqui y no en la cabecera porque TODA
@@ -180,7 +180,7 @@ function toggleCat(slug: string) {
     : [...selectedCats.value, slug]
 }
 function clearAll() {
-  if (route.query.seleccion) navigateTo('/tienda')
+  if (Object.keys(route.query).length || route.path!=='/tienda') navigateTo('/tienda')
   selectedCats.value = []; selectedSub.value = ''; onlyAmanti.value = false; quick.value = ''
   priceMin.value = null; priceMax.value = null; q.value = ''
 }
@@ -208,50 +208,18 @@ const bannerProducts = computed(() => {
 </script>
 
 <template>
-  <div class="wrap">
-    <div class="breadcrumb">
-      <NuxtLink to="/">AMANTI</NuxtLink><span class="sep">›</span><span>{{ title }}</span>
-    </div>
-
-    <!-- Categorías SIEMPRE visibles (scroll horizontal). Antes solo vivían en el sidebar,
-         escondidas tras "Filtrar" en móvil → al entrar no se veían las secciones (reporte de
-         Raúl, jul-2026). Tocar una filtra al instante y vuelve arriba (ver watcher). -->
-    <nav class="catrow" aria-label="Categorías">
-      <NuxtLink to="/tienda" class="catchip" :class="{ on: !selectedCats.length && !selectedSub && !quick && !onlyAmanti }" @click="pickCat('')">✨ Todas</NuxtLink>
-      <NuxtLink :to="categoryPath(c.slug)"
-        v-for="c in categories" :key="c.slug" class="catchip"
-        :class="{ on: selectedCats.length === 1 && selectedCats[0] === c.slug }"
-        @click="pickCat(c.slug)"
-      >
-        <span class="catchip-emo" aria-hidden="true">{{ c.emoji }}</span>{{ c.name }}
-      </NuxtLink>
-    </nav>
-
-    <section class="collbanner" v-reveal>
-      <div class="cb-info">
-        <span class="cb-eyebrow">Colección AMANTI</span>
-        <h1>{{ title }}</h1>
-        <p>{{ blurb }}</p>
-        <span class="cb-count">{{ filtered.length }} producto{{ filtered.length === 1 ? '' : 's' }}</span>
-      </div>
-      <div class="cb-strip">
-        <NuxtLink v-for="(p, i) in bannerProducts" :key="p.slug" :to="`/tienda/${p.slug}`" class="cb-thumb" :style="{ background: p.bg }" :data-reveal-index="i" v-reveal>
-          <NuxtImg v-if="p.images?.length" :src="p.images[0]" :alt="p.name" class="cb-thumb-img" format="webp" width="160" height="200" loading="lazy" />
-          <span v-else class="cb-thumb-emo">{{ p.emoji }}</span>
-        </NuxtLink>
-      </div>
-      <span class="cb-blob cb-blob1"></span>
-      <span class="cb-blob cb-blob2"></span>
-    </section>
-
-    <!-- chips de filtro rápido -->
-    <div class="chiprow">
-      <button class="chip" :class="{ on: !quick && !onlyAmanti && !selectedCats.length }" @click="clearAll">✨ Todo</button>
-      <button class="chip" :class="{ on: quick === 'top' }" @click="setQuick('top')">🔥 Más vendidos</button>
-      <button class="chip" :class="{ on: quick === 'nuevos' }" @click="setQuick('nuevos')">🆕 Novedades</button>
-      <button class="chip" :class="{ on: onlyAmanti }" @click="onlyAmanti = !onlyAmanti">💎 AMANTI Select</button>
-    </div>
-
+<div class="wrap collection">
+<section class="glass">
+<div><small>AMANTI / TIENDA</small>
+<h1>{{ title==='Juguetes Sexuales'?'La colección':tituloPortada(title) }}</h1>
+<p v-if="!q">Descubre lo que te gusta, a tu ritmo.</p></div>
+<img src="/home/cristal/lila.webp" alt="">
+</section>
+<div class="edits">
+<button :class="{on:!quick&&!onlyAmanti&&!selectedCats.length&&!q}" @click="clearAll">Todo</button>
+<button :class="{on:quick==='top'}" @click="setQuick('top')">Más vendidos</button>
+<button :class="{on:quick==='nuevos'}" @click="setQuick('nuevos')">Novedades</button>
+<details><summary>Categorías</summary><div><NuxtLink v-for="c in categories" :key="c.slug" :to="categoryPath(c.slug)" @click="($event.currentTarget as HTMLElement).closest('details')?.removeAttribute('open');pickCat(c.slug)">{{tituloPortada(c.name)}}</NuxtLink></div></details></div>
     <!-- overlay del bottom-sheet de filtros (solo móvil) -->
     <div v-if="showFilters" class="filters-bg" @click="showFilters = false"></div>
 
@@ -263,7 +231,7 @@ const bannerProducts = computed(() => {
           <h4>Categorías</h4>
           <label v-for="c in categories" :key="c.slug" class="fopt">
             <input type="checkbox" :checked="selectedCats.includes(c.slug)" @change="toggleCat(c.slug)" />
-            {{ c.name }}<span class="cnt">({{ counts[c.slug] }})</span>
+            {{ tituloPortada(c.name) }}<span class="cnt">({{ counts[c.slug] }})</span>
           </label>
         </div>
         <div class="fgroup">
@@ -305,7 +273,7 @@ const bannerProducts = computed(() => {
           <ProductCard v-for="(p, i) in filtered" :key="p.slug" :product="p" :priority="i < 4" v-reveal :data-reveal-index="i % 8" />
         </div>
         <div v-else class="emptybox">
-          <div class="e">🔍</div>
+          <div class="e"></div>
           <h3>Aún no hay productos aquí</h3>
           <p style="opacity:.7;margin:8px 0 16px">Estamos sumando inventario a esta categoría. Mientras, explora todo el catálogo.</p>
           <NuxtLink to="/tienda" class="btn" @click="clearAll">Ver todo</NuxtLink>

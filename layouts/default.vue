@@ -1,12 +1,5 @@
 <template>
-  <div>
-    <!-- Nebulosa de colores que deriva en el fondo (detrás de todo el contenido) -->
-    <div class="nebula" aria-hidden="true">
-      <span class="neb n1"></span>
-      <span class="neb n2"></span>
-      <span class="neb n3"></span>
-      <span class="neb n4"></span>
-    </div>
+  <div class="atelier" :class="{'in-checkout':$route.path==='/carrito'}">
     <SiteHeader />
     <main>
       <slot />
@@ -19,3 +12,5 @@
     <AgeGate />
   </div>
 </template>
+
+<style src="~/assets/css/atelier.css"></style>

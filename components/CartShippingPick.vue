@@ -4,6 +4,7 @@ const props = defineProps<{ busy?: boolean }>()
 const cart = useCartStore()
 const { products } = useProducts()
 const { closeCart } = useCartUI()
+const dismissed=useState('pick-dismissed',()=> '')
 const pick = computed(() => shippingPick(cart, products))
 const money = (n: number) => '$' + n.toLocaleString('es-MX', { maximumFractionDigits: 2 })
 function add() {
@@ -14,7 +15,7 @@ function add() {
 </script>
 
 <template>
-  <section v-if="pick" class="extra" aria-label="Sugerencia para conseguir envío gratis">
+  <section v-if="pick && dismissed!==pick.product.slug" class="extra" aria-label="Sugerencia para conseguir envío gratis">
     <div class="extra-kicker">Completa tu pedido</div>
     <NuxtLink :to="'/tienda/' + pick.product.slug" class="extra-link" @click="closeCart">
       <img :src="pick.product.images?.[0]" width="56" height="56" alt="" />
@@ -23,10 +24,9 @@ function add() {
     <p>Con envío gratis, tu total sería <b>{{ money(pick.total) }}</b>.</p>
     <button type="button" :disabled="busy" @click="add">
       <template v-if="pick.difference > 0">Añadir y pagar {{ money(pick.difference) }} más</template>
-      <template v-else-if="pick.difference < 0">Añadir y ahorrar {{ money(-pick.difference) }}</template>
-      <template v-else>Añadir por el mismo total</template>
+      <template v-else>Añadir al pedido</template>
     </button>
-  </section>
+  <button type="button" style="background:none;color:inherit" @click="dismissed=pick.product.slug">Ahora no</button></section>
 </template>
 
 <style scoped>

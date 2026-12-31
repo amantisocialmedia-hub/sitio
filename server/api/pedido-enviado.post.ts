@@ -23,7 +23,7 @@ export default defineEventHandler(async (event) => {
     body.deshacer
       ? { shipped_at: null, tracking: null }
       : { shipped_at: new Date().toISOString(), tracking: guia },
-  ).eq('id', body.orderId).select('id, total, shipping_address').maybeSingle()
+  ).eq('status','paid').eq('id', body.orderId).select('id, total, shipping_address').maybeSingle()
 
   if (error) throw createError({ statusCode: 500, message: 'No se pudo actualizar el pedido.' })
 

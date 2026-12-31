@@ -10,6 +10,19 @@ const entrado = ref(false)
 const cargando = ref(false)
 const error = ref('')
 const pedidos = ref<any[]>([])
+const transfers=ref<any[]>([])
+const verifying=ref('')
+const concept=(id:string)=>'AM'+id.replace(/-/g,'').slice(0,12).toUpperCase()
+async function confirmPayment(p:any){
+  if(cargando.value || verifying.value!==p.id)return
+  cargando.value=true
+  try{
+    await $fetch('/api/spei-confirmar',{method:'POST',headers:{'x-pedidos-pin':pin.value},body:{id:p.id,amount:Number(p.total),concept:concept(p.id)}})
+    verifying.value=''
+    await cargar()
+  }catch{error.value='Actualiza los pedidos antes de volver a verificar el pago.'}
+  finally{cargando.value=false}
+}
 const soloPendientes = ref(true)
 
 const peso = (n: number) => `$${Number(n || 0).toLocaleString('es-MX')}`
@@ -24,7 +37,8 @@ async function cargar() {
   cargando.value = true
   error.value = ''
   try {
-    const r = await $fetch<{ pedidos: any[] }>('/api/pedidos', { query: { pin: pin.value } })
+    const r = await $fetch<{ pedidos: any[]; transfers:any[] }>('/api/pedidos', { headers: { 'x-pedidos-pin': pin.value } })
+    transfers.value=r.transfers || []
     pedidos.value = r.pedidos
     entrado.value = true
     try { localStorage.setItem('amanti_pedidos_pin', pin.value) } catch { /* modo privado */ }
@@ -105,7 +119,17 @@ definePageMeta({ layout: 'default' })
     </div>
 
     <template v-else>
-      <div class="barra">
+      <details v-if="transfers.length" open class="bank-list">
+<summary>SPEI · {{transfers.length}} pendientes de verificar</summary>
+<article v-for="p in transfers" :key="p.id" class="card">
+<strong>{{concept(p.id)}} · {{peso(p.total)}}</strong>
+<p>{{fecha(p.created_at)}} · {{p.shipping_address?.recipient}}</p>
+<p>{{p.shipping_address?.spei_notice?'Transferencia reportada':'Sin aviso de transferencia'}}</p>
+<button class="btn mini" @click="verifying=verifying===p.id?'':p.id">{{verifying===p.id?'Cancelar':'Verificar depósito'}}</button>
+<div v-if="verifying===p.id"><p>Comprueba en el banco que el depósito esté abonado por el monto y concepto exactos. Al confirmar se avisará al cliente.</p>
+<button class="btn magenta" :disabled="cargando" @click="confirmPayment(p)">Confirmo el abono de {{peso(p.total)}}</button></div>
+</article></details>
+<div class="barra">
         <span class="cuenta"><b>{{ porSurtir }}</b> por surtir</span>
         <label class="filtro">
           <input v-model="soloPendientes" type="checkbox" />
@@ -139,7 +163,7 @@ definePageMeta({ layout: 'default' })
         <!-- Un pedido sin dirección no se puede surtir. Se avisa fuerte para que
              no se descubra hasta el momento de empacar. -->
         <div v-if="p.sinDireccion" class="sin-dir">
-          ⚠️ <b>Sin dirección de envío.</b> Hay que pedírsela al cliente antes de mandar nada.
+           <b>Sin dirección de envío.</b> Hay que pedírsela al cliente antes de mandar nada.
         </div>
 
         <div v-else class="dir">
@@ -153,11 +177,11 @@ definePageMeta({ layout: 'default' })
              de envio y ahi no pinta nada. Aparte sirve para avisarle al cliente
              si el paquete rebota o falta un dato. -->
         <p v-if="p.shipping_address?.email" class="correo">
-          ✉️ <a :href="`mailto:${p.shipping_address.email}`">{{ p.shipping_address.email }}</a>
+           <a :href="`mailto:${p.shipping_address.email}`">{{ p.shipping_address.email }}</a>
         </p>
 
         <div v-if="p.gift?.isGift" class="regalo">
-          🎁 <b>Es regalo.</b>
+           <b>Es regalo.</b>
           <span v-if="p.gift.recipient">Para {{ p.gift.recipient }}. </span>
           <span v-if="p.gift.sender">De {{ p.gift.sender }}. </span>
           <em v-if="p.gift.message">“{{ p.gift.message }}”</em>
@@ -169,7 +193,7 @@ definePageMeta({ layout: 'default' })
             <button class="btn magenta mini" @click="marcar(p)">Marcar enviado</button>
           </template>
           <template v-else>
-            <span class="ok">✅ Enviado {{ fecha(p.shipped_at) }}<template v-if="p.tracking"> · guía {{ p.tracking }}</template></span>
+            <span class="ok"> Enviado {{ fecha(p.shipped_at) }}<template v-if="p.tracking"> · guía {{ p.tracking }}</template></span>
             <button class="btn mini" @click="marcar(p, true)">Deshacer</button>
           </template>
         </footer>

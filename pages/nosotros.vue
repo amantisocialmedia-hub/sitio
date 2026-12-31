@@ -12,7 +12,7 @@
       <li><b>Contenido educativo:</b> guías y tips para que elijas bien y disfrutes mucho.</li>
       <li><b>Mexicana:</b> hecha por quienes entienden al mercado nacional.</li>
     </ul>
-    <div class="note"><p>El placer es una parte natural y hermosa de la vida. Explorarlo sin culpa es un acto de amor propio. Bienvenidx. 💜</p></div>
+    <div class="note"><p>El placer es una parte natural y hermosa de la vida. Explorarlo sin culpa es un acto de amor propio. Bienvenidx. </p></div>
     <p><NuxtLink to="/tienda">Explora la tienda →</NuxtLink></p>
   </div>
 </template>

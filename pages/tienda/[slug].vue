@@ -80,7 +80,7 @@ async function submitReview() {
           nombre: myName.value.trim(),
         },
       })
-      reviewMsg.value = '¡Gracias por tu reseña! 💜'
+      reviewMsg.value = '¡Gracias por tu reseña!'
       myText.value = ''; myRating.value = 0
       await loadRealReviews()
     } catch (e: any) {
@@ -110,7 +110,7 @@ async function submitReview() {
     reviewMsg.value = (error as any).code === '23505' ? 'Ya dejaste una reseña de este producto.' : 'No se pudo guardar tu reseña. Intenta más tarde.'
     return
   }
-  reviewMsg.value = '¡Gracias por tu reseña! 💜'
+  reviewMsg.value = '¡Gracias por tu reseña!'
   myText.value = ''; myRating.value = 0
   await loadRealReviews()
 }
@@ -194,19 +194,6 @@ function pickThumb(i: number) {
   swipeDir.value = 0
   activeThumb.value = i
 }
-// Specs como chips: icono por palabra clave.
-const specIcon = (f: string) => {
-  const t = f.toLowerCase()
-  if (/sumergible|agua|waterproof|impermeable/.test(t)) return '💧'
-  if (/recargable|usb|carga|bater[íi]a/.test(t)) return '🔌'
-  if (/silencio|discret/.test(t)) return '🤫'
-  if (/silic[oó]n|body.?safe|hipoalerg|m[ée]dico/.test(t)) return '🧴'
-  if (/control|app|remoto|distancia/.test(t)) return '📲'
-  if (/velocidad|modo|vibrac|funci[oó]n|intensidad|patr[oó]n/.test(t)) return '🎚️'
-  if (/tama[ñn]|cm|largo|medida|long|diámetro|diametro/.test(t)) return '📏'
-  if (/textur|realista|piel|suave/.test(t)) return '✨'
-  return '•'
-}
 
 // El componente se reutiliza al navegar entre fichas (related): reinicia el estado por slug
 // para no arrastrar cantidad, miniatura, pestaña ni el banner falso de "Agregado".
@@ -240,8 +227,8 @@ const waUrl = computed(() => {
   const p = product.value
   if (!p) return '#'
   const msg = p.agotado
-    ? `¡Hola AMANTI! Quisiera consultar cuándo vuelve a estar disponible ${p.name}. 💜${waRef()}`
-    : `¡Hola AMANTI! Me interesa el ${p.name} (${peso(p.price)}). ¿Me ayudan? 💜${waRef()}`
+    ? `¡Hola AMANTI! Quisiera consultar cuándo vuelve a estar disponible ${p.name}.${waRef()}`
+    : `¡Hola AMANTI! Me interesa el ${p.name} (${peso(p.price)}). ¿Me ayudan?${waRef()}`
   return `https://wa.me/${config.public.whatsappPhone}?text=${encodeURIComponent(msg)}`
 })
 
@@ -365,7 +352,7 @@ useSeoMeta({
         <span class="sep">›</span><span>{{ product.name }}</span>
       </div>
 
-      <div class="pdp">
+      <div class="pdp studio">
         <!-- gallery -->
         <div class="gallery">
           <div class="main" :class="{ zoomable: product.images?.length }" :style="{ background: product.bg }"
@@ -374,10 +361,10 @@ useSeoMeta({
               <NuxtImg v-if="product.images?.length" :key="activeThumb" :src="product.images[Math.min(activeThumb, product.images.length - 1)]"
                    :alt="product.name" class="gimg" format="webp" width="800" height="800"
                    sizes="(max-width:760px) 100vw, 520px" loading="eager" fetchpriority="high" preload />
-              <span v-else class="big">{{ product.emoji }}</span>
+              <span v-else class="big">AMANTI</span>
             </Transition>
             <span v-if="onSale" class="pbadge">rebaja</span>
-            <span v-if="product.images?.length" class="zoom-hint" aria-hidden="true">🔍 Ampliar</span>
+            <span v-if="product.images?.length" class="zoom-hint" aria-hidden="true">Ampliar</span>
             <!-- Dots: indicador de foto activa, sincronizado con swipe/miniaturas/lightbox -->
             <div v-if="(product.images?.length || 0) > 1" class="gdots" aria-hidden="true">
               <span v-for="(img, i) in product.images" :key="img" class="gd"
@@ -393,7 +380,7 @@ useSeoMeta({
             </template>
             <template v-else>
               <div v-for="i in 3" :key="i" class="t" :class="{ active: activeThumb === i - 1 }"
-                   :style="{ background: product.bg }" @click="pickThumb(i - 1)">{{ product.emoji }}</div>
+                   :style="{ background: product.bg }" @click="pickThumb(i - 1)">AMANTI</div>
             </template>
           </div>
         </div>
@@ -406,13 +393,13 @@ useSeoMeta({
             <b>{{ ratingAvg.toFixed(1) }}</b>
             <span class="rcount">{{ ratingCount }} reseña{{ ratingCount === 1 ? '' : 's' }}</span>
           </a>
-          <div v-else class="stars" style="margin-top:8px">{{ stars(product.rating) }}</div>
+          
           <div class="sub">{{ snippets[product.slug]?.lead || product.subtitle }}</div>
-          <div v-if="product.brand" class="brand">MARCA: <b>{{ product.brand }}</b></div>
+          <div v-if="product.brand" class="brand"><b>{{ product.brand }}</b></div>
 
           <div class="badges-circ">
             <div v-for="b in product.badges" :key="b" class="bcirc">
-              <div class="ring">{{ b.includes('Bestseller') ? '🏆' : b.includes('App') ? '📲' : b.includes('Recargable') || b.includes('Carga') ? '🔌' : b.includes('agua') ? '💧' : b.includes('Express') ? '🚚' : b.includes('Empaque') || b.includes('discreto') ? '📦' : b.includes('Vegano') ? '🌱' : b.includes('principiantes') ? '🔰' : '✨' }}</div>
+              
               <span>{{ b }}</span>
             </div>
           </div>
@@ -442,7 +429,7 @@ useSeoMeta({
           </div>
 
           <div class="buyrow" ref="buyrowEl">
-            <button v-if="!product.agotado" class="btn magenta block" @click="addToCart">Añadir al carrito 🛍️</button>
+            <button v-if="!product.agotado" class="btn magenta block" @click="addToCart">Añadir al carrito</button>
             <button v-else class="btn block btn-agotado" disabled>Agotado por ahora</button>
             <a :href="waUrl" target="_blank" rel="noopener" class="btn wa block">{{ product.agotado ? 'Consultar disponibilidad' : 'Pedir por WhatsApp' }}</a>
             <!-- Favoritos del producto principal. ClientOnly: la wishlist vive en localStorage
@@ -459,13 +446,7 @@ useSeoMeta({
             </ClientOnly>
           </div>
 
-          <div class="trustlist">
-            <div class="ti"><span class="e">🔒</span><div><b>Compra Segura</b><p>Pago cifrado y cargo neutral en tu estado de cuenta.</p></div></div>
-            <div class="ti"><span class="e">🕵️</span><div><b>100% Discreto</b><p>Caja sin marca y remitente genérico. Nadie sabrá qué contiene.</p></div></div>
-            <div class="ti"><span class="e">🚚</span><div><b>Envíos nacionales</b><p>Entrega de 3 a 5 días hábiles a todo México.</p></div></div>
-            <div class="ti"><span class="e">✅</span><div><b>Body-safe</b><p>Materiales hipoalergénicos, aptos para tu cuerpo.</p></div></div>
-            <div class="ti"><span class="e">🛡️</span><div><b>Garantía</b><p>Contra defectos de fábrica por 30 días.</p></div></div>
-          </div>
+          <div class="assurances"><NuxtLink to="/envios">Envío discreto en México ↗</NuxtLink><NuxtLink to="/garantias">Garantía ↗</NuxtLink></div>
         </div>
       </div>
 
@@ -483,7 +464,7 @@ useSeoMeta({
               <p v-for="(par, i) in product.description.split('\n\n')" :key="i">{{ par }}</p>
               <b style="color:var(--purple)">Características:</b>
               <div class="spec-chips">
-                <span v-for="f in product.features" :key="f" class="spec-chip"><span class="sc-i">{{ specIcon(f) }}</span>{{ f }}</span>
+                <span v-for="f in product.features" :key="f" class="spec-chip">{{ f }}</span>
               </div>
             </div>
             <div v-else-if="tab === 'pol'" key="pol">
@@ -568,14 +549,14 @@ useSeoMeta({
             <div class="sb-prod">
               <div class="sb-th" :style="{ background: product.bg }">
                 <img v-if="product.images?.length" :src="product.images[0]" :alt="product.name">
-                <span v-else>{{ product.emoji }}</span>
+                <span v-else>AMANTI</span>
               </div>
               <div class="sb-info">
                 <span class="sb-name">{{ product.name }}</span>
                 <span class="sb-meta"><span class="stars">{{ stars(Math.round(ratingAvg)) }}</span> · {{ peso(product.price) }}</span>
               </div>
             </div>
-            <button v-if="!product.agotado" class="btn magenta sb-btn" @click="addToCart">Añadir 🛍️</button>
+            <button v-if="!product.agotado" class="btn magenta sb-btn" @click="addToCart">Añadir</button>
             <button v-else class="btn sb-btn btn-agotado" disabled>Agotado</button>
           </div>
         </Transition>
@@ -599,7 +580,7 @@ useSeoMeta({
 
     <!-- not found -->
     <div v-else class="emptybox" style="margin:60px 0">
-      <div class="e">🤔</div>
+      <div class="e"></div>
       <h3>Producto no encontrado</h3>
       <p style="opacity:.7;margin:8px 0 16px">Puede que ya no esté disponible.</p>
       <NuxtLink to="/tienda" class="btn">Volver a la tienda</NuxtLink>

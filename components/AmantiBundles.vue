@@ -19,7 +19,7 @@ function add(id: string) {
   <section v-if="offers.length" id="hoy-se-antoja" aria-labelledby="antojo-title" class="antojos">
     <header>
       <h2 id="antojo-title">Hoy se <em>antoja.</em></h2>
-      <span>El ahorro se aplica automáticamente en tu carrito.</span>
+      <span>El precio del paquete se aplica en tu carrito.</span>
     </header>
     <div class="sets">
       <article v-for="set in offers" :key="set.id" :class="set.id">
@@ -40,7 +40,7 @@ function add(id: string) {
               <small>{{ !set.missing.includes(piece) ? 'En tu carrito' : money(piece.item.price) }}</small>
             </li>
           </ul>
-          <div class="saving">Por separado <s>{{ money(set.regular) }}</s> · Ahorras {{ money(set.regular - set.price) }}</div>
+          
           <div class="buy">
             <strong>{{ money(set.price) }} <small>MXN</small></strong>
             <button type="button" @click="add(set.id)">

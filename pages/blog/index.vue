@@ -43,14 +43,14 @@ useHead({
     <NuxtLink v-if="activeCat === 'Todo'" :to="`/blog/${featured.slug}`" class="blogfeat" v-reveal>
       <div class="bf-emo" :style="{ background: `linear-gradient(135deg, ${featured.c1}, ${featured.c2})` }">
         <span class="bf-tag-cover">★ Destacado</span>
-        <span>{{ featured.emoji }}</span>
+        <span><img class="journal-art" src="/home/cristal/gota.webp" alt=""></span>
       </div>
       <div class="bf-body">
         <span class="bf-tag">{{ featured.category }}</span>
         <h2>{{ featured.title }}</h2>
         <p>{{ featured.excerpt }}</p>
         <span class="bf-cta">Leer más →</span>
-        <div class="blogmeta">⏱ {{ featured.readTime }} de lectura</div>
+        <div class="blogmeta"> {{ featured.readTime }} de lectura</div>
       </div>
     </NuxtLink>
 
@@ -59,12 +59,12 @@ useHead({
       <NuxtLink v-for="(a, i) in list" :key="a.slug" :to="`/blog/${a.slug}`" class="blogcard" v-reveal :data-reveal-index="i % 3">
         <div class="cover" :style="{ background: `linear-gradient(135deg, ${a.c1}, ${a.c2})` }">
           <span class="cv-tag">{{ a.category }}</span>
-          <span class="cv-emo">{{ a.emoji }}</span>
+          <span class="cv-emo"><img class="journal-art" src="/home/cristal/gota.webp" alt=""></span>
         </div>
         <div class="bc-body">
           <h3>{{ a.title }}</h3>
           <p>{{ a.excerpt }}</p>
-          <div class="blogmeta">⏱ {{ a.readTime }} de lectura</div>
+          <div class="blogmeta"> {{ a.readTime }} de lectura</div>
         </div>
       </NuxtLink>
     </div>

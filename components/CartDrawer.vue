@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { FREE_SHIPPING_THRESHOLD } from '~/utils/shipping'
+const {products}=useProducts()
 const cart = useCartStore()
 const peso = (n: number) => '$ ' + n.toLocaleString('es-MX', { maximumFractionDigits: 2 })
 const { open, openCart, closeCart } = useCartUI()
@@ -51,7 +52,7 @@ watch(open, (v) => { if (typeof document !== 'undefined') document.body.style.ov
               <div class="cd-items">
                 <TransitionGroup name="cdrow">
                   <div v-for="i in cart.items" :key="i.slug" class="cd-item">
-                    <div class="cd-th" :style="{ background: i.bg }">{{ i.emoji }}</div>
+                    <div class="cd-th" :style="{ background: i.bg }"><img :src="products.find(p=>p.slug===i.slug)?.images?.[0]" alt="" style="width:100%;height:100%;object-fit:contain"/></div>
                     <div class="cd-info">
                       <NuxtLink :to="`/tienda/${i.slug}`" class="cd-name" @click="closeCart">{{ i.name }}</NuxtLink>
                       <div class="cd-line">
@@ -70,10 +71,8 @@ watch(open, (v) => { if (typeof document !== 'undefined') document.body.style.ov
               </div>
 
               <footer class="cd-foot">
-                <div v-for="offer in cart.bundles.applied" :key="offer.id" class="cd-sub">
-                  <span>{{ offer.name }} × {{ offer.count }}</span><span>−{{ peso(offer.amount) }}</span>
-                </div>
-                <div class="cd-sub"><span>{{ cart.discount ? 'Subtotal con descuento' : 'Subtotal' }}</span><span>{{ peso(cart.totalWithDiscount) }}</span></div>
+                
+                <div class="cd-sub"><span>Productos</span><span>{{ peso(cart.totalWithDiscount) }}</span></div>
                 <div class="cd-sub"><span>Envío</span><span>{{ cart.freeShipping ? 'Gratis' : peso(cart.shippingCost) }}</span></div>
                 <div class="cd-sub"><span>Total</span><span>{{ peso(cart.totalToPay) }}</span></div>
                 <NuxtLink to="/carrito" class="btn magenta block" @click="closeCart">Ir a pagar</NuxtLink>

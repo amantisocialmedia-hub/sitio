@@ -6,16 +6,16 @@ const route = useRoute()
     <div class="wrap">
       <div class="fg" :class="{ condensed: route.path === '/' }">
         <div v-if="route.path !== '/'">
-          <h3>Juguetes Sexuales</h3>
+          <h3>Explorar</h3>
           <ul>
             <li><NuxtLink to="/tienda?cat=vibradores">Vibradores</NuxtLink></li>
-            <li><NuxtLink to="/tienda?cat=masturbadores">{{ route.path === '/' ? tituloPortada('Masturbadores') : 'Masturbadores' }}</NuxtLink></li>
-            <li><NuxtLink to="/tienda?cat=dildos">{{ route.path === '/' ? tituloPortada('Dildos') : 'Dildos' }}</NuxtLink></li>
+            <li><NuxtLink to="/tienda?cat=masturbadores">{{ tituloPortada('Masturbadores') }}</NuxtLink></li>
+            <li><NuxtLink to="/tienda?cat=dildos">{{ tituloPortada('Dildos') }}</NuxtLink></li>
             <li><NuxtLink to="/tienda?cat=anal">Anales</NuxtLink></li>
             <li><NuxtLink to="/tienda?cat=bdsm">BDSM</NuxtLink></li>
             <li><NuxtLink to="/tienda?cat=parejas">Parejas</NuxtLink></li>
             <li><NuxtLink to="/tienda?cat=lubricantes">Lubricantes</NuxtLink></li>
-            <li><NuxtLink to="/kits">Kits 🎁</NuxtLink></li>
+            <li><NuxtLink to="/kits">Kits </NuxtLink></li>
             <li><NuxtLink to="/tienda">Ver todo</NuxtLink></li>
           </ul>
         </div>
@@ -44,12 +44,12 @@ const route = useRoute()
             <span class="flogo-iso" aria-hidden="true"></span>
             <span class="flogo-word">AMANTI<span class="flogo-r" aria-hidden="true">®</span></span>
           </NuxtLink>
-          <p>Sex shop en México con juguetes sexuales para mujeres, hombres y parejas. Vibradores, succionadores, juguetes para parejas y más. Envíos discretos a todo el país.</p>
+          <p>Bienestar íntimo, a tu ritmo. Empaque discreto y envíos a todo México.</p>
           <SocialLinks class="footer-social" />
         </div>
       </div>
       <div class="fbottom">
-        <span>© 2026 AMANTI · Hecho en México 🇲🇽 · +18</span>
+        <span>© 2026 AMANTI · Hecho en México  · +18</span>
         <div class="pays" style="flex-wrap:wrap">
           <span class="pp">Tarjeta de crédito o débito</span><span class="pp">SPEI</span><span class="pp">WhatsApp</span>
         </div>

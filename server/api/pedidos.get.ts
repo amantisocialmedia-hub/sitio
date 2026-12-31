@@ -10,30 +10,30 @@
 //   - Cuando haya más gente surtiendo, esto debe pasar a cuentas con rol.
 // Sin PIN configurado el endpoint queda APAGADO (404), no abierto: un descuido
 // de configuración no puede terminar publicando domicilios.
-import { defineEventHandler, getQuery, createError } from 'h3'
+import { defineEventHandler, getHeader, setResponseHeader, createError } from 'h3'
 import { supabaseAdmin } from '../utils/supabaseAdmin'
 
 export default defineEventHandler(async (event) => {
   const pin = (process.env.NUXT_PEDIDOS_PIN || '').trim()
   if (!pin) throw createError({ statusCode: 404, message: 'No disponible.' })
 
-  const q = getQuery(event)
-  if (String(q.pin || '') !== pin) {
+  setResponseHeader(event,'Cache-Control','private, no-store')
+  if (getHeader(event,'x-pedidos-pin') !== pin) {
     throw createError({ statusCode: 401, message: 'PIN incorrecto.' })
   }
 
   const admin = supabaseAdmin()
 
-  // Solo pagados y reembolsados: lo pendiente no se surte, y mostrarlo invita a
-  // mandar algo que nadie pagó.
   const { data: pedidos, error } = await admin
     .from('orders')
-    .select('id, status, total, currency, shipping_address, gift, coupon_code, discount_amount, mp_payment_id, created_at, shipped_at')
-    .in('status', ['paid', 'refunded'])
+    .select('id, payment_method, status, total, currency, shipping_address, gift, coupon_code, discount_amount, mp_payment_id, created_at, shipped_at')
+    .eq('status','paid')
     .order('created_at', { ascending: false })
     .limit(200)
   if (error) throw createError({ statusCode: 500, message: 'No se pudieron leer los pedidos.' })
 
+  const {data: transfers,error:problem}=await admin.from('orders').select('id,total,created_at,shipping_address,status').eq('payment_method','spei').eq('status','pending').order('created_at',{ascending:false}).limit(200)
+  if(problem)throw createError({statusCode:500})
   const ids = (pedidos || []).map((p: any) => p.id)
   const porPedido: Record<string, any[]> = {}
   if (ids.length) {
@@ -47,6 +47,7 @@ export default defineEventHandler(async (event) => {
   }
 
   return {
+    transfers:transfers||[],
     pedidos: (pedidos || []).map((p: any) => ({
       ...p,
       items: porPedido[p.id] || [],

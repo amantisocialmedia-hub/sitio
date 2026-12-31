@@ -32,17 +32,13 @@ export function shippingPick(cart: Basket, products: Product[]) {
   const existing = new Set(cart.items.map(i => i.slug))
   const cents = Math.round(subtotal * 100)
   const gap = FREE_SHIPPING_THRESHOLD * 100 - cents
-  const product = products.filter(p => extras.has(p.slug) && !existing.has(p.slug) &&
-    !p.agotado && p.images?.[0] && Number.isFinite(p.price) && p.price > 0 &&
-    Math.round(p.price * 100) >= gap
-  ).sort((a,b) => a.price - b.price)[0]
-  if (!product) return
-  const lines = cart.items.map(i => ({ ...i, quantity:i.quantity ?? 1 }))
-  const saving = bundleSavings([...lines, { ...product, quantity:1 }]).discount
-  const price = Math.round((product.price - saving) * 100)
-  return {
-    product,
-    total: (cents + price) / 100,
-    difference: (price - calcularEnvio(subtotal) * 100) / 100,
-  }
+  const lines = cart.items.map(i=>({...i,quantity:i.quantity??1}))
+  const current = bundleSavings(lines).discount
+  return products.filter(p=>extras.has(p.slug)&& !existing.has(p.slug)&& !p.agotado && p.images?.[0] && Number.isFinite(p.price) && p.price>0 && Math.round(p.price*100)>=gap)
+    .map(product=>{
+      const bonus=bundleSavings([...lines,{...product,quantity:1}]).discount-current
+      const price=Math.round((product.price-bonus)*100)
+      return {product,bonus,total:(cents+price)/100,difference:(price-calcularEnvio(subtotal)*100)/100}
+    }).filter(p=>p.total>=FREE_SHIPPING_THRESHOLD)
+    .sort((a,b)=>Number(b.bonus>0)-Number(a.bonus>0)||a.total-b.total)[0]
 }

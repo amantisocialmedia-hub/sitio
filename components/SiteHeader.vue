@@ -7,7 +7,7 @@ const homeLinks = [
   { label: 'Más vendidos', to: '/tienda?seleccion=top' },
   { label: 'Novedades', to: '/tienda?seleccion=nuevos' },
 ]
-const isFloralHome = computed(() => route.path === '/')
+const isFloralHome = computed(() => true)
 const nombreMenu = (nombre: string) => isFloralHome.value ? tituloPortada(nombre) : nombre
 const cart = useCartStore()
 const wishlist = useWishlistStore()
@@ -135,7 +135,7 @@ const megaBase = [
     label: 'Blog', to: '/blog', blog: true,
     items: ['Tips Sexuales', 'Salud Sexual', 'Juguetes Sexuales', 'Estilo De Vida', 'Relaciones Y Amores'],
   },
-  { label: '✨ Quiz', to: '/quiz', items: [] as string[] },
+  { label: 'Quiz', to: '/quiz', items: [] as string[] },
 ]
 
 // Oculta las subcategorías sin productos (las del Blog no dependen del catálogo).
@@ -192,7 +192,7 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
         <button v-if="isFloralHome" class="ic home-search" type="button" aria-label="Buscar productos" aria-controls="search-panel" :aria-expanded="searchOpen" @click="toggleSearch">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
         </button>
-        <NuxtLink to="/cuenta" class="hide-sm">{{ user ? '👤 Mi cuenta' : 'Entrar' }}</NuxtLink>
+        <NuxtLink to="/cuenta" class="hide-sm">{{ user ? 'Mi cuenta' : 'Entrar' }}</NuxtLink>
         <button class="ic discreet-btn" :class="{ on: discreetOn }" @click="toggleDiscreet" :aria-pressed="discreetOn" :aria-label="discreetOn ? 'Desactivar modo discreto' : 'Activar modo discreto'" title="Modo discreto (oculta lo sensible)">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
@@ -249,12 +249,12 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
       <div class="searchbox" :class="{ open: showResults }">
         <input ref="searchInput" v-model="q" placeholder="Búsqueda Rápida" aria-label="Buscar productos"
                @keyup.enter="goSearch" @focus="searchFocused = true" @blur="onSearchBlur" />
-        <button class="sic" @click="goSearch" aria-label="Buscar">🔍</button>
+        <button class="sic" @click="goSearch" aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
         <div v-if="showResults" class="searchpop">
           <NuxtLink v-for="p in results" :key="p.slug" :to="`/tienda/${p.slug}`" class="sr-item" @click="pickResult">
             <span class="sr-th" :style="{ background: p.bg }">
               <img v-if="p.images?.length" :src="p.images[0]" :alt="p.name" loading="lazy" />
-              <span v-else>{{ p.emoji }}</span>
+              <span v-else>A</span>
             </span>
             <span class="sr-info">
               <span class="sr-name">{{ p.name }}</span>

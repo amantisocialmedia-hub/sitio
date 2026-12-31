@@ -44,9 +44,7 @@ function toggleWish() {
 <template>
   <div class="pcard bloom" :class="['tone-' + tone, { signature: look }]">
     <NuxtLink :to="`/tienda/${product.slug}`" class="pthumb">
-      <svg class="petals" viewBox="-105 -105 210 210" aria-hidden="true">
-        <ellipse v-for="n in 10" :key="n" cy="-48" rx="24" ry="49" :transform="`rotate(${n * 36})`" />
-      </svg>
+      
       <template v-if="photo">
         <NuxtImg :src="photo" :alt="product.name" class="pimg"
                  format="webp" width="500" height="500" sizes="50vw sm:33vw lg:300px"
@@ -55,10 +53,10 @@ function toggleWish() {
         <NuxtImg v-if="!look && product.images?.[1]" :src="product.images[1]" alt="" class="pimg pimg2"
                  format="webp" width="400" height="400" sizes="50vw sm:33vw lg:300px" loading="lazy" />
       </template>
-      <span v-else class="d">{{ product.emoji }}</span>
+      <span v-else class="d">Amanti</span>
       <span v-if="product.agotado" class="pbadge">Agotado</span>
       <span v-else-if="onSale" class="pbadge">Rebaja</span>
-      <span v-else-if="look?.tone === 'violet' && product.featured" class="pbadge pick">✦ Selección Amanti</span>
+      <span v-else-if="look?.tone === 'violet' && product.featured" class="pbadge pick">Selección</span>
       <span v-else-if="isNew || (look?.tone === 'rose' && product.badge === 'nuevo')" class="pbadge">Nuevo</span>
       <span v-else-if="product.hot" class="pbadge pick">Más vendido</span>
     </NuxtLink>

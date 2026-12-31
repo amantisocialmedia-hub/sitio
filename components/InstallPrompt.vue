@@ -30,7 +30,7 @@ function dismiss() {
         <span class="pwa-ic" aria-hidden="true"></span>
         <div class="pwa-txt">
           <b>Instala AMANTI</b>
-          <span>Acceso directo, como una app 💜</span>
+          <span>Acceso directo, como una app </span>
         </div>
         <button class="pwa-install" @click="install">Instalar</button>
         <button class="pwa-x" @click="dismiss" aria-label="Cerrar">✕</button>

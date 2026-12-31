@@ -18,7 +18,7 @@ function addKit() {
 <template>
   <div v-if="items.length" class="kitcard">
     <div class="kit-head" :style="{ background: kit.grad }">
-      <span class="kit-emo">{{ kit.emoji }}</span>
+      
       <h3>{{ kit.name }}</h3>
       <span class="kit-tag">{{ items.length }} productos</span>
     </div>
@@ -29,7 +29,7 @@ function addKit() {
           <NuxtLink :to="`/tienda/${p.slug}`" class="ki-link">
             <span class="ki-th" :style="{ background: p.bg }">
               <img v-if="p.images?.length" :src="p.images[0]" :alt="p.name" loading="lazy" />
-              <span v-else>{{ p.emoji }}</span>
+              <span v-else>A</span>
             </span>
             <span class="ki-name">{{ p.name }}</span>
             <span class="ki-price">{{ peso(p.price) }}</span>
@@ -38,9 +38,9 @@ function addKit() {
       </ul>
       <div class="kit-foot">
         <div class="kit-total"><span>Total del kit</span><b>{{ peso(total) }}</b></div>
-        <button class="btn magenta block" :class="{ added }" @click="addKit">{{ added ? '✓ Kit añadido' : 'Añadir kit al carrito 🛍️' }}</button>
+        <button class="btn magenta block" :class="{ added }" @click="addKit">{{ added ? '✓ Kit añadido' : 'Añadir kit al carrito ' }}</button>
         <span v-if="CAMPANA.activa" class="kit-coupon">Precios con <b>-{{ CAMPANA_PCT }}%</b> ya aplicado</span>
-        <span v-else-if="MOSTRAR_CUPONES" class="kit-coupon">+ aplica tu cupón <b>AMANTI15</b> al pagar</span>
+        
       </div>
     </div>
   </div>

@@ -92,7 +92,7 @@ function addMatch() {
               :class="{ on: answers[steps[stepIdx].key] === o.val }"
               @click="choose(steps[stepIdx].key, o.val)"
             >
-              <span class="qo-emo">{{ o.emoji }}</span>
+              
               <span class="qo-label">{{ o.label }}</span>
             </button>
           </div>
@@ -101,14 +101,14 @@ function addMatch() {
 
         <!-- resultado -->
         <div v-else key="result" class="quiz-result">
-          <span class="quiz-eyebrow">Tu match ideal 💜</span>
+          <span class="quiz-eyebrow">Tu match ideal </span>
           <h1>Esto es para ti</h1>
           <p class="quiz-sub">Elegimos estos 3 pensando en tus respuestas. ¿Dudas? Escríbenos por WhatsApp, sin pena.</p>
           <div class="quiz-grid grid">
             <ProductCard v-for="(p, i) in matches" :key="p.slug" :product="p" v-reveal :data-reveal-index="i" />
           </div>
           <div class="quiz-actions">
-            <button class="btn magenta" :class="{ added: matchAdded }" @click="addMatch">{{ matchAdded ? '✓ Añadido 🛍️' : 'Añadir mi match al carrito 🛍️' }}</button>
+            <button class="btn magenta" :class="{ added: matchAdded }" @click="addMatch">{{ matchAdded ? '✓ Añadido ' : 'Añadir mi match al carrito ' }}</button>
             <NuxtLink to="/tienda" class="btn outline">Ver toda la tienda</NuxtLink>
             <button class="btn outline" @click="restart">Repetir</button>
           </div>
