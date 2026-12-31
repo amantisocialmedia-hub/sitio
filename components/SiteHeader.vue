@@ -73,7 +73,9 @@ onBeforeUnmount(() => {
 function goSearch() {
   drawerOpen.value = false
   searchFocused.value = false
-  router.push({ path: '/tienda', query: q.value ? { q: q.value } : {} })
+  const term=q.value.trim()
+  searchOpen.value=false
+  router.push({ path: '/tienda', query: term ? { q: term } : {} })
 }
 
 // Buscador instantáneo: resultados en vivo mientras se escribe (catálogo en cliente).
@@ -86,7 +88,8 @@ const results = computed(() => {
   // categoria pero NO la descripcion, y como ahi viven los sabores, «coco» no
   // devolvia nada.
   return products
-    .filter(p => coincideBusqueda(p, q.value))
+    .filter(p => coincideBusqueda(p, t))
+    .sort((a,b)=>Number(!!a.agotado)-Number(!!b.agotado))
     .slice(0, 6)
 })
 const showResults = computed(() => searchFocused.value && q.value.trim().length >= 2)
@@ -247,7 +250,7 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
   <div id="search-panel" v-show="!isFloralHome || searchOpen" class="searchrow" :class="{ 'boutique-search': isFloralHome }" @keydown.esc="searchOpen = false">
     <div class="wrap search-with-links">
       <div class="searchbox" :class="{ open: showResults }">
-        <input ref="searchInput" v-model="q" placeholder="Búsqueda Rápida" aria-label="Buscar productos"
+        <input ref="searchInput" v-model="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Busca por nombre, marca o sensación" aria-label="Buscar productos"
                @keyup.enter="goSearch" @focus="searchFocused = true" @blur="onSearchBlur" />
         <button class="sic" @click="goSearch" aria-label="Buscar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
         <div v-if="showResults" class="searchpop">
@@ -260,7 +263,7 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
               <span class="sr-name">{{ p.name }}</span>
               <span class="sr-cat">{{ p.brand }}</span>
             </span>
-            <span class="sr-price">{{ peso(p.price) }}</span>
+            <span class="sr-price">{{ p.agotado ? 'Agotado' : peso(p.price) }}</span>
           </NuxtLink>
           <div v-if="!results.length" class="sr-empty">Sin resultados para “{{ q }}”. Prueba otra palabra.</div>
           <button v-else class="sr-all" @click="goSearch">Ver todos los resultados →</button>
@@ -346,4 +349,6 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
 .nav.nav--floral .logo-iso{display:none}
 }
 @media(max-width:345px){.nav.nav--floral .logo-word{font-size:15px;letter-spacing:.1em}}
+.searchpop{max-height:min(54dvh,460px);overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:480px){.searchbox input{font-size:16px}.sr-name{font-size:14px}}
 </style>

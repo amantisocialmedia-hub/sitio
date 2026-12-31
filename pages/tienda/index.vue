@@ -29,7 +29,7 @@ const marketPicks = [
   "wet-flavored-lubricant-strawberry-3-1-oz-716222264044"
 ]
 function setQuick(v: string) {
-  const { sub, seleccion, ...rest } = route.query
+  const { sub, seleccion, pagina, ...rest } = route.query
   const next = quick.value === v ? '' : v
   selectedSub.value = ''
   quick.value = next
@@ -97,8 +97,8 @@ const filtered = computed(() => {
   // Parte la consulta en palabras y las pide todas, sin acentos. Ver utils/buscar.ts:
   // antes era un includes() de la frase completa y «Lubricante coco» daba cero.
   if (q.value) list = list.filter(p => coincideBusqueda(p, q.value))
-  if (priceMin.value != null) list = list.filter(p => p.price >= priceMin.value!)
-  if (priceMax.value != null) list = list.filter(p => p.price <= priceMax.value!)
+  if (typeof priceMin.value==='number') list = list.filter(p => p.price >= priceMin.value!)
+  if (typeof priceMax.value==='number') list = list.filter(p => p.price <= priceMax.value!)
   switch (sort.value) {
     case 'top': list.sort((a,b) => (marketPicks.indexOf(a.slug) < 0 ? Infinity : marketPicks.indexOf(a.slug)) - (marketPicks.indexOf(b.slug) < 0 ? Infinity : marketPicks.indexOf(b.slug))); break
     case 'nuevos': list.sort((a,b) => products.indexOf(b) - products.indexOf(a)); break
@@ -135,14 +135,6 @@ const title = computed(() => {
   }
   if (selectedCats.value.length === 1) return categories.find(c => c.slug === selectedCats.value[0])?.name || 'Tienda'
   return 'Juguetes Sexuales'
-})
-const heroEmoji = computed(() => {
-  if (selectedCats.value.length === 1) return categories.find(c => c.slug === selectedCats.value[0])?.emoji || '🛍️'
-  return '🛍️'
-})
-const heroImage = computed(() => {
-  if (selectedCats.value.length === 1) return categories.find(c => c.slug === selectedCats.value[0])?.image || ''
-  return ''
 })
 const blurb = computed(() => {
   if (quick.value === 'top') return 'Una selección de Amanti inspirada en los tipos de juguetes más vendidos en otras tiendas de México.'
@@ -183,6 +175,7 @@ function toggleCat(slug: string) {
     : [...selectedCats.value, slug]
 }
 function clearAll() {
+  sort.value='relevancia'
   if (Object.keys(route.query).length || route.path!=='/tienda') navigateTo('/tienda')
   selectedCats.value = []; selectedSub.value = ''; onlyAmanti.value = false; quick.value = ''
   priceMin.value = null; priceMax.value = null; q.value = ''
@@ -196,22 +189,31 @@ function pickCat(slug: string) {
   selectedCats.value = slug ? [slug] : []
 }
 
-// Vitrina del banner: hasta 5 productos reales de lo que se está viendo. La subcategoría
-// manda sobre la categoría: sin esto, una transversal como "Oral" —que a propósito no fija
-// ?cat=— caía al "o del catálogo" y enseñaba vibradores en la página de sexo oral.
-const bannerProducts = computed(() => {
-  if (quick.value) return filtered.value.slice(0, 5)
-  const base = selectedSub.value
-    ? bySubcategory(selectedSub.value)
-    : selectedCats.value.length === 1
-      ? products.filter(p => p.category === selectedCats.value[0])
-      : products
-  return base.slice(0, 5)
-})
+// Conservar el tramo explorado al volver de una ficha dentro de la misma visita.
+const batch = 24
+const requestedPage = computed(()=>Math.max(1,Math.min(Math.ceil(filtered.value.length/batch),Math.floor(Number(route.query.pagina)||1))))
+const start = computed(()=>(requestedPage.value-1)*batch)
+const windowState = useState('amanti-catalog-window', () => ({key:'', limit:batch}))
+const viewKey = computed(()=>JSON.stringify([start.value,selectedCats.value,selectedSub.value,q.value,quick.value,onlyAmanti.value,priceMin.value,priceMax.value,sort.value]))
+const limit = computed(()=>windowState.value.key===viewKey.value ? windowState.value.limit : batch)
+const visibleProducts = computed(()=>filtered.value.slice(start.value,start.value+limit.value))
+const remaining = computed(()=>filtered.value.length-start.value-visibleProducts.value.length)
+const catalogRouter=useRouter()
+const nextLink=computed(()=>catalogRouter.resolve({path:route.path,query:{...route.query,pagina:String(requestedPage.value+Math.ceil(visibleProducts.value.length/batch))}}).href)
+const grid = ref<HTMLElement>()
+async function moreProducts(){
+  const first = visibleProducts.value.length
+  windowState.value={key:viewKey.value,limit:first+batch}
+  await nextTick()
+  const link=grid.value?.children[first]?.querySelector('a')
+  link?.focus({preventScroll:true})
+  link?.scrollIntoView({block:'start'})
+}
+const activeFilters=computed(()=>selectedCats.value.length+Number(onlyAmanti.value)+Number(!!selectedSub.value)+Number(priceMin.value!=null&&String(priceMin.value)!=='')+Number(priceMax.value!=null&&String(priceMax.value)!==''))
 </script>
 
 <template>
-<div class="wrap collection">
+<div class="wrap collection" id="catalog-start">
 <section class="glass">
 <div>
 <h1>{{ title==='Juguetes Sexuales'?'¿Qué se te antoja?':tituloPortada(title) }}</h1>
@@ -219,11 +221,11 @@ const bannerProducts = computed(() => {
 <img src="/home/cristal/duo.webp" alt="">
 </section>
 <div class="edits">
-<button :class="{on:!quick&&!onlyAmanti&&!selectedCats.length&&!q}" @click="clearAll">Todo</button>
+<button :class="{on:!quick&&!activeFilters&&!q}" @click="clearAll">Todo</button>
 <button :class="{on:quick==='top'}" @click="setQuick('top')">Más vendidos</button>
 <button :class="{on:quick==='nuevos'}" @click="setQuick('nuevos')">Novedades</button>
 <details><summary>Categorías</summary><div><NuxtLink v-for="c in categories" :key="c.slug" :to="categoryPath(c.slug)" @click="($event.currentTarget as HTMLElement).closest('details')?.removeAttribute('open');pickCat(c.slug)">{{tituloPortada(c.name)}}</NuxtLink></div></details><div class="toolbar">
-          <button type="button" class="filterbtn" @click="showFilters = !showFilters">{{ showFilters ? 'Ocultar filtros' : 'Filtrar' }}</button>
+          <button type="button" class="filterbtn" @click="showFilters = !showFilters">{{ showFilters ? 'Ocultar filtros' : activeFilters ? 'Filtros ('+activeFilters+')' : 'Filtrar' }}</button>
           
           <label for="sort">Ordenar por:</label>
           <select id="sort" v-model="sort">
@@ -257,9 +259,9 @@ const bannerProducts = computed(() => {
         <div class="fgroup">
           <h4>Precio</h4>
           <div class="pricerow">
-            <input type="number" placeholder="$ min" aria-label="Precio mínimo" v-model.number="priceMin" />
+            <input type="number" min="0" inputmode="decimal" placeholder="$ min" aria-label="Precio mínimo" v-model.number="priceMin" />
             <span>—</span>
-            <input type="number" placeholder="$ max" aria-label="Precio máximo" v-model.number="priceMax" />
+            <input type="number" min="0" inputmode="decimal" placeholder="$ max" aria-label="Precio máximo" v-model.number="priceMax" />
           </div>
         </div>
         <div class="fgroup filters-foot">
@@ -272,14 +274,20 @@ const bannerProducts = computed(() => {
       <div>
         
 
-        <div v-if="filtered.length" class="grid bloom-grid">
-          <ProductCard v-for="(p, i) in filtered" :key="p.slug" :product="p" :priority="i < 4" v-reveal :data-reveal-index="i % 8" />
+        <div v-if="filtered.length" ref="grid" class="grid bloom-grid">
+          <ProductCard v-for="(p, i) in visibleProducts" :key="p.slug" :product="p" :priority="i < 4" v-reveal :data-reveal-index="i % 8" />
         </div>
         <div v-else class="emptybox">
-          <div class="e"></div>
-          <h3>Aún no hay productos aquí</h3>
-          <p style="opacity:.7;margin:8px 0 16px">Estamos sumando inventario a esta categoría. Mientras, explora todo el catálogo.</p>
+          <h3>{{q ? 'No encontramos esa búsqueda' : 'No hay coincidencias'}}</h3>
+          <p style="opacity:.7;margin:8px 0 16px">{{q ? 'Prueba con otra palabra o revisa los filtros.' : 'Prueba otro rango de precios o quita un filtro.'}}</p>
           <NuxtLink to="/tienda" class="btn" @click="clearAll">Ver todo</NuxtLink>
+        </div>
+        <div v-if="filtered.length>batch" class="catalog-more">
+          <NuxtLink v-if="start" :to="{path:route.path,query:{...route.query,pagina:undefined}}">Desde el inicio</NuxtLink>
+          <p role="status"><span v-if="start">{{start+1}}–</span>{{start+visibleProducts.length}} de {{filtered.length}} productos</p>
+          <progress :value="start+visibleProducts.length" :max="filtered.length" aria-label="Productos en pantalla"></progress>
+          <a v-if="remaining" :href="nextLink" class="btn outline" @click.prevent="moreProducts">Ver {{Math.min(batch,remaining)}} más</a>
+          <a v-else href="#catalog-start">Volver arriba ↑</a>
         </div>
       </div>
     </div>
@@ -291,7 +299,7 @@ const bannerProducts = computed(() => {
     <!-- mini-FAQ de la tienda (confianza + SEO, sin muro de texto) -->
     <section class="section" style="padding:30px 0 6px">
       <div class="faq" style="max-width:820px;margin:0 auto">
-        <details><summary>¿El envío es discreto?</summary><p>Sí. Tu pedido llega en caja sin marca, con remitente genérico . Nadie sabrá qué contiene.</p></details>
+        <details><summary>¿El envío es discreto?</summary><p>Sí. Tu pedido llega en caja sin marca, con remitente genérico. Nadie sabrá qué contiene.</p></details>
         <details><summary>¿Qué materiales usan los juguetes?</summary><p>Los materiales varían según el modelo. Consulta la ficha de cada producto para conocer su composición y la <NuxtLink to="/blog/limpieza-y-cuidado">guía de limpieza y cuidado</NuxtLink> para saber cómo conservarlo.</p></details>
         <details><summary>Es mi primera vez, ¿cuál me recomiendan?</summary><p>Haz nuestro <NuxtLink to="/quiz" style="color:var(--magenta);text-decoration:underline">quiz de 4 preguntas</NuxtLink> y te recomendamos tu match ideal, o escríbenos por WhatsApp sin pena.</p></details>
       </div>
@@ -321,4 +329,8 @@ const bannerProducts = computed(() => {
   background: var(--purple, #5E1B33); color: #fff; border-color: var(--purple, #5E1B33);
 }
 .catchip-emo { font-size: 1.05rem; }
+.catalog-more{display:grid;justify-items:center;gap:10px;padding:28px 0;font-size:14px}
+.catalog-more progress{height:6px;accent-color:#e95c34;margin-bottom:8px}
+.catalog-more button{min-height:44px}
+.bloom-grid :deep(.pthumb){scroll-margin-top:90px}
 </style>
