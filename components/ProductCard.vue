@@ -67,7 +67,7 @@ function toggleWish() {
       </svg>
     </button>
     <div class="pbody">
-      <div class="pbrand">{{ product.brand }}</div>
+      <div v-if="product.brand" class="pbrand">{{ product.brand }}</div>
       <h3><NuxtLink :to="`/tienda/${product.slug}`" :title="product.name">{{ look?.title || product.name }}</NuxtLink></h3>
       <p class="detail">{{ look?.detail || product.subtitle }}</p>
       <div class="buy">

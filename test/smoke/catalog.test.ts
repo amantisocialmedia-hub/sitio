@@ -9,9 +9,9 @@ const categories = data.categories as any[]
 const catSlugs = new Set(categories.map(c => c.slug))
 
 describe('catálogo (smoke)', () => {
-  it('products.json es válido y tiene 152 productos', () => {
+  it('products.json es válido y tiene 508 productos', () => {
     expect(Array.isArray(products)).toBe(true)
-    expect(products.length).toBe(152)
+    expect(products.length).toBe(508)
   })
 
   it('hay 10 categorías', () => {
@@ -59,8 +59,8 @@ describe('catálogo (smoke)', () => {
     expect(bad.map(p => p.slug)).toEqual([])
   })
 
-  it('rating entre 1 y 5 (las estrellas se truncan a 5)', () => {
-    const bad = products.filter(p => !(p.rating >= 1 && p.rating <= 5))
+  it('rating de 1 a 5 o cero cuando no hay calificación', () => {
+    const bad = products.filter(p => !Number.isFinite(p.rating) || (p.rating!==0 && !(p.rating >= 1 && p.rating <= 5)))
     expect(bad.map(p => p.slug)).toEqual([])
   })
 

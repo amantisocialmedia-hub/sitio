@@ -38,9 +38,9 @@ describe('scoreProduct (personalizacion)', () => {
     expect(withWho).toBeCloseTo(5.5, 10)
   })
 
-  it('budget="bajo" penaliza (-2) un producto con price>600', () => {
+  it('budget="bajo" penaliza (-2) un producto con price>500', () => {
     // category "lubricantes" no dispara reglas con answers vacias salvo budget;
-    // price=900 (>600) => penalizacion de -2.
+    // price=900 (>500) => penalizacion de -2.
     const p = makeProduct({ rating: 4, category: 'lubricantes', price: 900 })
     const base = scoreProduct(p, EMPTY) // = 4
     const withBudget = scoreProduct(p, { ...EMPTY, budget: 'bajo' })
@@ -48,9 +48,9 @@ describe('scoreProduct (personalizacion)', () => {
     expect(withBudget).toBeCloseTo(2, 10)
   })
 
-  it('budget="bajo" premia (+1.8) un producto con price<=600', () => {
-    // price=600 (<=600) => bonificacion de +1.8.
-    const p = makeProduct({ rating: 4, category: 'lubricantes', price: 600 })
+  it('budget="bajo" premia (+1.8) un producto con price<=500', () => {
+    // price=500 (<=500) => bonificacion de +1.8.
+    const p = makeProduct({ rating: 4, category: 'lubricantes', price: 500 })
     const base = scoreProduct(p, EMPTY) // = 4
     const withBudget = scoreProduct(p, { ...EMPTY, budget: 'bajo' })
     expect(withBudget).toBe(base + 1.8)

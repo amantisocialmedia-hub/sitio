@@ -8,7 +8,7 @@ import { precioVigente } from '~/utils/campana'
 vi.stubGlobal('useRuntimeConfig', () => ({ public: { whatsappPhone: '5214431112233' } }))
 beforeEach(() => setActivePinia(createPinia()))
 const unavailable = data.products.find(p => p.slug === 'conejo-travieso')!
-const available = data.products.find(p => p.slug === 'tiny-teasers-nubby')!
+const available = data.products.find(p => !p.agotado && p.price>0 && p.price<500)!
 const item = (p: typeof available) => ({ slug: p.slug, name: p.name, price: precioVigente(p.price), emoji: p.emoji, bg: p.bg, quantity: 1 })
 
 describe('Conejo Travieso agotado', () => {
@@ -29,16 +29,16 @@ describe('Conejo Travieso agotado', () => {
     expect(cart.items[0].quantity).toBe(1)
     expect(() => cart.whatsappOrderUrl()).toThrow(/agotados/)
   })
-  it('retirar el agotado permite continuar y conserva descuento y envío', () => {
+  it('retirar el agotado permite continuar y conserva el precio vigente y el envío', () => {
     const cart = useCartStore()
     cart.items = [item(unavailable), item(available)]
     cart.unavailableItems.forEach(p => cart.removeItem(p.slug))
     expect(cart.hasUnavailableItems).toBe(false)
-    expect(cart.totalPrice).toBe(401)
+    expect(cart.totalPrice).toBe(precioVigente(available.price))
     expect(cart.shippingCost).toBe(80)
-    expect(cart.totalToPay).toBe(481)
+    expect(cart.totalToPay).toBe(precioVigente(available.price)+80)
     const url = decodeURIComponent(cart.whatsappOrderUrl())
-    expect(url).toContain('481')
+    expect(url).toContain(String(precioVigente(available.price)+80))
     expect(url).not.toContain('Conejo Travieso')
   })
   it('el servidor rechaza con 409 un carrito antiguo o manipulado', () => {
@@ -57,6 +57,6 @@ describe('Conejo Travieso agotado', () => {
     const cart = useCartStore()
     cart.addItem(item(available))
     expect(cart.totalItems).toBe(1)
-    expect(resolveItems([{ slug: available.slug, quantity: 1 }])[0].unitPrice).toBe(401)
+    expect(resolveItems([{ slug: available.slug, quantity: 1 }])[0].unitPrice).toBe(precioVigente(available.price))
   })
 })

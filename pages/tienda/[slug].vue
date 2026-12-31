@@ -1,7 +1,11 @@
 <script setup lang="ts">
+import { displayFeatures } from '~/utils/displayFeatures'
 import productSearch from '~/data/productSearch.json'
 import reviewsData from '~/data/reviews.json'
 import { nombreResena } from '~/utils/nombreResena'
+function productParagraphs(text:string) {
+  return text.split(/\n\s*\n/).map(line=>line.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'').trim()).filter(Boolean)
+}
 const route = useRoute()
 const config = useRuntimeConfig()
 const { getBySlug, related, peso, categoryName } = useProducts()
@@ -10,6 +14,7 @@ const wishlist = useWishlistStore()
 const { openCart } = useCartUI()
 
 const product = computed(() => getBySlug(route.params.slug as string))
+const detailsForDisplay=computed(()=>product.value ? displayFeatures(product.value) : [])
 
 interface Review { name: string; rating: number; date: string; text: string; verified: boolean }
 const reviews = computed<Review[]>(() => (product.value ? ((reviewsData as Record<string, Review[]>)[product.value.slug] || []) : []))
@@ -461,10 +466,10 @@ useSeoMeta({
         <div class="tabbody">
           <Transition name="tabf" mode="out-in">
             <div v-if="tab === 'desc'" key="desc">
-              <p v-for="(par, i) in product.description.split('\n\n')" :key="i">{{ par }}</p>
-              <b style="color:var(--purple)">Características:</b>
-              <div class="spec-chips">
-                <span v-for="f in product.features" :key="f" class="spec-chip">{{ f }}</span>
+              <p v-for="(par, i) in productParagraphs(product.description)" :key="i">{{ par }}</p>
+              <b v-if="detailsForDisplay.length" style="color:var(--purple)">Características</b>
+              <div v-if="detailsForDisplay.length" class="spec-chips">
+                <span v-for="f in detailsForDisplay" :key="f" class="spec-chip">{{ f }}</span>
               </div>
             </div>
             <div v-else-if="tab === 'pol'" key="pol">
