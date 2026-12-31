@@ -13,6 +13,17 @@ const pedidos = ref<any[]>([])
 const transfers=ref<any[]>([])
 const verifying=ref('')
 const feedback=ref('')
+const testCorreo=useRoute().query.prueba==='zoho'
+async function probar(tipo:string){
+  if(cargando.value)return
+  cargando.value=true
+  feedback.value=''
+  try{
+    const r=await $fetch<{ok:boolean,code:string}>('/api/prueba-correo',{method:'POST',headers:{'x-pedidos-pin':pin.value},body:{tipo}})
+    feedback.value=tipo+' · Zoho '+(r.ok?'aceptó':'no confirmó')+' · '+r.code
+  }catch{feedback.value='Fallo de prueba'}
+  finally{cargando.value=false}
+}
 async function cancelSpei(p:any){
   if(cargando.value)return
   const aviso=p.shipping_address?.spei_notice
@@ -135,6 +146,10 @@ definePageMeta({ layout: 'default' })
     </div>
 
     <template v-else>
+      <div v-if="testCorreo">Pruebas a contacto@amanti.mx
+        <button class="btn" :disabled="cargando" @click="probar('compra')">Probar confirmación</button>
+        <button class="btn" :disabled="cargando" @click="probar('envio')">Probar envío</button>
+      </div>
       <p v-if="feedback" role="status">{{feedback}}</p>
       <details v-if="transfers.length" open class="bank-list">
 <summary>SPEI · {{transfers.length}} pendientes de verificar</summary>
