@@ -1,3 +1,4 @@
+import {starterOptions} from '../utils/starterOptions'
 import {fitsQuizBudget} from '../utils/quizBudget'
 
 // Personalización "Para ti": guarda las respuestas del quiz y los productos vistos
@@ -18,7 +19,7 @@ export function scoreProduct(p: any, a: QuizAnswers): number {
     if (/principiante|primera vez|suave|f[áa]cil|mini|bala/.test(t)) s += 2
     // Misma selección que en la comparativa «A tu ritmo».
     if (a.who==='mi' && ['suave','discreto'].includes(a.vibe)) {
-      if (['buzz-long-bullet','whisper-micro-heated-purple-716770050205','horny-honey-pleasure-wand-light-vibe-7-function-818631024780'].includes(p.slug)) s += 14
+      if (starterOptions.some(([slug])=>slug===p.slug)) s += 14
       if (a.vibe==='discreto' && p.slug==='buzz-long-bullet') s += 4
       if (/extensi[oó]n|extensor|funda|avanzado|xxl/.test(t)) s -= 5
     }

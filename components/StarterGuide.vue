@@ -1,11 +1,8 @@
 <script setup lang="ts">
+import {starterOptions} from '../utils/starterOptions'
 defineProps<{ compact?: boolean }>()
 const { getBySlug, peso } = useProducts()
-const picks = [
-  ['buzz-long-bullet', 'Algo sencillo', 'Punta redondeada y vibración constante para quien prefiere un solo ritmo.'],
-  ['horny-honey-pleasure-wand-light-vibe-7-function-818631024780', 'Cambiar de ritmo', 'Varita con siete funciones y mango para dirigir el masaje.'],
-  ['whisper-micro-heated-purple-716770050205', 'Un toque de calor', 'Bala con calor, dos velocidades y control con cable.'],
-].flatMap(([slug, label, detail]) => {
+const picks = starterOptions.flatMap(([slug, label, detail]) => {
   const product = getBySlug(slug)
   return product && !product.agotado && product.price > 0 && Math.round(product.price) < 400
     ? [{ product, label, detail }] : []
