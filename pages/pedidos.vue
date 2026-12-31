@@ -13,17 +13,6 @@ const pedidos = ref<any[]>([])
 const transfers=ref<any[]>([])
 const verifying=ref('')
 const feedback=ref('')
-const testCorreo=useRoute().query.prueba==='zoho'
-async function probar(tipo:string){
-  if(cargando.value)return
-  cargando.value=true
-  feedback.value=''
-  try{
-    const r=await $fetch<{ok:boolean,code:string}>('/api/prueba-correo',{method:'POST',headers:{'x-pedidos-pin':pin.value},body:{tipo}})
-    feedback.value=tipo+' · Zoho '+(r.ok?'aceptó':'no confirmó')+' · '+r.code
-  }catch{feedback.value='Fallo de prueba'}
-  finally{cargando.value=false}
-}
 async function cancelSpei(p:any){
   if(cargando.value)return
   const aviso=p.shipping_address?.spei_notice
@@ -43,9 +32,10 @@ async function confirmPayment(p:any){
   if(cargando.value || verifying.value!==p.id)return
   cargando.value=true
   try{
-    await $fetch('/api/spei-confirmar',{method:'POST',headers:{'x-pedidos-pin':pin.value},body:{id:p.id,amount:Number(p.total),concept:concept(p.id)}})
+    const aviso=await $fetch<{notificado:boolean}>('/api/spei-confirmar',{method:'POST',headers:{'x-pedidos-pin':pin.value},body:{id:p.id,amount:Number(p.total),concept:concept(p.id)}})
     verifying.value=''
     await cargar()
+    feedback.value=aviso.notificado?'Pago confirmado. Zoho aceptó el correo de confirmación.':'Pago confirmado. Revisa el correo del cliente y el registro de Zoho antes de reenviar.'
   }catch{error.value='Actualiza los pedidos antes de volver a verificar el pago.'}
   finally{cargando.value=false}
 }
@@ -115,7 +105,7 @@ async function marcar(p: any, deshacer = false) {
       body: { pin: pin.value, orderId: p.id, guia: guias.value[p.id], deshacer },
     })
     await cargar()
-    feedback.value=deshacer?'Envío deshecho.':aviso.notificado?'Envío guardado. Aviso aceptado por el servicio de notificaciones.':'Envío guardado. Aviso automático pendiente. Envía la guía al cliente por correo.'
+    feedback.value=deshacer?'Envío deshecho.':aviso.notificado?'Envío guardado. Zoho aceptó el correo de envío.':'Envío guardado. Revisa el registro de Zoho antes de reenviar la guía.'
   } catch (e: any) {
     error.value = e?.data?.message || 'No se pudo marcar.'
   }
@@ -146,10 +136,6 @@ definePageMeta({ layout: 'default' })
     </div>
 
     <template v-else>
-      <div v-if="testCorreo">Pruebas a contacto@amanti.mx
-        <button class="btn" :disabled="cargando" @click="probar('compra')">Probar confirmación</button>
-        <button class="btn" :disabled="cargando" @click="probar('envio')">Probar envío</button>
-      </div>
       <p v-if="feedback" role="status">{{feedback}}</p>
       <details v-if="transfers.length" open class="bank-list">
 <summary>SPEI · {{transfers.length}} pendientes de verificar</summary>
@@ -159,7 +145,7 @@ definePageMeta({ layout: 'default' })
 <p>{{p.shipping_address?.spei_notice?'Transferencia reportada':'Sin aviso de transferencia'}}</p>
 <button class="btn mini" @click="verifying=verifying===p.id?'':p.id">{{verifying===p.id?'Cerrar revisión':'Verificar depósito'}}</button>
 <button v-if="verifying!==p.id" class="btn mini" :disabled="cargando" @click="cancelSpei(p)">Cancelar pedido</button>
-<div v-if="verifying===p.id"><p>Comprueba en el banco que el depósito esté abonado por el monto y concepto exactos. Al confirmar se avisará al cliente.</p>
+<div v-if="verifying===p.id"><p>Comprueba en el banco que el depósito esté abonado por el monto y concepto exactos. Al confirmar se enviará un correo al cliente.</p>
 <button class="btn magenta" :disabled="cargando" @click="confirmPayment(p)">Confirmo el abono de {{peso(p.total)}}</button></div>
 </article></details>
 <div class="barra">

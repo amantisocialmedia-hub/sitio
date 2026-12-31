@@ -15,7 +15,8 @@
 //  - Nunca se marca 'paid' un pedido sin artículos.
 import { createError } from 'h3'
 import { supabaseAdmin } from './supabaseAdmin'
-import { ghlConectado, emitirEventoGhl, payloadCompra } from './ghl'
+import { emitirEventoGhl, payloadCompra } from './ghl'
+import { correoPedido } from './correoPedido'
 import { avisarPedidoParaSurtir } from './avisoPedido'
 import { correoValido } from './envio'
 
@@ -112,7 +113,7 @@ export async function aplicarEstadoPedido(cambio: CambioDeEstado): Promise<Resul
 }
 
 /**
- * Aviso a GoHighLevel cuando un pedido queda pagado: a quien surte (Nancy) y al
+ * Zoho confirma la compra al cliente. Se conservan los avisos a GoHighLevel cuando un pedido queda pagado: a quien surte (Nancy) y al
  * evento de marketing (postcompra, reseña, cross-selling, sacar del carrito
  * abandonado). Son DOS cosas distintas con dos URLs y dos workflows.
  *
@@ -122,10 +123,7 @@ export async function aplicarEstadoPedido(cambio: CambioDeEstado): Promise<Resul
  * y la función devuelve ok igual. Un correo que no sale se arregla; un pago que
  * la pasarela reintenta porque le devolvimos 500 es mucho peor.
  */
-export async function avisarCompraConfirmada(orderId: string, tag = '[pago]'): Promise<void> {
-  // Cada emisor se auto-protege si su URL falta; aquí solo se pregunta si hay
-  // ALGO que mandar, para no pagar las consultas a Supabase en balde.
-  if (!ghlConectado('compra_confirmada') && !ghlConectado('pedido_para_surtir')) return
+export async function avisarCompraConfirmada(orderId: string, tag = '[pago]'): Promise<boolean> {
   try {
     const admin = supabaseAdmin()
     const [{ data: full }, { data: lineas }] = await Promise.all([
@@ -134,13 +132,11 @@ export async function avisarCompraConfirmada(orderId: string, tag = '[pago]'): P
     ])
     // El correo no vive en una columna de `orders`: con cuenta sale del usuario
     // de Supabase; de invitado, del que tecleó en el carrito (shipping_address).
-    let email: string | null = null
-    if (full?.user_id) {
-      const { data: u } = await admin.auth.admin.getUserById(String(full.user_id))
-      email = u?.user?.email ?? null
+    let email=correoValido(full?.shipping_address?.email)
+    if(!email && full?.user_id){
+      const {data}=await admin.auth.admin.getUserById(String(full.user_id))
+      email=correoValido(data?.user?.email)
     }
-    if (!email) email = correoValido((full as any)?.shipping_address?.email) ?? null
-
     avisarPedidoParaSurtir({
       pedidoId: orderId,
       total: Number(full?.total) || 0,
@@ -152,21 +148,31 @@ export async function avisarCompraConfirmada(orderId: string, tag = '[pago]'): P
       esRegalo: !!(full as any)?.gift?.isGift,
     })
 
-    const dir = ((full as any)?.shipping_address || {}) as Record<string, string>
-    await emitirEventoGhl('compra_confirmada', payloadCompra({
-      orderId,
-      email,
-      nombre: dir.recipient || null,
-      telefono: dir.phone || null,
-      total: Number(full?.total) || 0,
-      items: (lineas || []).map((l: any) => ({
-        slug: String(l.product_slug || ''),
-        name: String(l.product_name || ''),
-        price: Number(l.unit_price) || 0,
-        quantity: Number(l.quantity) || 1,
-      })),
-    }))
-  } catch (e: any) {
-    console.warn(`${tag} no se pudo avisar a GHL:`, e?.message || e)
+    const postcompra=async()=>{
+      const dir = ((full as any)?.shipping_address || {}) as Record<string, string>
+      return emitirEventoGhl('compra_confirmada', payloadCompra({
+        orderId,
+        email,
+        nombre: dir.recipient || null,
+        telefono: dir.phone || null,
+        total: Number(full?.total) || 0,
+        items: (lineas || []).map((l: any) => ({
+          slug: String(l.product_slug || ''),
+          name: String(l.product_name || ''),
+          price: Number(l.unit_price) || 0,
+          quantity: Number(l.quantity) || 1,
+        })),
+      }))
+    }
+    const marketing=postcompra().catch(()=>false)
+    if(email && full){
+      const result=await correoPedido({tipo:'compra',email,id:orderId,total:Number(full.total)})
+      await marketing
+      if(!result.ok)console.warn(tag,'Confirmación pendiente',result.code)
+      return result.ok
+    }else console.warn(tag,'Falta correo de confirmación')
+  } catch {
+    console.warn(tag,'No se pudo procesar el aviso')
   }
+  return false
 }

@@ -10,6 +10,6 @@ export default defineEventHandler(async event=>{
   if(!count)throw createError({statusCode:409})
   const {data,error}=await db.from('orders').update({status:'paid'}).eq('id',id).eq('total',amount).eq('status','pending').eq('payment_method','spei').is('shipped_at',null).select('id').maybeSingle()
   if(!data || error)throw createError({statusCode:409})
-  await avisarCompraConfirmada(id,'[spei]')
-  return {ok:true}
+  const notificado=await avisarCompraConfirmada(id,'[spei]')
+  return {ok:true,notificado}
 })
