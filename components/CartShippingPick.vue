@@ -23,7 +23,7 @@ function add() {
     </NuxtLink>
     <p>Con envío gratis, tu total sería <b>{{ money(pick.total) }}</b>.</p>
     <button type="button" :disabled="busy" @click="add">
-      <template v-if="pick.difference > 0">Añadir y pagar {{ money(pick.difference) }} más</template>
+      <template v-if="pick.difference > 0">Añadir al carrito · +{{ money(pick.difference) }} al total</template>
       <template v-else>Añadir al pedido</template>
     </button>
   <button type="button" style="background:none;color:inherit" @click="dismissed=pick.product.slug">Ahora no</button></section>
