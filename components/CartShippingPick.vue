@@ -30,7 +30,7 @@ function add() {
 </template>
 
 <style scoped>
-.extra{background:linear-gradient(115deg,#fce7e6,#f5ebfa);border-radius:16px;padding:15px;margin:14px 0;color:#661431;text-align:left;line-height:1.35}
+.extra{background:linear-gradient(115deg,#ffe4d8,#fff1cf);border-radius:16px;padding:15px;margin:14px 0;color:#661431;text-align:left;line-height:1.35}
 .extra-kicker{font:600 11px/1.4 var(--fb,sans-serif);text-transform:uppercase;letter-spacing:.11em}
 .extra-link{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;font-size:16px;margin:10px 0}
 .extra-link:hover span{text-decoration:underline}

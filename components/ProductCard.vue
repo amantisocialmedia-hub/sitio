@@ -87,10 +87,10 @@ function toggleWish() {
 </template>
 
 <style scoped>
-.bloom{--tint:#ffd8cf;--petal:#f68b8e;container-type:inline-size;min-width:0;text-align:left;color:#70112f;border:1px solid #f2e6e0;border-radius:20px;box-shadow:0 8px 20px -16px #68172d40;font:14px/1.4 Arial,sans-serif}
-.tone-violet{--tint:#ebddfb;--petal:#bb88dd}
-.tone-mint{--tint:#d2f4ea;--petal:#65b9b0}
-.tone-pink{--tint:#fce2ef;--petal:#db91b7}
+.bloom{--tint:#ffcfc2;--petal:#f68b8e;container-type:inline-size;min-width:0;text-align:left;color:#70112f;border:1px solid #f2e6e0;border-radius:20px;box-shadow:0 8px 20px -16px #68172d40;font:14px/1.4 Arial,sans-serif}
+.tone-violet{--tint:#ffe7b9;--petal:#bb88dd}
+.tone-mint{--tint:#c6eee6;--petal:#65b9b0}
+.tone-pink{--tint:#ffdae1;--petal:#db91b7}
 .bloom .pthumb{display:grid;isolation:isolate;aspect-ratio:1.04;background:radial-gradient(ellipse at 54% 38%,#ffffffa8,transparent 68%),var(--tint)}
 .petals{position:absolute;width:80%;height:auto;left:-35%;bottom:-35%;opacity:.47;fill:none;stroke:var(--petal);stroke-width:1}
 .tone-violet .petals,.tone-pink .petals{left:auto;right:-40%;bottom:auto;top:-22%}
@@ -102,19 +102,19 @@ function toggleWish() {
 .signature.tone-mint .pthumb .pimg{width:87%;left:6%;top:11%;clip-path:inset(0 0 0 39%);rotate:7deg}
 .signature.tone-pink .pthumb .pimg{width:65%;left:18%;top:20%;rotate:20deg}
 @media(hover:hover){.bloom:not(.signature):hover .pimg:first-of-type:has(+ .pimg2){opacity:0}}
-.bloom .pbadge{left:14px;top:16px;background:#ae2948;color:white;border-radius:24px;padding:7px 11px;font:600 10px/1.25 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
-.bloom .pick{background:#fffaf4;color:#721037}
+.bloom .pbadge{left:14px;top:16px;background:#781338;color:white;border-radius:24px;padding:7px 11px;font:600 10px/1.25 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.bloom .pick{background:#ff7954;color:#481122}
 .bloom .pwish{right:9px;top:9px;background:#ffffffed;color:#70112f;border-radius:50%}
 .pwish svg{width:21px;height:21px}
 .bloom .pwish.liked{color:#b51f4b}
-.bloom .pbody{padding:20px}
+.bloom .pbody{padding:15px}
 .bloom .pbrand{letter-spacing:.14em;font:600 10px/1.4 Arial,sans-serif;color:#905064;text-transform:uppercase;overflow-wrap:anywhere}
-.bloom h3{font:400 27px/1.12 Georgia,serif;letter-spacing:-.035em;margin:7px 0;height:auto;overflow-wrap:anywhere;color:inherit}
-.bloom .detail{margin:0 0 16px;color:#705961;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.bloom h3{font:400 23px/1.12 Georgia,serif;letter-spacing:-.035em;margin:7px 0;height:auto;overflow-wrap:anywhere;color:inherit}
+.bloom .detail{margin:0 0 10px;color:#705961;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 
 .buy{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .bloom .prices{margin:0;display:grid;white-space:nowrap}
-.bloom .now{font:600 24px/1.2 Georgia,serif;letter-spacing:-.025em}
+.bloom .now{font:600 21px/1.2 Georgia,serif;letter-spacing:-.025em}
 .bloom .addmini{background:#761032;gap:7px;border-radius:28px;padding:0 16px;min-height:44px;font:600 14px Arial,sans-serif;margin:0;width:auto}
 .addmini svg{width:17px;height:17px}
 .bloom .addmini:hover:not(:disabled){background:#ae2948}
@@ -123,8 +123,8 @@ function toggleWish() {
 .bloom :focus-visible{outline:3px solid #bc4269;outline-offset:-3px}
 @container (max-width:259px){
  .bloom .pbody{padding:15px 12px}
- .bloom h3{font-size:22px}
- .bloom .now{font-size:21px}
+ .bloom h3{font-size:20px}
+ .bloom .now{font-size:19px}
  .bloom .addmini{padding:0 11px}
  .bloom .pbadge{font-size:9px;padding:6px 8px;left:8px;top:13px}
  .bloom .pwish{right:5px;top:5px;width:36px;height:36px}

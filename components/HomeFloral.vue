@@ -110,11 +110,11 @@ const stories = [
 <style scoped>
 .highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr));gap:16px;margin-top:22px}
 .drop.classic{background:radial-gradient(ellipse at 12% 88%,#f6acaa,transparent 52%),linear-gradient(118deg,#ffe7c9,#ffe1ea 65%,#fff0e4)}
-.drop{border-radius:22px;color:var(--wine);text-decoration:none;background:radial-gradient(ellipse 24% 90% at 22% 95%,#c6abea88,transparent),linear-gradient(112deg,#e3d3fc,#f1e8ff 44%,#ffebe4);overflow:hidden}
+.drop{border-radius:22px;color:var(--wine);text-decoration:none;background:radial-gradient(ellipse 24% 90% at 22% 95%,#84daca88,transparent),linear-gradient(112deg,#c6eee6,#e1f6e7 44%,#fff0cf);overflow:hidden}
 .drop-art{filter:drop-shadow(5px 12px 9px #45296847);transition:transform .3s}
 
 .drop-copy span,.drop-action small{font:600 11px/1.3 Arial,sans-serif;text-transform:uppercase;letter-spacing:.15em}
-.drop-copy h2{font:normal clamp(34px,3.5vw,54px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:7px 0}
+.drop-copy h2{font:normal clamp(30px,3vw,42px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:7px 0}
 .drop-copy p{font:17px/1.35 Georgia,serif;margin:0}
 
 .drop-action strong{font:600 22px Georgia,serif}
@@ -130,11 +130,11 @@ const stories = [
  .drop-action{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 @media(max-width:480px){.drop-action{flex-direction:column;align-items:flex-start;gap:8px}}
 .boutique{--wine:#710b2a;color:var(--wine);background:#fffaf5;padding:0 max(4vw,calc((100% - 1260px)/2)) 16px}
-.cover{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(300px,36.25vw,497px);background:linear-gradient(112deg,#f9dce1,#ffdbcc 45%,#f3ab97);overflow:hidden;border-radius:24px}
+.cover{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(290px,31vw,410px);background:linear-gradient(112deg,#f9dce1,#ffdbcc 45%,#f3ab97);overflow:hidden;border-radius:24px}
 .copy{padding:20px 0 20px 4.4%;width:42%;box-sizing:border-box;z-index:1}
 .kicker{display:flex;align-items:center;gap:12px;font:600 clamp(9px,.8vw,11px)/1.3 Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase}
 .kicker:before{content:'✦';font-size:1.25em}
-.copy h1,.title-row h2{font:400 clamp(35px,4.75vw,65px)/1.035 Georgia,serif;letter-spacing:-.05em;color:inherit;text-transform:none;margin:17px 0}
+.copy h1,.title-row h2{font:400 clamp(34px,4.45vw,59px)/1.035 Georgia,serif;letter-spacing:-.05em;color:inherit;text-transform:none;margin:17px 0}
 .boutique em{margin-left:.05em;font-family:Georgia,serif;font-style:italic;color:#ab2046}
 .copy p{text-wrap:balance;font:400 clamp(14px,1.3vw,18px)/1.45 Georgia,serif;margin:0 0 22px;color:inherit}
 .shop{display:inline-flex;gap:24px;align-items:center;padding:0 24px;min-height:48px;color:white;background:var(--wine);border-radius:40px;font:600 15px Arial,sans-serif;text-decoration:none}
@@ -237,4 +237,6 @@ const stories = [
  .quiz-link span{font-size:22px}
  .quiz-link strong{font-size:13px;margin-left:3px}
 }
+.shop span,.drop-action b{color:#ff9264}.kicker:before{color:#ed552f}
+@media(max-width:640px){.copy h1{font-size:clamp(32px,9.3vw,43px)}.scene{aspect-ratio:1.85}.copy{padding-top:18px}.highlights{margin-top:14px}.drop{padding-block:18px}}
 </style>

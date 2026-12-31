@@ -347,21 +347,21 @@ useHead({title:'Tu carrito — AMANTI'})
 <div v-else-if="ready"><h1 v-if="!reported && status!=='success'">Tu carrito está vacío</h1><NuxtLink class="link" to="/tienda">Explorar la tienda →</NuxtLink></div>
 </section></div></template>
 <style scoped>
-.express-bg{background:linear-gradient(130deg,#f8ece7,#f7eef8 60%,#fff4e9);padding:4vw 3vw 100px;min-height:75vh}
+.express-bg{background:linear-gradient(130deg,#fff1df,#ffe8dc 60%,#fff6eb);padding:4vw 3vw 100px;min-height:75vh}
 .express{max-width:1050px;margin:auto;padding:clamp(18px,4vw,48px);background:#fffcfaf5;color:#47192b;font:15px/1.5 system-ui;border:1px solid white;border-radius:28px;box-shadow:0 20px 66px #77304a10;outline:none;scroll-margin:100px;overflow-wrap:anywhere}
-h1,h2{font:normal clamp(30px,4vw,48px)/1.15 Georgia;margin:25px 0;color:inherit;text-transform:none}
+h1,h2{font:normal clamp(28px,3.3vw,40px)/1.15 Georgia;margin:25px 0;color:inherit;text-transform:none}
 h2{font-size:26px;margin:0 0 20px}
 .split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:4%}
 nav,.line,.qty,aside>div{display:flex;align-items:center;gap:10px}
 nav button{flex:1;padding:12px 0;border-bottom:2px solid #e8dada;color:#815c67;font:600 14px system-ui}
-nav button[aria-current],.chosen{color:#831642;border-color:#831642;background:#fbe9ef;border-radius:12px 12px 0 0}
+nav button[aria-current],.chosen{color:#831642;border-color:#fa663b;background:#ffe4d5;border-radius:12px 12px 0 0}
 button{background:none;border:0;cursor:pointer;color:inherit;font:inherit}
 .line{padding:12px 0;border-bottom:1px solid #eadbdf;margin-bottom:18px}
 .line img{width:18%;aspect-ratio:1;object-fit:contain;border-radius:14px;background:#faf0f2;mix-blend-mode:multiply}
 .line b{margin-left:auto;white-space:nowrap}
 .qty button{min-width:36px;height:38px;background:#f8eef1;border-radius:20px}
 .link,.qty .link,dd button{text-decoration:underline;background:none;font-size:14px;color:#802143}
-progress{width:100%;accent-color:#8d244b;height:9px;margin:8px 0 16px}
+progress{width:100%;accent-color:#ef6036;height:9px;margin:8px 0 16px}
 aside,.address,.transfer-panel{padding:22px;background:#f8f2f1;border-radius:20px;align-self:start}
 aside>div{justify-content:space-between;margin:14px 0}
 aside p{font-size:14px;margin:8px 0}

@@ -1,7 +1,7 @@
 .atelier{--magenta:#89183f;--purple:#53152b;--ink:#511729;--paper:#fffaf6;--fb:system-ui,-apple-system,sans-serif;background:#fffaf6;color:var(--ink);font:15px/1.52 var(--fb);min-height:100vh}
 .atelier main{min-height:56vh}
 .atelier :is(.section,.wrap,.pdp-info,.toolbar,.filters,.footer,.bottomnav,.btn,.faq,.tabs,.breadcrumb){font-family:var(--fb)}
-.atelier :is(.pagehero h1,.sec-head h2,.infocard h3,.studio h1,.glass h1,.emptybox h3,.faq h2){font:400 clamp(32px,3.8vw,54px)/1.09 Georgia,serif;text-transform:none;letter-spacing:-.04em;color:#671431}
+.atelier :is(.pagehero h1,.sec-head h2,.infocard h3,.studio h1,.glass h1,.emptybox h3,.faq h2){font:400 clamp(29px,3.2vw,44px)/1.09 Georgia,serif;text-transform:none;letter-spacing:-.04em;color:#671431}
 .atelier .btn.magenta,.atelier .btn.wa{border-radius:32px;padding:14px 22px;background:#771338;color:white;box-shadow:none;font-size:15px;font-weight:600;text-transform:none;letter-spacing:0}
 .atelier .btn.magenta:hover{background:#991c49}
 .atelier .btn.wa{background:#f6e5ec;color:#651236}
@@ -10,7 +10,7 @@
 .atelier .footer h3,.atelier .footer a{color:#ffede6;text-transform:none}
 .atelier .footer li{margin-bottom:8px}
 .atelier .bottomnav{background:#fffcf9;color:#631833;box-shadow:0 -4px 22px #63183309}
-.atelier .pagehero,.collection .glass{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;background:linear-gradient(112deg,#fbe5dc 2%,#fae1ea 48%,#ede0fd);padding:clamp(24px,3vw,44px);margin:16px auto 26px}
+.atelier .pagehero,.collection .glass{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;background:linear-gradient(112deg,#ffeedb 2%,#ffe1d2 48%,#ffb08a);padding:clamp(24px,3vw,44px);margin:16px auto 26px}
 .atelier .pagehero{width:92%;max-width:1260px;text-align:left}
 .atelier .pagehero:after,.glass img{content:"";position:absolute;inset:0 0 0 auto;width:42%;height:100%;object-fit:cover;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 35%)}
 .atelier .pagehero:after{background:url('/home/cristal/gota.webp') center/cover}
@@ -21,7 +21,7 @@
 .glass h1{margin:8px 0}.glass p{margin:0}
 .edits{display:flex;gap:clamp(12px,3vw,42px);align-items:center;border-bottom:1px solid #eddcde;margin:0 0 26px}
 .edits button,.edits summary{font:500 15px var(--fb);border:0;background:none;color:#621834;padding:12px 0;cursor:pointer}
-.edits .on{box-shadow:inset 0 -2px #8f1941;font-weight:700}
+.edits .on{box-shadow:inset 0 -3px #fb653a;font-weight:700}
 .edits details{margin-left:auto;position:relative}
 .edits details div{position:absolute;right:0;top:100%;background:#fffdfb;z-index:20;box-shadow:0 14px 38px #40042322;padding:14px;display:grid;grid-template-columns:1fr 1fr;width:min(360px,90vw);border-radius:18px;max-height:55vh;overflow:auto}
 .edits details a{padding:9px;font-size:14px;color:inherit}
@@ -33,9 +33,9 @@
 .collection .toolbar select,.collection .filterbtn{border-radius:30px;border:1px solid #e9d6d7;background:#fff;color:#641a33;padding:11px 14px;font:14px var(--fb)}
 .collection .shoplayout>div{min-width:0}
 .atelier .bloom .pbadge{border-radius:14px;text-transform:none;letter-spacing:.01em}
-.atelier .studio .gallery .main{background:radial-gradient(ellipse at 48% 32%,white,#faebf2 76%,#f4e6f6)!important;border-radius:26px}
+.atelier .studio .gallery .main{background:radial-gradient(ellipse at 48% 32%,white,#ffebdf 76%,#ffe4cc)!important;border-radius:26px}
 .studio .gimg{mix-blend-mode:multiply}
-.atelier .studio h1{font-size:clamp(30px,3vw,46px);text-wrap:balance}
+.atelier .studio h1{font-size:clamp(28px,2.7vw,40px);text-wrap:balance}
 .atelier .studio .sub{font:17px/1.5 var(--fb);color:#604750;margin:14px 0}
 .atelier .studio .brand{font:600 12px var(--fb);letter-spacing:.13em;text-transform:uppercase}
 .atelier .studio .badges-circ,.assurances{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
@@ -61,3 +61,29 @@
 @media(min-width:960px){.collection .edits details{display:none}.collection .glass img{width:32%}}
 @media(max-width:780px){.in-checkout:has(.express .action) .wa-float{bottom:calc(12px + env(safe-area-inset-bottom,0px));width:44px;height:44px;right:12px;z-index:96}.in-checkout .wa-float:after{animation:none}.in-checkout .cc{bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
 @media(max-width:365px){.edits{display:grid;grid-template-columns:1fr 1fr;text-align:center}.edits details{margin:0}.edits button,.edits summary{padding:7px 0}}
+.atelier{--coral:#fa6538}
+.atelier .collection .glass{margin:5px 0 10px;padding:20px 3%;border-radius:18px;background:linear-gradient(105deg,#ffe9d4 0%,#ffd5c4 55%,#f3a8a0)}
+.collection .glass h1{margin:0 0 5px;font-size:clamp(29px,3.1vw,41px)}
+.collection .glass p{font-size:13px;color:#713d37}
+.collection .glass img{width:clamp(240px,28%,345px);mask-image:linear-gradient(90deg,transparent,#000 27%);object-position:50% 51%}
+.collection .edits{margin-bottom:16px;gap:clamp(18px,2.4vw,38px)}
+.collection .edits .toolbar{margin:0 0 0 auto;display:flex;align-items:center;gap:10px}
+.collection .edits .toolbar select{padding:8px 14px;background:#fff8ef}
+.collection .edits .toolbar label{font-size:13px}
+.collection .shoplayout{margin-top:12px;gap:22px}
+.collection .filters{padding:16px;background:#fff6ee}
+.collection .fopt{min-height:30px;margin-bottom:4px}
+.collection .bloom-grid{gap:16px}
+.atelier .studio .gallery .main{max-height:min(60vh,510px)}
+.atelier .studio .pdp-price,.atelier .studio .badges-circ{margin:12px 0}
+.atelier .studio .bcirc,.atelier .spec-chip{background:#ffe9da}
+.atelier .studio .bcirc:first-child{border-left:3px solid var(--coral)}
+.atelier .breadcrumb{padding-block:12px}
+.atelier .pagehero{padding:20px 3%;margin:6px auto 20px}
+@media(min-width:1220px){.collection .bloom-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:980px){.collection .edits{flex-wrap:wrap;gap:4px 16px}.collection .edits .toolbar{width:100%;justify-content:space-between;margin:3px 0 9px}.collection .edits details{display:none}.collection .edits .toolbar select{max-width:65%;min-height:40px}.collection .edits .toolbar label{display:none}.collection .edits button{font-size:14px;min-height:42px}.collection .glass img{width:40%}}
+@media(max-width:760px){.collection .edits{display:flex;margin-bottom:10px;justify-content:space-between;gap:3px 8px}.atelier .collection .glass{margin:4px 0;padding:16px}.collection .glass h1{font-size:clamp(25px,6.5vw,30px)}.collection .glass img{width:43%}.collection .bloom-grid{gap:10px}.collection .edits .toolbar .filterbtn{padding:10px 20px}.atelier .studio .gallery .main{max-height:38vh}.atelier .studio .gallery .main .gimg{max-height:36vh;object-fit:contain}.collection .edits button{padding:9px 2px}.collection .shoplayout{margin-top:8px}}
+.collection .edits .toolbar .filterbtn{border-color:#f39c77;background:#ffe5d1;color:#61152b;min-height:40px}
+.atelier .collection .edits .toolbar select{font-family:var(--fb)}
+@media(min-width:981px){.collection .edits details{display:none}}
+@media(max-width:350px){.collection .edits button{font-size:12px}.collection .edits .toolbar .filterbtn{padding-inline:12px}}

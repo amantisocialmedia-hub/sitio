@@ -213,16 +213,29 @@ const bannerProducts = computed(() => {
 <template>
 <div class="wrap collection">
 <section class="glass">
-<div><small>AMANTI / TIENDA</small>
+<div>
 <h1>{{ title==='Juguetes Sexuales'?'La colección':tituloPortada(title) }}</h1>
-<p v-if="!q">Descubre lo que te gusta, a tu ritmo.</p></div>
-<img src="/home/cristal/lila.webp" alt="">
+<p aria-live="polite">{{filtered.length}} {{filtered.length===1?'producto':'productos'}}</p></div>
+<img src="/home/cristal/duo.webp" alt="">
 </section>
 <div class="edits">
 <button :class="{on:!quick&&!onlyAmanti&&!selectedCats.length&&!q}" @click="clearAll">Todo</button>
 <button :class="{on:quick==='top'}" @click="setQuick('top')">Más vendidos</button>
 <button :class="{on:quick==='nuevos'}" @click="setQuick('nuevos')">Novedades</button>
-<details><summary>Categorías</summary><div><NuxtLink v-for="c in categories" :key="c.slug" :to="categoryPath(c.slug)" @click="($event.currentTarget as HTMLElement).closest('details')?.removeAttribute('open');pickCat(c.slug)">{{tituloPortada(c.name)}}</NuxtLink></div></details></div>
+<details><summary>Categorías</summary><div><NuxtLink v-for="c in categories" :key="c.slug" :to="categoryPath(c.slug)" @click="($event.currentTarget as HTMLElement).closest('details')?.removeAttribute('open');pickCat(c.slug)">{{tituloPortada(c.name)}}</NuxtLink></div></details><div class="toolbar">
+          <button type="button" class="filterbtn" @click="showFilters = !showFilters">{{ showFilters ? 'Ocultar filtros' : 'Filtrar' }}</button>
+          
+          <label for="sort">Ordenar por:</label>
+          <select id="sort" v-model="sort">
+            <option value="relevancia">Más relevantes</option>
+            <option value="top">Más vendidos</option>
+            <option value="nuevos">Novedades</option>
+            <option value="precio-asc">Precio: menor a mayor</option>
+            <option value="precio-desc">Precio: mayor a menor</option>
+            <option value="az">Alfabético A-Z</option>
+            <option value="za">Alfabético Z-A</option>
+          </select>
+        </div></div>
     <!-- overlay del bottom-sheet de filtros (solo móvil) -->
     <div v-if="showFilters" class="filters-bg" @click="showFilters = false"></div>
 
@@ -257,20 +270,7 @@ const bannerProducts = computed(() => {
 
       <!-- main -->
       <div>
-        <div class="toolbar">
-          <button type="button" class="filterbtn" @click="showFilters = !showFilters">{{ showFilters ? 'Ocultar filtros' : 'Filtrar' }}</button>
-          <span class="count">{{ filtered.length }} producto{{ filtered.length === 1 ? '' : 's' }}</span>
-          <label for="sort">Ordenar por:</label>
-          <select id="sort" v-model="sort">
-            <option value="relevancia">Más relevantes</option>
-            <option value="top">Más vendidos</option>
-            <option value="nuevos">Novedades</option>
-            <option value="precio-asc">Precio: menor a mayor</option>
-            <option value="precio-desc">Precio: mayor a menor</option>
-            <option value="az">Alfabético A-Z</option>
-            <option value="za">Alfabético Z-A</option>
-          </select>
-        </div>
+        
 
         <div v-if="filtered.length" class="grid bloom-grid">
           <ProductCard v-for="(p, i) in filtered" :key="p.slug" :product="p" :priority="i < 4" v-reveal :data-reveal-index="i % 8" />
