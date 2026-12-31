@@ -30,7 +30,7 @@ const stories = [
       <div class="copy">
         <span class="kicker">Bienestar íntimo · Amanti</span>
         <h1 id="cover-title">Se vale<br>tener <em>ganas.</em></h1>
-        <p>Explora a tu ritmo, a solas o en pareja.</p>
+        <p>Un roce, una pausa y ganas de más.</p>
         <a class="shop" href="/tienda">Explorar la tienda <span aria-hidden="true">→</span></a>
       </div>
       <div class="scene">
@@ -78,7 +78,7 @@ const stories = [
     <section class="duo" aria-labelledby="duo-title">
       <div>
         <span class="kicker">En pareja</span>
-        <h2 id="duo-title">El placer también<br><em>se comparte.</em></h2>
+        <h2 id="duo-title">¿Y si esta noche<br><em>juegan los dos?</em></h2>
         <NuxtLink to="/tienda?cat=parejas" class="shop">Descubrir en pareja <span aria-hidden="true">→</span></NuxtLink>
       </div>
       <img src="/home/cristal/duo.webp" loading="lazy" alt="" width="623" height="623">
@@ -210,8 +210,8 @@ const stories = [
 
 .duo{display:flex;align-items:center;justify-content:space-between;overflow:hidden;border-radius:22px;background:linear-gradient(112deg,#ffe6ec,#ffcfc4 55%,#ffb49d)}
 .duo>div{padding:30px 0 30px 5%;z-index:1}
-.duo h2,.stories h3{font:400 clamp(36px,5.45vw,75px)/1 Georgia,serif;letter-spacing:-.05em;color:inherit;text-transform:none;margin:19px 0 30px}
-.duo img{width:46%;height:auto;display:block;mask-image:linear-gradient(90deg,transparent,#000 10%)}
+.duo h2,.stories h3{font:400 clamp(32px,4.4vw,58px)/1 Georgia,serif;letter-spacing:-.05em;color:inherit;text-transform:none;margin:19px 0 30px}
+.duo img{width:43%;height:auto;max-height:390px;object-fit:cover;display:block;mask-image:linear-gradient(90deg,transparent,#000 10%)}
 .advice{border-top:0;padding:22px 0}
 .quiz-link{font:600 21px Arial,sans-serif}
 .quiz-link span{font:32px Georgia;vertical-align:middle}
@@ -227,7 +227,7 @@ const stories = [
  .duo{flex-direction:column;text-align:center}
  .duo>div{padding:24px 0 12px}
  .duo h2{font-size:clamp(32px,8.6vw,46px);margin:10px 0 18px}
- .duo img{width:100%;aspect-ratio:1.1;object-fit:cover;mask-image:linear-gradient(transparent,#000 9%)}
+ .duo img{width:100%;aspect-ratio:1.45;object-fit:cover;mask-image:linear-gradient(transparent,#000 9%)}
  .articles{grid-template-columns:1fr;gap:16px}
  .articles a{display:grid;grid-template-columns:32% 1fr;column-gap:14px}
  .articles img{grid-row:1/3;aspect-ratio:1}

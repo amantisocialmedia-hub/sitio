@@ -273,7 +273,8 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
   <!-- Drawer móvil: acordeón para alcanzar las subcategorías (no solo los rótulos) -->
   <div class="drawer" :class="{ open: drawerOpen }">
     <div class="bg" @click="drawerOpen = false"></div>
-    <nav class="panel">
+    <nav class="panel" aria-label="Menú principal" @keydown.esc="drawerOpen=false">
+      <button type="button" class="menu-close" @click="drawerOpen=false">Cerrar ×</button>
       <template v-if="isFloralHome">
         <NuxtLink v-for="link in homeLinks" :key="link.to" :to="link.to" :class="{current:route.fullPath===link.to}" @click="drawerOpen = false">{{ link.label }}</NuxtLink>
       </template>

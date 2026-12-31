@@ -214,7 +214,7 @@ const bannerProducts = computed(() => {
 <div class="wrap collection">
 <section class="glass">
 <div>
-<h1>{{ title==='Juguetes Sexuales'?'La colección':tituloPortada(title) }}</h1>
+<h1>{{ title==='Juguetes Sexuales'?'¿Qué se te antoja?':tituloPortada(title) }}</h1>
 <p aria-live="polite">{{filtered.length}} {{filtered.length===1?'producto':'productos'}}</p></div>
 <img src="/home/cristal/duo.webp" alt="">
 </section>
@@ -241,7 +241,7 @@ const bannerProducts = computed(() => {
 
     <div class="shoplayout">
       <!-- sidebar: en desktop fijo; en móvil bottom-sheet que abre el botón "Filtrar" -->
-      <aside class="filters" :class="{ open: showFilters }">
+      <aside class="filters" aria-label="Filtros de productos" tabindex="0" :class="{ open: showFilters }">
         <div class="filters-head"><b>Filtros</b><button class="filters-x" @click="showFilters = false" aria-label="Cerrar">✕</button></div>
         <div class="fgroup">
           <h4>Categorías</h4>
