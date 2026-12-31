@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {readCardAttempt, matchesPaidCart} from '~/utils/cardReturn'
 import {basketDigest, pendingReference, readPending, sameBasket, type PendingSpei} from '~/utils/speiSession'
 import { FREE_SHIPPING_THRESHOLD } from '~/utils/shipping'
 const route = useRoute()
@@ -18,27 +19,52 @@ const freePct = computed(() => Math.min(100, Math.floor((cart.totalWithDiscount 
 const loading = ref(false)
 
 const errorMsg = ref('')
-const status = computed(() => route.query.status as string | undefined)
+const status = ref('')
+const cardKey='amanti_card_attempt'
+const checkingCard=ref(false)
 
-// El carrito vive en localStorage, así que en SSR siempre parece vacío. Si
-// pintamos el estado "vacío" en el servidor y el cliente hidrata con productos,
-// Vue parcha mal y termina metiendo la tabla DENTRO del bloque de carrito vacío
-// (por eso el nombre del producto salía enorme: heredaba el font-size del emoji).
-// Con esta bandera el servidor no compromete ninguno de los dos estados.
-const ready = ref(false)
-
-onMounted(() => {
-  ready.value = true
-  nextTick(goTop)
-  // Tras un pago aprobado: registra la compra (analítica) y vacía el carrito persistido.
-  if (status.value === 'success') {
-    // El valor reportado debe ser lo realmente cobrado (con cupón aplicado), no el
-    // subtotal: si no, GA4/Meta/Ads sobrestiman los ingresos y el ROAS.
-    if (cart.items.length) analytics.purchase((route.query.order as string) || '', cart.totalWithDiscount, cart.items)
-    cart.clearCart()
+async function checkCardReturn(){
+  if(checkingCard.value)return
+  const order=route.query.order
+  let raw=null
+  try{raw=sessionStorage.getItem(cardKey)}catch{}
+  const attempt=readCardAttempt(raw,order)
+  if(!attempt){
+    status.value='unknown'
+    return
   }
-  // Sincroniza precios con el catálogo vigente (== lo que cobra el server).
-  else cart.refreshPrices()
+  checkingCard.value=true
+  status.value='pending'
+  try {
+    const {orderId,paypalOrderId}=attempt
+    const receipt=await $fetch('/api/card-receipt',{method:'POST',body:{orderId,paypalOrderId},timeout:8000})
+    if(!receipt.paid)return
+    const snapshot=basketSnapshot.value
+    const digest=await basketDigest(snapshot)
+    if(sessionStorage.getItem(cardKey)!==raw || route.query.order!==order){
+      status.value='unknown'
+      return
+    }
+    sessionStorage.removeItem(cardKey)
+    status.value='success'
+    if(snapshot===basketSnapshot.value && matchesPaidCart(attempt,receipt,digest)){
+      const items=[...cart.items]
+      const amount=cart.totalWithDiscount
+      cart.clearCart()
+      if(items.length)analytics.purchase(orderId,amount,items)
+    }
+  }catch{
+    if(status.value!=='success')status.value='retry'
+  }finally{checkingCard.value=false}
+}
+
+const ready = ref(false)
+onMounted(() => {
+  ready.value=true
+  nextTick(goTop)
+  cart.refreshPrices()
+  if(route.query.status==='failure')status.value='failure'
+  if(route.query.status==='success'||route.query.status==='pending')void checkCardReturn()
 })
 
 // Mismo cálculo que el pedido del servidor y WhatsApp.
@@ -136,8 +162,14 @@ async function checkout() {
     }
     // El servidor crea el pedido y la orden de PayPal; el cliente aprueba en
     // PayPal y regresa a /api/paypal-return, que cobra y lo trae a /carrito.
-    const res = await $fetch<{ url: string }>('/api/paypal-checkout', { method: 'POST', body })
-    if (res?.url) window.location.href = res.url
+    const snapshot=basketSnapshot.value
+    const total=totalAPagar.value
+    const res = await $fetch<{ url:string; orderId:string; paypalOrderId:string }>('/api/paypal-checkout', { method: 'POST', body })
+    if (res?.url) {
+      const basket=await basketDigest(snapshot)
+      try{sessionStorage.setItem(cardKey,JSON.stringify({orderId:res.orderId,paypalOrderId:res.paypalOrderId,total,basket}))}catch{}
+      window.location.href=res.url
+    }
     else errorMsg.value = 'No se recibió el enlace de pago.'
   } catch (e: any) {
     errorMsg.value = e?.data?.message || 'No se pudo iniciar el pago. Intenta de nuevo o usa WhatsApp.'
@@ -232,7 +264,7 @@ async function orderWhatsApp() {
 
 const step = ref(1)
 const method = ref('card')
-const busy = computed(()=>loading.value || speiBusy.value)
+const busy = computed(()=>loading.value || speiBusy.value || checkingCard.value)
 const saved = ref<typeof envio.value>()
 const reported = ref('')
 const pendingKey='amanti_spei_pending'
@@ -311,9 +343,15 @@ useHead({title:'Tu carrito — AMANTI'})
 <div class="express-bg"><section class="express" id="express" tabindex="-1">
 <p v-if="status==='success'" role="status">Pago aprobado. Gracias por tu compra.</p>
 <p v-else-if="status==='failure'">El pago no se completó. Puedes volver a intentarlo.</p>
-<p v-else-if="status==='pending'">Tu pago está pendiente de confirmación.</p>
+<p v-else-if="status==='unknown'" role="status">No podemos verificar este pago en esta pestaña. Si ya pagaste, revisa tu correo o escríbenos antes de volver a pagar.</p>
 <p v-if="reported" role="status">Aviso de transferencia recibido · {{reported}}. Tu pedido queda pendiente de verificación bancaria. No repitas el pago.</p>
-<section v-if="ready && recovering && pending" class="transfer-panel recovery" aria-label="Transferencia pendiente">
+<section v-if="status==='pending'||status==='retry'" class="transfer-panel recovery">
+<h1 role="status">{{checkingCard?'Verificando tu pago…':'Pago por confirmar'}}</h1>
+<p v-if="!checkingCard">Aún no podemos confirmar el pago. No vuelvas a pagar. Revisa tu correo o consulta el estado aquí.</p>
+<button class="notice" v-if="!checkingCard" @click="checkCardReturn">Consultar estado</button>
+<NuxtLink class="link" to="/tienda">Volver a la tienda</NuxtLink>
+</section>
+<section v-else-if="ready && recovering && pending" class="transfer-panel recovery" aria-label="Transferencia pendiente">
 <h1>¿Ya hiciste la transferencia?</h1>
 <p>Tu referencia es <strong>{{pending.concept}}</strong> por <strong>{{peso(pending.total)}} MXN</strong>.</p>
 <p>Si ya transferiste, avísanos aquí. Verificaremos el depósito antes de enviar tu pedido. Evita pagar dos veces.</p>
