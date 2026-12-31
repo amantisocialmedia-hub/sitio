@@ -39,10 +39,37 @@ function setQuick(v: string) {
 // Bloquea el scroll del fondo mientras el bottom-sheet de filtros está abierto (móvil).
 // Al CERRAR los filtros, vuelve al inicio para mostrar los resultados desde arriba (antes el
 // scroll quedaba hasta el fondo de la página tras filtrar — reporte de Raúl, jul-2026).
+const filterToggle=ref<HTMLButtonElement|null>(null)
+const filterPanel=ref<HTMLElement|null>(null)
+function resizeFilters(){
+  if(window.innerWidth>980 && showFilters.value)showFilters.value=false
+}
+onMounted(()=>window.addEventListener('resize',resizeFilters))
+onBeforeUnmount(()=>window.removeEventListener('resize',resizeFilters))
+function filterKey(e:KeyboardEvent){
+  if(!showFilters.value || !filterPanel.value)return
+  if(e.key==='Escape'){showFilters.value=false;return}
+  if(e.key!=='Tab')return
+  const nodes=Array.from(filterPanel.value.querySelectorAll<HTMLElement>('button:not(:disabled),input:not(:disabled),a[href],select')).filter(n=>n.getClientRects().length)
+  const first=nodes[0],last=nodes[nodes.length-1]
+  if(first && document.activeElement===(e.shiftKey?first:last)){
+    e.preventDefault()
+    const target=e.shiftKey?last:first
+    target.focus()
+  }
+}
 watch(showFilters, (v) => {
   if (!import.meta.client) return
   document.body.style.overflow = v ? 'hidden' : ''
-  if (!v) window.scrollTo({ top: 0 })
+  nextTick(()=>{
+    if(v){
+      filterPanel.value?.scrollTo({top:0})
+      filterPanel.value?.querySelector<HTMLButtonElement>('.filters-x')?.focus({preventScroll:true})
+    }else if(window.innerWidth<=980){
+      filterToggle.value?.focus({preventScroll:true})
+      window.scrollTo({top:0})
+    }
+  })
 })
 onBeforeUnmount(() => { if (import.meta.client) document.body.style.overflow = '' })
 
@@ -226,7 +253,7 @@ const activeFilters=computed(()=>selectedCats.value.length+Number(onlyAmanti.val
 <button :class="{on:quick==='top'}" @click="setQuick('top')">Más vendidos</button>
 <button :class="{on:quick==='nuevos'}" @click="setQuick('nuevos')">Novedades</button>
 <details><summary>Categorías</summary><div><NuxtLink v-for="c in categories" :key="c.slug" :to="categoryPath(c.slug)" @click="($event.currentTarget as HTMLElement).closest('details')?.removeAttribute('open');pickCat(c.slug)">{{tituloPortada(c.name)}}</NuxtLink></div></details><div class="toolbar">
-          <button type="button" class="filterbtn" @click="showFilters = !showFilters">{{ showFilters ? 'Ocultar filtros' : activeFilters ? 'Filtros ('+activeFilters+')' : 'Filtrar' }}</button>
+          <button type="button" class="filterbtn" ref="filterToggle" aria-controls="filter-panel" :aria-expanded="showFilters" @click="showFilters = !showFilters">{{ showFilters ? 'Ocultar filtros' : activeFilters ? 'Filtros ('+activeFilters+')' : 'Filtrar' }}</button>
           
           <label for="sort">Ordenar por:</label>
           <select id="sort" v-model="sort">
@@ -244,8 +271,8 @@ const activeFilters=computed(()=>selectedCats.value.length+Number(onlyAmanti.val
 
     <div class="shoplayout">
       <!-- sidebar: en desktop fijo; en móvil bottom-sheet que abre el botón "Filtrar" -->
-      <aside class="filters" aria-label="Filtros de productos" tabindex="0" :class="{ open: showFilters }">
-        <div class="filters-head"><b>Filtros</b><button class="filters-x" @click="showFilters = false" aria-label="Cerrar">✕</button></div>
+      <aside class="filters" ref="filterPanel" id="filter-panel" :tabindex="showFilters?-1:0" @keydown="filterKey" aria-label="Filtros de productos" :class="{ open: showFilters }">
+        <div class="filters-head"><b>Filtros</b><button class="filters-x" @click="showFilters = false" aria-label="Cerrar filtros">✕</button></div>
         <div class="fgroup">
           <h4>Categorías</h4>
           <label v-for="c in categories" :key="c.slug" class="fopt">
@@ -335,4 +362,9 @@ const activeFilters=computed(()=>selectedCats.value.length+Number(onlyAmanti.val
 .catalog-more progress{height:6px;accent-color:#e95c34;margin-bottom:8px}
 .catalog-more button{min-height:44px}
 .bloom-grid :deep(.pthumb){scroll-margin-top:90px}
+@media(max-width:980px){
+  .filters:not(.open){visibility:hidden;pointer-events:none}
+  .filters.open{visibility:visible}
+  .filters .filters-x{min-height:44px;min-width:44px}
+}
 </style>
