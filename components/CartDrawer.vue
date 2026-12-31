@@ -43,7 +43,7 @@ watch(open, (v) => { if (typeof document !== 'undefined') document.body.style.ov
             </div>
 
             <div v-if="cart.isEmpty" class="cd-empty">
-              <div class="e">🛒</div>
+              
               <p>Tu carrito está vacío.</p>
               <NuxtLink to="/tienda" class="btn" @click="closeCart">Ir a la tienda</NuxtLink>
             </div>
@@ -72,7 +72,7 @@ watch(open, (v) => { if (typeof document !== 'undefined') document.body.style.ov
 
               <footer class="cd-foot">
                 
-                <div class="cd-sub"><span>Productos</span><span>{{ peso(cart.totalWithDiscount) }}</span></div>
+                <div class="cd-sub" v-for="offer in cart.bundles.applied" :key="offer.id">Paquete · {{offer.name}} × {{offer.count}}</div><div class="cd-sub"><span>Productos</span><span>{{ peso(cart.totalWithDiscount) }}</span></div>
                 <div class="cd-sub"><span>Envío</span><span>{{ cart.freeShipping ? 'Gratis' : peso(cart.shippingCost) }}</span></div>
                 <div class="cd-sub"><span>Total</span><span>{{ peso(cart.totalToPay) }}</span></div>
                 <NuxtLink to="/carrito" class="btn magenta block" @click="closeCart">Ir a pagar</NuxtLink>

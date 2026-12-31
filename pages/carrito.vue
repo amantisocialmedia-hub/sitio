@@ -28,6 +28,7 @@ const ready = ref(false)
 
 onMounted(() => {
   ready.value = true
+  nextTick(goTop)
   // Tras un pago aprobado: registra la compra (analítica) y vacía el carrito persistido.
   if (status.value === 'success') {
     // El valor reportado debe ser lo realmente cobrado (con cupón aplicado), no el
@@ -235,9 +236,10 @@ function go(n:number){
     guardarEnvio()
     if(!envioCompleto.value){errorMsg.value='Revisa '+faltaEnvio.value.join(', ');return}
   }
+  if(n===2 && step.value===1 && envioCompleto.value)saved.value={...envio.value}
   step.value=n
   errorMsg.value=''
-  nextTick(()=>document.getElementById('express')?.focus())
+  nextTick(()=>{document.getElementById('express')?.focus({preventScroll:true});goTop()})
 }
 async function report(){
   if(!spei.value || busy.value)return
@@ -254,6 +256,10 @@ async function report(){
   finally{loading.value=false}
 }
 function goTop(){window.scrollTo(0,0)}
+function submitDelivery(){
+ const form=document.getElementById('envio-form') as HTMLFormElement | null
+ form?.requestSubmit()
+}
 function next(){
  if(busy.value)return
  if(step.value<3)return go(step.value+1)
@@ -270,7 +276,7 @@ useHead({title:'Tu carrito — AMANTI'})
 <p v-if="status==='success'" role="status">Pago aprobado. Gracias por tu compra.</p>
 <p v-else-if="status==='failure'">El pago no se completó. Puedes volver a intentarlo.</p>
 <p v-else-if="status==='pending'">Tu pago está pendiente de confirmación.</p>
-<p v-if="reported" role="status">Aviso de transferencia recibido · {{reported}}. Confirmaremos tu pedido por correo al verificar el depósito. No repitas el pago.</p>
+<p v-if="reported" role="status">Aviso de transferencia recibido · {{reported}}. Tu pedido queda pendiente de verificación bancaria. No repitas el pago.</p>
 <template v-if="ready && cart.items.length">
 <nav aria-label="Pasos de compra"><button v-for="(name,i) in ['Carrito','Entrega','Pago']" :key="name" :aria-current="step===i+1?'step':undefined" :disabled="i+1>=step || busy" @click="go(i+1)">{{i+1}} · {{name}}</button></nav>
 <h1>{{['Tu carrito','¿Dónde lo recibes?','¿Cómo quieres pagar?'][step-1]}}</h1>
@@ -330,11 +336,12 @@ useHead({title:'Tu carrito — AMANTI'})
 </div>
 <aside><h2>Tu pedido</h2>
 <template v-if="step>1"><p v-for="i in cart.items" :key="i.slug">{{i.quantity}} × {{i.name}}</p></template>
+<p v-for="offer in cart.bundles.applied" :key="offer.id">Precio de paquete aplicado · {{offer.name}} × {{offer.count}}</p>
 <div>Productos <b>{{peso(cart.totalWithDiscount)}}</b></div>
 <div>Envío <b>{{envioTexto}}</b></div>
 <div class="sum">Total <b>{{peso(totalAPagar)}} MXN</b></div>
 <div class="action"><p role="alert" v-if="errorMsg || cart.hasUnavailableItems">{{errorMsg || 'Retira los productos agotados para continuar.'}}</p>
-<button :form="step===2?'envio-form':undefined" :type="step===2?'submit':'button'" :disabled="busy || cart.hasUnavailableItems" @click="step!==2 && next()">{{busy?'Un momento…':cta}}</button></div>
+<button :form="step===2?'envio-form':undefined" :type="step===2?'submit':'button'" :disabled="busy || cart.hasUnavailableItems" @click.prevent="step===2 ? submitDelivery() : next()">{{busy?'Un momento…':cta}}<span class="mobile-total" v-if="!busy && !(method==='spei' && spei && step===3)"> · {{peso(totalAPagar)}}</span></button></div>
 <small>Empaque discreto · Sin crear cuenta en Amanti</small>
 </aside></div></template>
 <div v-else-if="ready"><h1 v-if="!reported && status!=='success'">Tu carrito está vacío</h1><NuxtLink class="link" to="/tienda">Explorar la tienda →</NuxtLink></div>
@@ -366,5 +373,5 @@ form input:not([type=checkbox]),textarea,.method,.saved{display:block;font:16px 
 .pair{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(118px,1fr);gap:12px}
 .method{display:flex;align-items:center;gap:12px;margin-top:14px;cursor:pointer}.method.chosen,.saved{background:#faedf3;border-color:#8b2049}
 input{accent-color:#791339}dd{margin:0 0 10px;font-weight:600}.transfer-panel{margin-top:16px}.transfer-panel p{font-size:14px}
-@media(max-width:780px){.split,.contact{display:block}.express-bg{padding-bottom:155px}aside{margin-top:22px}aside .action{position:fixed;bottom:0;left:0;right:0;background:#fffaf7;padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:95;margin:0}.line{font-size:14px}.qty{gap:4px}.sum{font-size:15px}}
+.mobile-total{display:none}@media(max-width:780px){.mobile-total{display:inline}.action button{font-size:14px;padding:13px 8px;min-height:48px}aside .action{padding-right:70px!important}.split,.contact{display:block}.express-bg{padding-bottom:155px}aside{margin-top:22px}aside .action{position:fixed;bottom:0;left:0;right:0;background:#fffaf7;padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:95;margin:0}.line{font-size:14px}.qty{gap:4px}.sum{font-size:15px}}
 </style>

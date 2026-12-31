@@ -81,6 +81,8 @@ const counts = computed(() => {
   return m
 })
 
+const curated=['whisper-micro-heated-purple-716770050205','rosa-loving-joy','ultra-power-bullet-8','ovo-s2','classic-probe-716770002433','teardrop-716770064714']
+const priorityOf=(slug:string)=>curated.includes(slug)?curated.indexOf(slug):curated.length
 const filtered = computed(() => {
   let list = products.slice()
   if (selectedCats.value.length) list = list.filter(p => selectedCats.value.includes(p.category))
@@ -105,6 +107,7 @@ const filtered = computed(() => {
     case 'az': list.sort((a, b) => a.name.localeCompare(b.name)); break
     case 'za': list.sort((a, b) => b.name.localeCompare(a.name)); break
   }
+  if(sort.value==='relevancia' && !quick.value && !q.value) list.sort((a,b)=>priorityOf(a.slug)-priorityOf(b.slug))
   return sort.value==='relevancia'?list.sort((a,b)=>Number(!!a.agotado)-Number(!!b.agotado)):list
 })
 
@@ -288,7 +291,7 @@ const bannerProducts = computed(() => {
     <!-- mini-FAQ de la tienda (confianza + SEO, sin muro de texto) -->
     <section class="section" style="padding:30px 0 6px">
       <div class="faq" style="max-width:820px;margin:0 auto">
-        <details><summary>¿El envío es discreto?</summary><p>Sí. Tu pedido llega en caja sin marca, con remitente genérico y un cargo neutral en tu estado de cuenta. Nadie sabrá qué contiene.</p></details>
+        <details><summary>¿El envío es discreto?</summary><p>Sí. Tu pedido llega en caja sin marca, con remitente genérico . Nadie sabrá qué contiene.</p></details>
         <details><summary>¿Qué materiales usan los juguetes?</summary><p>Los materiales varían según el modelo. Consulta la ficha de cada producto para conocer su composición y la <NuxtLink to="/blog/limpieza-y-cuidado">guía de limpieza y cuidado</NuxtLink> para saber cómo conservarlo.</p></details>
         <details><summary>Es mi primera vez, ¿cuál me recomiendan?</summary><p>Haz nuestro <NuxtLink to="/quiz" style="color:var(--magenta);text-decoration:underline">quiz de 4 preguntas</NuxtLink> y te recomendamos tu match ideal, o escríbenos por WhatsApp sin pena.</p></details>
       </div>

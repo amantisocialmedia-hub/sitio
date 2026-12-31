@@ -175,7 +175,7 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
       </NuxtLink>
 
       <ul v-if="isFloralHome" class="menu boutique-menu">
-        <li v-for="link in homeLinks" :key="link.to"><NuxtLink :to="link.to">{{ link.label }}</NuxtLink></li>
+        <li v-for="link in homeLinks" :key="link.to"><NuxtLink :to="link.to" :class="{current:route.fullPath===link.to}">{{ link.label }}</NuxtLink></li>
       </ul>
       <ul v-else class="menu">
         <li v-for="m in mega" :key="m.label">
@@ -275,7 +275,7 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
     <div class="bg" @click="drawerOpen = false"></div>
     <nav class="panel">
       <template v-if="isFloralHome">
-        <NuxtLink v-for="link in homeLinks" :key="link.to" :to="link.to" @click="drawerOpen = false">{{ link.label }}</NuxtLink>
+        <NuxtLink v-for="link in homeLinks" :key="link.to" :to="link.to" :class="{current:route.fullPath===link.to}" @click="drawerOpen = false">{{ link.label }}</NuxtLink>
       </template>
       <div v-for="m in (isFloralHome ? [] : mega)" :key="m.label" class="drawer-group">
         <details v-if="m.items.length">
@@ -298,7 +298,7 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
 .nav--floral .nav-in{max-width:calc(1260px + 8vw);padding-inline:4vw;height:76px;min-height:0;padding-block:0}
 .home-benefits{display:flex;align-items:center;justify-content:center;background:#710b2a;color:#fff8f0;font:500 clamp(10px,2.75vw,13px)/1.4 Arial,sans-serif;padding:8px 3px}
 .home-benefits span+span:before{content:'·';margin:0 clamp(4px,1.6vw,20px);color:#ffc6d2}
-.nav.nav--floral .boutique-menu>li:nth-child(4)>a{color:#b31b50;font-weight:700}
+.nav.nav--floral .boutique-menu>li>a.current{color:#b31b50;font-weight:700}
 .nav--floral .boutique-menu{gap:clamp(2px,1vw,15px)}
 @media(max-width:1100px){.nav--floral .boutique-menu>li>a{padding:8px 5px;font-size:14px}}
 .boutique-menu>li>a{font:500 15px Arial,sans-serif;text-transform:none;letter-spacing:.01em;padding:12px}
