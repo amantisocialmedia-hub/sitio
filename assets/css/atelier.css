@@ -89,3 +89,10 @@
 @media(max-width:350px){.collection .edits button{font-size:12px}.collection .edits .toolbar .filterbtn{padding-inline:12px}}
 
 body:has(.atelier) .cursor-glow{display:none!important}
+
+@media(max-width:1080px){
+ body:not(.sticky-on) .atelier:not(.in-checkout) .bottomnav{padding-right:24%;min-height:62px}
+ body:not(.sticky-on) .atelier:not(.in-checkout) .wa-float{width:44px;height:44px;right:calc(12% - 22px);bottom:calc(9px + env(safe-area-inset-bottom,0px));box-shadow:0 3px 10px #00613b22}
+ .atelier .wa-float svg{width:30px;height:30px}
+ .atelier .wa-float:after{animation:none}
+}
