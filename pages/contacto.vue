@@ -1,25 +1,24 @@
 <script setup lang="ts">
 const config = useRuntimeConfig()
 const phone = config.public.whatsappPhone
-const wa = `https://wa.me/${phone}?text=${encodeURIComponent('¡Hola AMANTI! Tengo una pregunta 💜')}`
+const wa = `https://wa.me/${phone}?text=${encodeURIComponent('¡Hola, Amanti! ¿Me ayudan con una duda?')}`
 useHead({ title: 'Contacto — AMANTI' })
 
 const nombre = ref('')
-const correo = ref('')
+
 const mensaje = ref('')
 const error = ref('')
 const enviado = ref(false)
 const acepta = ref(false)
-const emailOk = (e: string) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)
+
 
 function enviar() {
   error.value = ''
   if (!nombre.value.trim()) { error.value = 'Escribe tu nombre.'; return }
-  if (!emailOk(correo.value)) { error.value = 'Escribe un correo válido.'; return }
   if (!mensaje.value.trim()) { error.value = 'Cuéntanos en qué te ayudamos.'; return }
   if (!acepta.value) { error.value = 'Debes aceptar los Términos y el Aviso de Privacidad.'; return }
   const text =
-    `¡Hola AMANTI! Soy ${nombre.value.trim()} (${correo.value.trim()}).\n\n${mensaje.value.trim()}${waRef()}`
+    `¡Hola AMANTI! Soy ${nombre.value.trim()}.\n\n${mensaje.value.trim()}${waRef()}`
   window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank', 'noopener')
   enviado.value = true
 }
@@ -34,20 +33,19 @@ function enviar() {
   <div class="cform">
     <h2 style="text-align:center;margin:14px 0 4px">Envíanos un mensaje</h2>
     <template v-if="!enviado">
-      <input v-model="nombre" placeholder="Tu nombre" />
-      <input v-model="correo" type="email" placeholder="Tu correo" />
-      <textarea v-model="mensaje" placeholder="¿En qué te ayudamos?"></textarea>
+      <input v-model="nombre" aria-label="Tu nombre" autocomplete="given-name" placeholder="Tu nombre" />
+      <textarea v-model="mensaje" aria-label="Tu mensaje" placeholder="¿En qué te ayudamos?"></textarea>
       <label class="consent">
         <input type="checkbox" v-model="acepta" />
         <span>Acepto los <NuxtLink to="/terminos">Términos y Condiciones</NuxtLink> y el <NuxtLink to="/privacidad">Aviso de Privacidad</NuxtLink>.</span>
       </label>
-      <p v-if="error" style="color:#E8503A;font-size:.9rem;margin:2px 0">{{ error }}</p>
-      <button class="btn magenta block" :disabled="!acepta" @click="enviar">Enviar mensaje</button>
-      <p style="font-size:.82rem;opacity:.6;text-align:center;margin-top:8px">Tu mensaje se enviará por WhatsApp para una respuesta más rápida.</p>
+      <p v-if="error" role="alert" style="color:#E8503A;font-size:.9rem;margin:2px 0">{{ error }}</p>
+      <button class="btn magenta block" :disabled="!acepta" @click="enviar">Continuar en WhatsApp</button>
+      <p style="font-size:.82rem;opacity:.6;text-align:center;margin-top:8px">Podrás revisar el mensaje antes de enviarlo.</p>
     </template>
     <div v-else class="note" style="text-align:center">
-      <p>¡Gracias, {{ nombre.split(' ')[0] }}! Te contactaremos pronto. </p>
-      <p style="font-size:.85rem;opacity:.7">Si no se abrió WhatsApp, escríbenos a <a href="mailto:hola@amanti.mx">hola@amanti.mx</a>.</p>
+      <p>Para terminar, pulsa Enviar en WhatsApp.</p>
+      <button class="btn outline" @click="enviado=false">Volver al mensaje</button><p style="font-size:.85rem;opacity:.7">Si no se abrió WhatsApp, escríbenos a <a href="mailto:hola@amanti.mx">hola@amanti.mx</a>.</p>
     </div>
   </div>
 </template>

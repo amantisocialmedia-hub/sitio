@@ -20,15 +20,14 @@ useHead({ title: 'Formas de envío — AMANTI' })
 
     <h2>Costos de envío</h2>
     <ul>
-      <li>El envío cuesta <b>${{ SHIPPING_COST }} MXN</b> a todo México. Verás el importe final en tu carrito antes de pagar.</li>
+      <li>La tarifa estándar es de <b>${{ SHIPPING_COST }} MXN</b> a todo México. <NuxtLink to="/carrito">Consulta el importe final en tu carrito</NuxtLink> antes de pagar.</li>
     </ul>
 
-    <h2>Empaque discreto</h2>
-    <p>Todos nuestros envíos son 100% discretos: sin logotipos ni etiquetas evidentes, caja genérica color kraft y descripción neutra en la guía.</p>
+
 
     <h2>Rastreo</h2>
     <p>Recibirás un número de rastreo por email una vez que tu pedido sea enviado.</p>
 
-    <div class="note"><p>¿Algún problema con tu envío? Escríbenos por WhatsApp con tu número de pedido y te ayudamos.</p></div>
+    <div class="note"><p>¿Algún problema con tu envío? <NuxtLink to="/contacto">Escríbenos por WhatsApp</NuxtLink> con tu número de pedido y te ayudamos.</p></div>
   </div>
 </template>

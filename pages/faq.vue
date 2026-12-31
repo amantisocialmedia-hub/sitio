@@ -1,25 +1,34 @@
-<script setup lang="ts">useHead({ title: 'Preguntas frecuentes — AMANTI' })</script>
+<script setup lang="ts">
+useHead({ title: 'Preguntas frecuentes — AMANTI' })
+</script>
 <template>
-  <PageHeader title="Preguntas Frecuentes" subtitle="Compra con confianza y descubre el mundo del placer." current="FAQ" />
-  <div class="prose">
+  <PageHeader title="Preguntas frecuentes" subtitle="De la primera elección a la entrega." current="Ayuda" />
+  <div class="prose help">
     <div class="faq">
-      <details open><summary>¿Qué tipo de productos puedo encontrar?</summary><p>Vibradores, juguetes para parejas, lubricantes, kits de bienestar íntimo y más, para mujeres, hombres y parejas.</p></details>
-      <details><summary>¿Hacen entregas discretas en todo México?</summary><p>Sí. Tu pedido llega en empaque neutro, sin marcas ni nada que revele el contenido.</p></details>
-      <details><summary>¿Es seguro comprar aquí?</summary><p>El pago con tarjeta se procesa en una página segura. Amanti no almacena los datos de tu tarjeta.</p></details>
-      <details><summary>¿Tienen opciones para principiantes?</summary><p>¡Claro! Revisa el Kit Ritual Completo o escríbenos por WhatsApp y te orientamos sin pena.</p></details>
-      <details><summary>¿Puedo regalar un juguete sin que se note qué es?</summary><p>Sí, el empaque es 100% discreto — perfecto para regalar(te).</p></details>
-      <details><summary>¿Con qué puedo pagar?</summary><p>Elige tarjeta de crédito o débito, SPEI o WhatsApp. Al seleccionar SPEI con tus datos de envío completos, verás el importe y los datos para transferir.</p></details>
-      <details><summary>¿Tienen tienda física?</summary><p>Por ahora somos 100% en línea, con envíos a todo el país.</p></details>
-      <details><summary>¿De qué material son los juguetes?</summary><p>Trabajamos con materiales body-safe: silicón de grado médico y ABS, hipoalergénicos y no porosos. El material exacto viene en la ficha de cada producto.</p></details>
-      <details><summary>¿Cómo limpio y cuido mi juguete?</summary><p>Con agua tibia y jabón neutro (o un limpiador especial) antes y después de cada uso. Si es recargable, no lo sumerjas salvo que sea resistente al agua, y guárdalo seco. Tenemos una guía completa en la Eroteca.</p></details>
-      <details><summary>¿Son recargables o usan pilas?</summary><p>Depende del modelo: muchos son recargables por USB y otros usan pilas. Lo indicamos en la ficha de cada producto.</p></details>
-      <details><summary>¿Qué lubricante uso con un juguete de silicón?</summary><p>Base agua. Los lubricantes de silicón pueden dañar los juguetes de silicón. El base agua además es compatible con condón y apto para piel sensible.</p></details>
-      <details><summary>¿Cuánto tarda en llegar mi pedido?</summary><p>De 3 a 5 días hábiles a todo México.</p></details>
-      <details><summary>¿Cómo aparece el cargo en mi estado de cuenta?</summary><p>Con un concepto neutral (AMANTI), sin describir el producto. Tu privacidad es prioridad.</p></details>
-      <details><summary>¿Tienen garantía y devoluciones?</summary><p>Garantía de 3 meses contra defectos de fábrica. Por higiene, los productos íntimos no admiten devolución una vez abiertos, salvo defecto de fábrica.</p></details>
-      <details><summary>¿Cómo elijo si es mi primera vez?</summary><p>Haz nuestro <NuxtLink to="/quiz">quiz de 4 preguntas</NuxtLink> y te recomendamos tu match ideal, o escríbenos por WhatsApp y te orientamos sin pena.</p></details>
-      <details><summary>¿Mis datos personales están seguros?</summary><p>Sí. Ciframos tu información y no la compartimos. Consulta nuestro <NuxtLink to="/privacidad">Aviso de Privacidad</NuxtLink>.</p></details>
+      <h2>Antes de elegir</h2>
+      <details open><summary>¿Por dónde empiezo?</summary><p>Piensa en lo que te da curiosidad. ¿Algo suave, intenso o para compartir? <NuxtLink to="/quiz">Responde cuatro preguntas</NuxtLink> y descubre opciones para ti.</p></details>
+      <details><summary>¿Tienen tienda física?</summary><p>Vendemos en línea y enviamos a todo México. <NuxtLink to="/tienda">Explorar la tienda</NuxtLink></p></details>
+      <details><summary>¿Cómo sé qué material o batería usa?</summary><p>Cada modelo es distinto. Revisa su ficha o <NuxtLink to="/contacto">pregúntanos por el producto</NuxtLink> antes de comprar.</p></details>
+      <details><summary>¿Cómo lo cuido y qué lubricante elijo?</summary><p>Consulta las indicaciones de limpieza y compatibilidad del fabricante. Si tienes dudas, envíanos el nombre del modelo para orientarte.</p></details>
+      <h2>Pago y entrega</h2>
+      <details><summary>¿Cómo puedo pagar?</summary><p>Elige tarjeta de crédito o débito, transferencia SPEI o atención por WhatsApp. Amanti no almacena los datos de tu tarjeta. <NuxtLink to="/pagos">Ver opciones de pago</NuxtLink></p></details>
+      <details><summary>Ya hice mi transferencia, ¿qué sigue?</summary><p>Pulsa «Ya hice mi transferencia» en el carrito. Tu pedido quedará pendiente hasta que verifiquemos el depósito. Conserva tu comprobante y evita repetir el pago. <NuxtLink to="/contacto">Pedir ayuda</NuxtLink></p></details>
+      <details><summary>¿Qué se ve en el paquete?</summary><p>Enviamos en caja neutra, sin logotipos ni detalles que revelen su contenido. También puedes añadir un mensaje de regalo en el carrito.</p></details>
+      <details><summary>¿Cuánto tarda en llegar?</summary><p>Calcula de 2 a 3 días hábiles en CDMX y zona metropolitana, de 3 a 5 en el interior y de 5 a 7 en zonas remotas. <NuxtLink to="/envios">Consultar envíos</NuxtLink></p></details>
+      <h2>Después de comprar</h2>
+      <details><summary>¿Qué hago si mi pedido llega dañado o incompleto?</summary><p>Escríbenos con tu número de pedido. Revisa los <NuxtLink to="/garantias">plazos de garantía y pasos para reportarlo</NuxtLink>.</p></details>
+      <details><summary>¿Cómo se usan mis datos?</summary><p>Consulta el <NuxtLink to="/privacidad">aviso de privacidad</NuxtLink> para conocer el tratamiento de tus datos.</p></details>
     </div>
-    <p style="text-align:center;margin-top:24px"><NuxtLink to="/contacto">¿Otra duda? Contáctanos →</NuxtLink></p>
+    <NuxtLink to="/contacto" class="btn magenta">Hablar con Amanti</NuxtLink>
   </div>
 </template>
+<style scoped>
+.help{max-width:790px;margin-inline:auto;padding:0 18px 72px}
+.help h2{font-size:clamp(23px,3vw,32px);margin:28px 0 14px}
+.help .faq details{background:#fff9f2;border:1px solid #f2ded2;border-radius:16px;margin-bottom:10px;padding:0 18px}
+.help details[open]{background:linear-gradient(105deg,#fff0e6,#fff7ee);border-color:#ecbea8}
+.help summary{cursor:pointer;padding:16px 0;font:600 15px/1.45 system-ui,sans-serif}
+.help p{margin:0 0 18px;font:15px/1.6 system-ui,sans-serif}
+.help p a{color:#851737;text-decoration:underline;text-underline-offset:3px}
+.help .btn{margin-top:18px;border-radius:32px}
+</style>

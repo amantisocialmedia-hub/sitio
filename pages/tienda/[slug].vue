@@ -228,7 +228,7 @@ const waUrl = computed(() => {
   if (!p) return '#'
   const msg = p.agotado
     ? `¡Hola AMANTI! Quisiera consultar cuándo vuelve a estar disponible ${p.name}.${waRef()}`
-    : `¡Hola AMANTI! Me interesa el ${p.name} (${peso(p.price)}). ¿Me ayudan?${waRef()}`
+    : `¡Hola AMANTI! Me interesa ${p.name}. Cantidad: ${qty.value}. ¿Me ayudan con mi pedido?${waRef()}`
   return `https://wa.me/${config.public.whatsappPhone}?text=${encodeURIComponent(msg)}`
 })
 
@@ -415,11 +415,11 @@ useSeoMeta({
             <p class="am-methods">Tarjeta de crédito o débito · SPEI · WhatsApp</p>
           </div>
 
-          <div class="qtybox">
+          <div v-if="!product.agotado" class="qtybox">
             <div class="q">
-              <button @click="qty = Math.max(1, qty - 1)">−</button>
-              <span>{{ qty }}</span>
-              <button @click="qty++">+</button>
+              <button aria-label="Quitar una unidad" :disabled="qty<=1" @click="qty = Math.max(1, qty - 1)">−</button>
+              <span aria-live="polite">{{ qty }}</span>
+              <button aria-label="Añadir una unidad" @click="qty++">+</button>
             </div>
             <span style="opacity:.7;font-size:.9rem">Cantidad</span>
           </div>
@@ -429,7 +429,7 @@ useSeoMeta({
           </div>
 
           <div class="buyrow" ref="buyrowEl">
-            <button v-if="!product.agotado" class="btn magenta block" @click="addToCart">Añadir al carrito</button>
+            <button v-if="!product.agotado" class="btn magenta block" @click="addToCart">Añadir al carrito<span v-if="qty>1"> · {{ peso(product.price*qty) }}</span></button>
             <button v-else class="btn block btn-agotado" disabled>Agotado por ahora</button>
             <a :href="waUrl" target="_blank" rel="noopener" class="btn wa block">{{ product.agotado ? 'Consultar disponibilidad' : 'Pedir por WhatsApp' }}</a>
             <!-- Favoritos del producto principal. ClientOnly: la wishlist vive en localStorage
@@ -473,10 +473,10 @@ useSeoMeta({
             </div>
             <div v-else-if="tab === 'env'" key="env">
               <p>Envío 100% discreto a todo México, en empaque neutro sin etiquetas que revelen el contenido.</p>
-              <p>La entrega tarda de 3 a 5 días hábiles. Consulta el costo en tu carrito.</p>
+              <p>La entrega se estima entre 2 y 7 días hábiles según tu zona. <NuxtLink to="/envios">Ver tiempos de envío</NuxtLink></p>
             </div>
             <div v-else key="gar">
-              <p>Todos nuestros productos tienen garantía contra defectos de fábrica por 30 días.</p>
+              <p>¿Llegó dañado o con algún defecto? <NuxtLink to="/garantias">Consulta los plazos y cómo solicitar ayuda</NuxtLink>.</p>
               <p>Por higiene, los productos íntimos no admiten devolución una vez abiertos, salvo defecto de fábrica.</p>
             </div>
           </Transition>
@@ -553,10 +553,10 @@ useSeoMeta({
               </div>
               <div class="sb-info">
                 <span class="sb-name">{{ product.name }}</span>
-                <span class="sb-meta"><span class="stars">{{ stars(Math.round(ratingAvg)) }}</span> · {{ peso(product.price) }}</span>
+                <span class="sb-meta"><span v-if="qty>1">{{qty}} unidades · </span>{{ peso(product.price*qty) }}</span>
               </div>
             </div>
-            <button v-if="!product.agotado" class="btn magenta sb-btn" @click="addToCart">Añadir</button>
+            <button v-if="!product.agotado" class="btn magenta sb-btn" @click="addToCart">Añadir{{qty>1?' '+qty:''}}</button>
             <button v-else class="btn sb-btn btn-agotado" disabled>Agotado</button>
           </div>
         </Transition>

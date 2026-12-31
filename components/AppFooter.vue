@@ -49,7 +49,7 @@ const route = useRoute()
         </div>
       </div>
       <div class="fbottom">
-        <span>© 2026 AMANTI · Hecho en México  · +18</span>
+        <span>© {{ new Date().getFullYear() }} AMANTI · Hecho en México  · +18</span>
         <div class="pays" style="flex-wrap:wrap">
           <span class="pp">Tarjeta de crédito o débito</span><span class="pp">SPEI</span><span class="pp">WhatsApp</span>
         </div>

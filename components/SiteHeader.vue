@@ -38,10 +38,10 @@ watch(() => wishlist.count, () => { wishBump.value = true; clearTimeout(wt); wt 
 // Modo discreto (botón 👁) + barra superior con mensajes rotativos.
 const { on: discreetOn, toggle: toggleDiscreet, init: initDiscreet } = useDiscreet()
 const discretaMsgs = [
-  'Entrega 100% discreta · empaque neutro 📦',
+  'Entrega 100% discreta · empaque neutro',
   '+235 reseñas reales ★ 4.9',
   'Hecho en México, sin tabúes 🇲🇽',
-  'Pregúntanos lo que sea por WhatsApp 💬',
+  'Pregúntanos lo que sea por WhatsApp',
 ]
 const discretaIdx = ref(0)
 let di: ReturnType<typeof setInterval>

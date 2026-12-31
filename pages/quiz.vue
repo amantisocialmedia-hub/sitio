@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {fitsQuizBudget} from '~/utils/quizBudget'
 const { products } = useProducts()
 useHead({ title: 'Encuentra tu match — AMANTI' })
 useSeoMeta({
@@ -10,25 +11,25 @@ const answers = reactive<Answers>({ who: '', vibe: '', exp: '', budget: '' })
 
 const steps = [
   { key: 'who' as const, q: '¿Para quién es?', sub: 'Sin pena — esto queda entre tú y nosotros.', options: [
-    { val: 'mi', label: 'Para mí', emoji: '🌙' },
-    { val: 'pareja', label: 'En pareja', emoji: '💞' },
-    { val: 'sorpresa', label: 'Sorpréndeme', emoji: '✨' },
+    { val: 'mi', label: 'Para mí' },
+    { val: 'pareja', label: 'En pareja' },
+    { val: 'sorpresa', label: 'Sorpréndeme' },
   ] },
   { key: 'vibe' as const, q: '¿Qué te llama hoy?', sub: 'Elige la vibra que más te late.', options: [
-    { val: 'suave', label: 'Suave y sensual', emoji: '🪶' },
-    { val: 'intenso', label: 'Intenso', emoji: '🔥' },
-    { val: 'explorar', label: 'Explorar algo nuevo', emoji: '🚀' },
-    { val: 'discreto', label: 'Discreto y silencioso', emoji: '🤫' },
+    { val: 'suave', label: 'Suave y sensual' },
+    { val: 'intenso', label: 'Intenso' },
+    { val: 'explorar', label: 'Explorar algo nuevo' },
+    { val: 'discreto', label: 'Discreto y silencioso' },
   ] },
   { key: 'exp' as const, q: '¿Tu experiencia?', sub: 'Todos empezamos en algún punto.', options: [
-    { val: 'principiante', label: 'Es mi primera vez', emoji: '🌱' },
-    { val: 'medio', label: 'Algo de experiencia', emoji: '😏' },
-    { val: 'experto', label: 'Ya sé lo que me gusta', emoji: '🖤' },
+    { val: 'principiante', label: 'Es mi primera vez' },
+    { val: 'medio', label: 'Algo de experiencia' },
+    { val: 'experto', label: 'Ya sé lo que me gusta' },
   ] },
   { key: 'budget' as const, q: '¿Tu presupuesto?', sub: 'Hay opciones increíbles en todos los rangos.', options: [
-    { val: 'bajo', label: 'Hasta $500', emoji: '💸' },
-    { val: 'medio', label: '$500 – $1,500', emoji: '💳' },
-    { val: 'alto', label: 'Lo mejor, sin límite', emoji: '👑' },
+    { val: 'bajo', label: 'Hasta $500' },
+    { val: 'medio', label: '$500 – $1,500' },
+    { val: 'alto', label: 'Lo mejor, sin límite' },
   ] },
 ]
 
@@ -54,7 +55,7 @@ function restart() {
 // Scoring compartido con la personalización del home (usePersonalization).
 const { saveAnswers } = usePersonalization()
 const matches = computed(() =>
-  [...products].map((p) => ({ p, s: scoreProduct(p, answers) })).sort((a, b) => b.s - a.s).slice(0, 3).map((x) => x.p),
+  products.filter(p=>fitsQuizBudget(p,answers.budget)).map((p) => ({ p, s: scoreProduct(p, answers) })).sort((a, b) => b.s - a.s).slice(0, 3).map((x) => x.p),
 )
 
 // Cierra el bucle descubrir→comprar: añade el match #1 y abre el mini-carrito.
@@ -62,7 +63,7 @@ const cart = useCartStore()
 const matchAdded = ref(false)
 function addMatch() {
   const p = matches.value[0]
-  if (!p) return
+  if (!p || p.agotado) return
   cart.addItem({ slug: p.slug, name: p.name, price: p.price, emoji: p.emoji, bg: p.bg })
   matchAdded.value = true
   setTimeout(() => (matchAdded.value = false), 1400)
@@ -101,14 +102,14 @@ function addMatch() {
 
         <!-- resultado -->
         <div v-else key="result" class="quiz-result">
-          <span class="quiz-eyebrow">Tu match ideal </span>
-          <h1>Esto es para ti</h1>
-          <p class="quiz-sub">Elegimos estos 3 pensando en tus respuestas. ¿Dudas? Escríbenos por WhatsApp, sin pena.</p>
+          <span class="quiz-eyebrow">Selección Amanti</span>
+          <h1>{{ matches.length ? 'A tu ritmo' : 'Probemos otro presupuesto' }}</h1>
+          <p class="quiz-sub">{{matches.length?'Elegimos estas opciones según tus respuestas.':'Por ahora no hay opciones disponibles en ese rango.'}}</p>
           <div class="quiz-grid grid">
             <ProductCard v-for="(p, i) in matches" :key="p.slug" :product="p" v-reveal :data-reveal-index="i" />
           </div>
           <div class="quiz-actions">
-            <button class="btn magenta" :class="{ added: matchAdded }" @click="addMatch">{{ matchAdded ? '✓ Añadido ' : 'Añadir mi match al carrito ' }}</button>
+            <button v-if="matches.length" class="btn magenta" :class="{ added: matchAdded }" @click="addMatch">{{ matchAdded ? 'Añadido al carrito' : 'Añadir la primera opción' }}</button>
             <NuxtLink to="/tienda" class="btn outline">Ver toda la tienda</NuxtLink>
             <button class="btn outline" @click="restart">Repetir</button>
           </div>
@@ -141,4 +142,10 @@ function addMatch() {
 .qfade-leave-to { opacity: 0; transform: translateY(-8px); }
 @media (max-width: 560px) { .quiz-opts { grid-template-columns: 1fr; } .quiz-card { padding: 24px 20px 30px; } .quiz-grid.grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .qfade-enter-active, .qfade-leave-active { transition: opacity .12s; } .qfade-enter-from, .qfade-leave-to { transform: none; } }
+.quiz-card{background:linear-gradient(120deg,#fff6ed,#fffdf9);border-color:#f3d9cc}
+.quiz-opts .quiz-opt{border-width:1px;border-radius:18px;justify-content:space-between;font:500 16px/1.4 system-ui,sans-serif}
+.quiz-opt::after{content:'→';color:#c33b24}
+.quiz-grid.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:680px){.quiz-grid.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quiz-card{padding:18px 12px}.quiz-wrap{padding-inline:8px}.quiz-actions>*{width:100%}}
+@media(max-width:370px){.quiz-grid.grid{grid-template-columns:1fr}}
 </style>
