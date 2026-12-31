@@ -12,6 +12,21 @@ const error = ref('')
 const pedidos = ref<any[]>([])
 const transfers=ref<any[]>([])
 const verifying=ref('')
+const feedback=ref('')
+async function cancelSpei(p:any){
+  if(cargando.value)return
+  const aviso=p.shipping_address?.spei_notice
+  if(!window.confirm((aviso?'El cliente reportó una transferencia. Revisa el comprobante y el banco antes de continuar. ':'')+'¿Confirmas que no recibiste '+peso(p.total)+' y quieres cancelar '+concept(p.id)+'?'))return
+  cargando.value=true
+  feedback.value=''
+  try{
+    await $fetch('/api/spei-cancelar',{method:'POST',headers:{'x-pedidos-pin':pin.value},body:{id:p.id,notice:aviso}})
+    verifying.value=''
+    await cargar()
+    feedback.value='Pedido '+concept(p.id)+' cancelado.'
+  }catch{error.value='No se pudo cancelar. Actualiza la lista y comprueba si hay un aviso o un pago nuevo.'}
+  finally{cargando.value=false}
+}
 const concept=(id:string)=>'AM'+id.replace(/-/g,'').slice(0,12).toUpperCase()
 async function confirmPayment(p:any){
   if(cargando.value || verifying.value!==p.id)return
@@ -84,11 +99,12 @@ async function copiar(p: any) {
 const guias = ref<Record<string, string>>({})
 async function marcar(p: any, deshacer = false) {
   try {
-    await $fetch('/api/pedido-enviado', {
+    const aviso=await $fetch<{notificado:boolean}>('/api/pedido-enviado', {
       method: 'POST',
       body: { pin: pin.value, orderId: p.id, guia: guias.value[p.id], deshacer },
     })
     await cargar()
+    feedback.value=deshacer?'Envío deshecho.':aviso.notificado?'Envío guardado. Aviso aceptado por el servicio de notificaciones.':'Envío guardado. Aviso automático pendiente. Envía la guía al cliente por correo.'
   } catch (e: any) {
     error.value = e?.data?.message || 'No se pudo marcar.'
   }
@@ -119,13 +135,15 @@ definePageMeta({ layout: 'default' })
     </div>
 
     <template v-else>
+      <p v-if="feedback" role="status">{{feedback}}</p>
       <details v-if="transfers.length" open class="bank-list">
 <summary>SPEI · {{transfers.length}} pendientes de verificar</summary>
 <article v-for="p in transfers" :key="p.id" class="card">
 <strong>{{concept(p.id)}} · {{peso(p.total)}}</strong>
 <p>{{fecha(p.created_at)}} · {{p.shipping_address?.recipient}}</p>
 <p>{{p.shipping_address?.spei_notice?'Transferencia reportada':'Sin aviso de transferencia'}}</p>
-<button class="btn mini" @click="verifying=verifying===p.id?'':p.id">{{verifying===p.id?'Cancelar':'Verificar depósito'}}</button>
+<button class="btn mini" @click="verifying=verifying===p.id?'':p.id">{{verifying===p.id?'Cerrar revisión':'Verificar depósito'}}</button>
+<button v-if="verifying!==p.id" class="btn mini" :disabled="cargando" @click="cancelSpei(p)">Cancelar pedido</button>
 <div v-if="verifying===p.id"><p>Comprueba en el banco que el depósito esté abonado por el monto y concepto exactos. Al confirmar se avisará al cliente.</p>
 <button class="btn magenta" :disabled="cargando" @click="confirmPayment(p)">Confirmo el abono de {{peso(p.total)}}</button></div>
 </article></details>
@@ -149,7 +167,7 @@ definePageMeta({ layout: 'default' })
         <header class="cab">
           <div>
             <span class="fecha">{{ fecha(p.created_at) }}</span>
-            <span class="folio">#{{ p.id.slice(0, 8) }}</span>
+            <span class="folio">{{concept(p.id)}}</span>
           </div>
           <span class="monto">{{ peso(p.total) }}</span>
         </header>
@@ -189,7 +207,7 @@ definePageMeta({ layout: 'default' })
 
         <footer class="pie">
           <template v-if="!p.shipped_at">
-            <input v-model="guias[p.id]" type="text" placeholder="Número de guía (opcional)" maxlength="120" />
+            <input v-model="guias[p.id]" type="text" placeholder="Paquetería y guía (opcional)" maxlength="120" />
             <button class="btn magenta mini" @click="marcar(p)">Marcar enviado</button>
           </template>
           <template v-else>

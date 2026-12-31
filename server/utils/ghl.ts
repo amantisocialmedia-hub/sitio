@@ -174,6 +174,8 @@ export function payloadCompra(opts: {
 
   return {
     pedido_id: opts.orderId,
+    folio: 'AM'+opts.orderId.replace(/-/g,'').slice(0,12).toUpperCase(),
+    url_seguimiento: 'https://amanti.mx/seguimiento',
     email: opts.email,
     // Nombre y telefono van para que GHL pueda armar un CONTACTO de verdad y la
     // plantilla tenga con quien saludar. Sin esto el correo de confirmacion sale
@@ -225,6 +227,8 @@ export function payloadEnvio(opts: {
   const items = (opts.items || []).map((i) => ({ nombre: i.name, cantidad: i.quantity }))
   return {
     pedido_id: opts.orderId,
+    folio: 'AM'+opts.orderId.replace(/-/g,'').slice(0,12).toUpperCase(),
+    url_seguimiento: 'https://amanti.mx/seguimiento',
     email: opts.email || null,
     nombre: opts.nombre || null,
     telefono: opts.telefono || null,

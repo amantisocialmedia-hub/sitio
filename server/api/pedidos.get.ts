@@ -26,7 +26,7 @@ export default defineEventHandler(async (event) => {
 
   const { data: pedidos, error } = await admin
     .from('orders')
-    .select('id, payment_method, status, total, currency, shipping_address, gift, coupon_code, discount_amount, mp_payment_id, created_at, shipped_at')
+    .select('id, payment_method, status, total, currency, shipping_address, gift, coupon_code, discount_amount, mp_payment_id, created_at, shipped_at, tracking')
     .eq('status','paid')
     .order('created_at', { ascending: false })
     .limit(200)

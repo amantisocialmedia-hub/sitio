@@ -43,8 +43,8 @@
 .collection .toolbar select,.collection .filterbtn{border-radius:30px;border:1px solid #e9d6d7;background:#fff;color:#641a33;padding:11px 14px;font:14px var(--fb)}
 .collection .shoplayout>div{min-width:0}
 .atelier .bloom .pbadge{border-radius:14px;text-transform:none;letter-spacing:.01em}
-.atelier .studio .gallery .main{background:radial-gradient(ellipse at 48% 32%,white,#ffebdf 76%,#ffe4cc)!important;border-radius:26px}
-.studio .gimg{mix-blend-mode:multiply}
+.atelier .studio .gallery .main{background:#fff!important;box-shadow:0 3px 18px #52132a08;border-radius:26px}
+.atelier .studio .gallery .thumbs .t,.atelier .studio .gallery .gimg,.lightbox .lb-img{background:#fff!important;mix-blend-mode:normal!important;filter:none!important}
 .atelier .studio h1{font-size:clamp(28px,2.7vw,40px);text-wrap:balance}
 .atelier .studio .sub{font:17px/1.5 var(--fb);color:#604750;margin:14px 0}
 .atelier .studio .brand{font:600 12px var(--fb);letter-spacing:.13em;text-transform:uppercase}

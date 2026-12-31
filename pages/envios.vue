@@ -26,7 +26,7 @@ useHead({ title: 'Formas de envío — AMANTI' })
 
 
     <h2>Rastreo</h2>
-    <p>Recibirás un número de rastreo por email una vez que tu pedido sea enviado.</p>
+    <p><NuxtLink to="/seguimiento">Consulta tu pedido</NuxtLink> con el folio y tu correo de compra. Cuando salga, verás aquí la guía que registre nuestro equipo. Conserva tu correo de confirmación. Si necesitas ayuda, contáctanos por WhatsApp.</p>
 
     <div class="note"><p>¿Algún problema con tu envío? <NuxtLink to="/contacto">Escríbenos por WhatsApp</NuxtLink> con tu número de pedido y te ayudamos.</p></div>
   </div>

@@ -3,7 +3,7 @@
 const supabase = useSupabaseClient()
 
 interface Item { product_name: string; quantity: number; unit_price: number; line_total: number; image_url: string | null }
-interface Order { id: string; status: string; total: number; created_at: string; order_items: Item[] }
+interface Order { id: string; shipped_at:string|null; tracking:string|null; status: string; total: number; created_at: string; order_items: Item[] }
 
 const orders = ref<Order[]>([])
 const loading = ref(true)
@@ -20,7 +20,7 @@ const STATUS: Record<string, { label: string; cls: string }> = {
   refunded: { label: 'Reembolsado', cls: 'gray' }, reembolsado: { label: 'Reembolsado', cls: 'gray' },
 }
 const statusInfo = (s: string) => STATUS[String(s || '').toLowerCase()] || { label: s || '—', cls: 'gray' }
-const folio = (id: string) => '#' + String(id).slice(0, 8).toUpperCase()
+const folio = (id: string) => 'AM' + String(id).replace(/-/g,'').slice(0, 12).toUpperCase()
 function fmtDate(s: string) {
   try { return new Intl.DateTimeFormat('es-MX', { day: '2-digit', month: 'long', year: 'numeric' }).format(new Date(s)) }
   catch { return s }
@@ -54,7 +54,7 @@ async function load() {
   uid = user.id
   const { data, error } = await supabase
     .from('orders')
-    .select('id, status, total, created_at, order_items(product_name, quantity, unit_price, line_total, image_url)')
+    .select('id, status, shipped_at, tracking, total, created_at, order_items(product_name, quantity, unit_price, line_total, image_url)')
     .eq('user_id', uid)
     .order('created_at', { ascending: false })
   if (error) err.value = 'No se pudieron cargar tus pedidos.'
@@ -88,13 +88,14 @@ watch(user, (u) => { if (u) load() }, { immediate: true })
               <span class="odate">{{ fmtDate(o.created_at) }}</span>
             </div>
             <div class="oright">
-              <span class="chip" :class="statusInfo(o.status).cls">{{ statusInfo(o.status).label }}</span>
+              <span class="chip" :class="statusInfo(o.status).cls">{{ o.status==='paid' && o.shipped_at?'Enviado':statusInfo(o.status).label }}</span>
               <span class="ototal">{{ peso(o.total) }}</span>
               <span class="ochev" :class="{ on: openIds.has(o.id) }">›</span>
             </div>
           </button>
 
           <div v-if="openIds.has(o.id)" class="odetail">
+            <p v-if="o.shipped_at && o.status==='paid'">Enviado el {{fmtDate(o.shipped_at)}} <strong v-if="o.tracking"> · {{o.tracking}}</strong></p>
             <div v-for="(it, i) in o.order_items" :key="i" class="orow">
               <img v-if="it.image_url" :src="it.image_url" :alt="it.product_name" class="othumb" width="44" height="44" />
               <span v-else class="othumb ph">🛍️</span>

@@ -15,7 +15,7 @@
 //  - Nunca se marca 'paid' un pedido sin artículos.
 import { createError } from 'h3'
 import { supabaseAdmin } from './supabaseAdmin'
-import { ghlConectado, emitirEventoGhlSinEsperar, payloadCompra } from './ghl'
+import { ghlConectado, emitirEventoGhl, payloadCompra } from './ghl'
 import { avisarPedidoParaSurtir } from './avisoPedido'
 import { correoValido } from './envio'
 
@@ -118,7 +118,7 @@ export async function aplicarEstadoPedido(cambio: CambioDeEstado): Promise<Resul
  *
  * Va DESPUÉS del update atómico y solo si este ganó la carrera, para que un
  * reintento de la pasarela no dispare el correo dos veces. Todo el bloque va
- * envuelto y no se espera la respuesta: si GHL falla, el pedido YA quedó pagado
+ * envuelto con espera limitada: si GHL falla, el pedido YA quedó pagado
  * y la función devuelve ok igual. Un correo que no sale se arregla; un pago que
  * la pasarela reintenta porque le devolvimos 500 es mucho peor.
  */
@@ -153,7 +153,7 @@ export async function avisarCompraConfirmada(orderId: string, tag = '[pago]'): P
     })
 
     const dir = ((full as any)?.shipping_address || {}) as Record<string, string>
-    emitirEventoGhlSinEsperar('compra_confirmada', payloadCompra({
+    await emitirEventoGhl('compra_confirmada', payloadCompra({
       orderId,
       email,
       nombre: dir.recipient || null,

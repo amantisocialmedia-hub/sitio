@@ -5,7 +5,7 @@
 // del pago, que es autoridad del webhook de Mercado Pago.
 import { defineEventHandler, readBody, createError } from 'h3'
 import { supabaseAdmin } from '../utils/supabaseAdmin'
-import { emitirEventoGhlSinEsperar, payloadEnvio } from '../utils/ghl'
+import { emitirEventoGhl, payloadEnvio } from '../utils/ghl'
 
 export default defineEventHandler(async (event) => {
   const pin = (process.env.NUXT_PEDIDOS_PIN || '').trim()
@@ -19,18 +19,21 @@ export default defineEventHandler(async (event) => {
   const guia = (body.guia || '').trim().slice(0, 120) || null
   // Deshacer existe porque marcar de más pasa, y sin esto habría que entrar a
   // la base a corregirlo.
-  const { data: fila, error } = await admin.from('orders').update(
+  const update = admin.from('orders').update(
     body.deshacer
       ? { shipped_at: null, tracking: null }
       : { shipped_at: new Date().toISOString(), tracking: guia },
-  ).eq('status','paid').eq('id', body.orderId).select('id, total, shipping_address').maybeSingle()
+  ).eq('status','paid').eq('id', body.orderId)
+  const {data:fila,error}=await (body.deshacer?update.not('shipped_at','is',null):update.is('shipped_at',null)).select('id, total, shipping_address').maybeSingle()
 
   if (error) throw createError({ statusCode: 500, message: 'No se pudo actualizar el pedido.' })
 
+  if(!fila)throw createError({statusCode:409,message:'El pedido cambió. Actualiza la lista.'})
+  let notificado=false
   // Avisarle al CLIENTE que su pedido salió. Solo al marcar, nunca al deshacer:
   // un «ya va en camino» seguido de nada es peor que no avisar.
   //
-  // Va envuelto y sin esperar respuesta, igual que los demás avisos a GHL: si
+  // Va protegido con tiempo de espera limitado, igual que los demás avisos a GHL: si
   // GHL está caído o la URL no está puesta, Nancy tiene que poder seguir
   // marcando pedidos. Un aviso que no sale se reenvía; un pedido que no se
   // puede marcar como enviado detiene el trabajo de quien surte.
@@ -41,7 +44,7 @@ export default defineEventHandler(async (event) => {
         .from('order_items')
         .select('product_name, quantity')
         .eq('order_id', body.orderId)
-      emitirEventoGhlSinEsperar('pedido_enviado', payloadEnvio({
+      if(dir.email) notificado=await emitirEventoGhl('pedido_enviado', payloadEnvio({
         orderId: String(body.orderId),
         email: dir.email || null,
         nombre: dir.recipient || null,
@@ -58,5 +61,5 @@ export default defineEventHandler(async (event) => {
     }
   }
 
-  return { ok: true }
+  return { ok: true, notificado }
 })

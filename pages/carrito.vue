@@ -21,6 +21,8 @@ const loading = ref(false)
 
 const errorMsg = ref('')
 const status = ref('')
+const paidCode=ref('')
+const cancelledCode=ref('')
 const cardKey='amanti_card_attempt'
 const checkingCard=ref(false)
 
@@ -47,6 +49,7 @@ async function checkCardReturn(){
       return
     }
     sessionStorage.removeItem(cardKey)
+    paidCode.value='AM'+orderId.replace(/-/g,'').slice(0,12).toUpperCase()
     status.value='success'
     if(snapshot===basketSnapshot.value && matchesPaidCart(attempt,receipt,digest)){
       const items=[...cart.items]
@@ -216,6 +219,7 @@ async function openSpei() {
       if(key!==paymentKey.value)return
       pending.value=pendingReference(result,digest)
       reported.value=''
+      cancelledCode.value=''
       try {
         sessionStorage.removeItem('amanti_spei_report')
         sessionStorage.setItem(pendingKey,JSON.stringify(pending.value))
@@ -288,6 +292,21 @@ function forgetReference(){
   spei.value=null
   try{sessionStorage.removeItem(pendingKey)}catch{}
 }
+async function cancelTransfer(){
+  const order=pending.value
+  if(!order||busy.value)return
+  if(!window.confirm('¿Cancelar '+order.concept+'? Hazlo solo si todavía no transferiste. Tus productos seguirán en el carrito.'))return
+  const email=envio.value.email.trim() || window.prompt('Escribe el correo con el que creaste el pedido.')
+  if(!email)return
+  loading.value=true
+  try{
+    await $fetch('/api/spei-cancelar',{method:'POST',body:{id:order.id,email}})
+    cancelledCode.value=order.concept
+    loading.value=false
+    restart()
+  }catch{errorMsg.value='No se pudo cancelar. Verifica el correo y consulta tu pedido antes de volver a pagar.'}
+  finally{loading.value=false}
+}
 function restart(){
   if(busy.value)return
   forgetReference()
@@ -351,7 +370,9 @@ useHead({title:'Tu carrito — AMANTI'})
 </script>
 <template>
 <div class="express-bg"><section class="express" id="express" tabindex="-1">
-<p v-if="status==='success'" role="status">Pago aprobado. Gracias por tu compra.</p>
+<p v-if="status==='success'" role="status">Pago aprobado. Guarda tu folio <strong>{{paidCode}}</strong> para consultar el envío.</p>
+<p v-if="cancelledCode" role="status">Pedido {{cancelledCode}} cancelado. Ya no uses ese concepto de pago.</p>
+<p v-if="paidCode || reported || pending"><NuxtLink class="link" to="/seguimiento">Consultar mi pedido</NuxtLink> con el folio y mi correo.</p>
 <p v-else-if="status==='failure'">El pago no se completó. Puedes volver a intentarlo.</p>
 <p v-else-if="status==='unknown'" role="status">No podemos verificar este pago en esta pestaña. Si ya pagaste, revisa tu correo o escríbenos antes de volver a pagar.</p>
 <p v-if="reported" role="status">Aviso de transferencia recibido · {{reported}}. Tu pedido queda pendiente de verificación bancaria. No repitas el pago.</p>
@@ -368,6 +389,7 @@ useHead({title:'Tu carrito — AMANTI'})
 <p v-if="errorMsg" role="alert">{{errorMsg}}</p>
 <button class="notice" :disabled="busy" @click="report">{{busy?'Un momento…':'Ya hice mi transferencia'}}</button>
 <button v-if="spei" class="link" :disabled="busy" @click="resumeTransfer">Volver a los datos de transferencia</button>
+<button type="button" class="link" :disabled="busy" @click="cancelTransfer">Cancelar pedido SPEI</button>
 <button class="link" :disabled="busy" @click="restart">No he transferido. Volver al carrito</button>
 </section>
 <template v-else-if="ready && cart.items.length">
@@ -424,10 +446,12 @@ useHead({title:'Tu carrito — AMANTI'})
           </dl>
           <span role="status">{{ copyStatus }}</span>
           <p>Usa el concepto exacto y guarda tu comprobante. Tu pedido quedará pendiente hasta que confirmemos el depósito. Si ya transferiste, evita pagar de nuevo.</p>
+          <button type="button" class="link" :disabled="busy" @click="cancelTransfer">Cancelar pedido SPEI</button>
         </section>
 </div></template>
 </div>
 <aside><h2>Tu pedido</h2>
+<p v-if="step===3">Usaremos tu correo para la confirmación de compra. Para consultar tu envío, guarda tu folio.</p>
 <template v-if="step>1"><p v-for="i in cart.items" :key="i.slug">{{i.quantity}} × {{i.name}}</p></template>
 <p v-for="offer in cart.bundles.applied" :key="offer.id">Precio de paquete aplicado · {{offer.name}} × {{offer.count}}</p>
 <div>Productos <b>{{peso(cart.totalWithDiscount)}}</b></div>

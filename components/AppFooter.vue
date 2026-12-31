@@ -22,6 +22,7 @@ const route = useRoute()
         <div>
           <h3>Información</h3>
           <ul>
+            <li><NuxtLink to="/seguimiento">Rastrear mi pedido</NuxtLink></li>
             <li><NuxtLink to="/envios">Formas de Envío</NuxtLink></li>
             <li><NuxtLink to="/pagos">Formas de Pago</NuxtLink></li>
             <li><NuxtLink to="/garantias">Cambios y Garantías</NuxtLink></li>
