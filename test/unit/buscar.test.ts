@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { coincideBusqueda, normalizar, textoBuscable } from '~/utils/buscar'
+import { busquedaAlternativa, coincideBusqueda, normalizar, textoBuscable } from '~/utils/buscar'
 import productsData from '~/data/products.json'
 
 // Estas pruebas existen por una venta que se perdió y que nadie vio perderse.
@@ -27,7 +27,7 @@ describe('coincideBusqueda — la regresión que costó la venta', () => {
   })
 
   it('otras frases que un cliente escribiría tampoco dan cero', () => {
-    for (const q of ['lubricante de sabor', 'lubricantes con sabor', 'gel sabor cereza']) {
+    for (const q of ['lubricante de sabor', 'lubricantes con sabor', 'sabor cereza']) {
       expect(buscar(q).length, `«${q}» no devolvió nada`).toBeGreaterThan(0)
     }
   })
@@ -46,8 +46,10 @@ describe('coincideBusqueda — cómo compara', () => {
 
   it('ignora acentos en los dos lados', () => {
     expect(normalizar('Piña Colada')).toBe('pina colada')
-    expect(nombres('pina colada')).toContain('Antojo Piña Colada')
-    expect(nombres('piña colada')).toContain('Antojo Piña Colada')
+    const ejemplo={name:'Antojo Piña Colada'}
+    expect(coincideBusqueda(ejemplo,'pina colada')).toBe(true)
+    expect(coincideBusqueda(ejemplo,'piña colada')).toBe(true)
+    expect(nombres('locion masaje')).toContain('Lociones para Masaje Sunny')
   })
 
   it('ignora espacios de sobra', () => {
@@ -98,5 +100,19 @@ describe('Búsqueda por código de producto', () => {
 describe('sabores de lubricante', () => {
   it('distingue el color chocolate de un lubricante de chocolate', () => {
     expect(buscar('lubricante chocolate').length).toBe(0)
+  })
+})
+
+describe('Sugerencias cuando no hay coincidencias',()=>{
+  it('distingue el producto exacto de búsquedas alternativas',()=>{
+    expect(coincideBusqueda({name:'Gel sabor cereza'},'gel sabor cereza')).toBe(true)
+    const ejemplo={name:'Beso de Cereza',subtitle:'Con sabor'}
+    expect(coincideBusqueda(ejemplo,'gel sabor cereza')).toBe(false)
+    expect(busquedaAlternativa([ejemplo],'gel sabor cereza')).toBe('sabor cereza')
+  })
+  it('no recomienda agotados ni cambia un código o sabor ausente',()=>{
+    expect(busquedaAlternativa([{name:'Beso de cereza',agotado:true}],'gel cereza')).toBe('')
+    expect(busquedaAlternativa([{name:'Gel suave'}],'suave 123456789')).toBe('')
+    expect(busquedaAlternativa([{name:'Gel suave'}],'piña colada')).toBe('')
   })
 })

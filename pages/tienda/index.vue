@@ -200,6 +200,7 @@ const visibleProducts = computed(()=>filtered.value.slice(start.value,start.valu
 const remaining = computed(()=>filtered.value.length-start.value-visibleProducts.value.length)
 const catalogRouter=useRouter()
 const nextLink=computed(()=>catalogRouter.resolve({path:route.path,query:{...route.query,pagina:String(requestedPage.value+Math.ceil(visibleProducts.value.length/batch))}}).href)
+const alternative=computed(()=>q.value && !filtered.value.length ? busquedaAlternativa(products,q.value) : '')
 const grid = ref<HTMLElement>()
 async function moreProducts(){
   const first = visibleProducts.value.length
@@ -280,7 +281,8 @@ const activeFilters=computed(()=>selectedCats.value.length+Number(onlyAmanti.val
         <div v-else class="emptybox">
           <h3>{{q ? 'No encontramos esa búsqueda' : 'No hay coincidencias'}}</h3>
           <p style="opacity:.7;margin:8px 0 16px">{{q ? 'Prueba con otra palabra o revisa los filtros.' : 'Prueba otro rango de precios o quita un filtro.'}}</p>
-          <NuxtLink to="/tienda" class="btn" @click="clearAll">Ver todo</NuxtLink>
+          <NuxtLink v-if="alternative" class="other-search" :to="{path:'/tienda',query:{q:alternative}}" @click="priceMin=null;priceMax=null;onlyAmanti=false">Buscar “{{alternative}}” →</NuxtLink>
+          <NuxtLink to="/tienda" class="btn outline" @click="clearAll">Ver todo</NuxtLink>
         </div>
         <div v-if="filtered.length>batch" class="catalog-more">
           <NuxtLink v-if="start" :to="{path:route.path,query:{...route.query,pagina:undefined}}">Desde el inicio</NuxtLink>

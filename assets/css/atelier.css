@@ -124,3 +124,5 @@ body:has(.atelier) .cursor-glow{display:none!important}
 .atelier .drawer .panel a{font:500 16px var(--fb);text-transform:none;color:#63172f;border-color:#f4e1d9}
 .atelier .drawer .panel a.current{border-left:3px solid var(--coral);background:#ffe7da}
 .atelier .drawer .menu-close{display:block;margin-left:auto;padding:14px 22px;background:none;border:none;color:#761032;font:500 14px var(--fb);cursor:pointer}
+
+.atelier .sr-empty{color:#653543}.atelier .other-search{display:block;width:fit-content;padding:12px 16px;border-radius:24px;border:none;background:#ffe2cb;color:#6a1333;font:600 15px var(--fb);margin:12px auto;cursor:pointer}

@@ -81,3 +81,21 @@ export function coincideBusqueda(
   const texto = textoBuscable(p)
   return palabras.every((w) => texto.includes(w))
 }
+
+// Sólo se ofrecen términos alternativos que sí tengan inventario. El cliente
+// decide si amplía su búsqueda. Nunca sustituir automáticamente un producto.
+export function busquedaAlternativa(items:(ProductoBuscable & {agotado?:boolean})[],query:string){
+  const terms=query.trim().split(/\s+/)
+  if(terms.length<2 || terms.length>6 || /\d/.test(query)) return ''
+  const choices=terms.map((_,i)=>terms.filter((_,j)=>j!==i).join(' '))
+    .filter(t=>t.length>=4 && !/^(para|como|desde|sabor|color|talla|para el|para la)$/i.test(t))
+  if(!choices.length)return ''
+  const index=items.filter(p=>!p.agotado).map(textoBuscable)
+  let best='',fewest=Infinity
+  for(const choice of choices){
+    const words=normalizar(choice).split(/\s+/)
+    const count=index.filter(t=>words.every(w=>t.includes(w))).length
+    if(count && count<fewest){fewest=count;best=choice}
+  }
+  return best
+}

@@ -92,6 +92,7 @@ const results = computed(() => {
     .sort((a,b)=>Number(!!a.agotado)-Number(!!b.agotado))
     .slice(0, 6)
 })
+const alternative=computed(()=>results.value.length ? '' : busquedaAlternativa(products,q.value))
 const showResults = computed(() => searchFocused.value && q.value.trim().length >= 2)
 // Elegir un resultado del pop sin pasar por /tienda?q=: esa busqueda no la ve nadie mas,
 // asi que se registra aqui. Es ademas la que mas dice, porque acabo en clic.
@@ -265,7 +266,7 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
             </span>
             <span class="sr-price">{{ p.agotado ? 'Agotado' : peso(p.price) }}</span>
           </NuxtLink>
-          <div v-if="!results.length" class="sr-empty">Sin resultados para “{{ q }}”. Prueba otra palabra.</div>
+          <div v-if="!results.length" class="sr-empty">Sin coincidencias para “{{ q }}”.<button v-if="alternative" class="other-search" @mousedown.prevent @click="q=alternative;goSearch()">Buscar “{{alternative}}” →</button><button v-else class="other-search" @mousedown.prevent @click="q='';goSearch()">Explorar la tienda →</button></div>
           <button v-else class="sr-all" @click="goSearch">Ver todos los resultados →</button>
         </div>
       </div>
