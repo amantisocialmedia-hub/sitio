@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {suggestDestination,addressOnly} from '~/utils/deliveryHint'
 import {readCardAttempt, matchesPaidCart} from '~/utils/cardReturn'
 import {basketDigest, pendingReference, readPending, sameBasket, type PendingSpei} from '~/utils/speiSession'
 import { FREE_SHIPPING_THRESHOLD } from '~/utils/shipping'
@@ -266,6 +267,15 @@ const step = ref(1)
 const method = ref('card')
 const busy = computed(()=>loading.value || speiBusy.value || checkingCard.value)
 const saved = ref<typeof envio.value>()
+const postalTouched=ref(false)
+const postalError=computed(()=>postalTouched.value && !/^\d{5}$/.test(envio.value.postal_code.trim()))
+function useSavedAddress(){
+  if(!saved.value)return
+  Object.assign(envio.value,addressOnly(saved.value))
+  postalTouched.value=false
+  guardarEnvio()
+  nextTick(()=>document.getElementById('delivery-postal')?.focus())
+}
 const reported = ref('')
 const pendingKey='amanti_spei_pending'
 const pending=ref<PendingSpei|null>(null)
@@ -377,10 +387,10 @@ useHead({title:'Tu carrito — AMANTI'})
 <NuxtLink class="link" to="/tienda">Seguir comprando</NuxtLink>
 </template>
 <form v-else-if="step===2" id="envio-form" @submit.prevent="go(3)" @focusout="guardarEnvio">
-<label>Dirección completa<input v-model="envio.line1" required autocomplete="address-line1" maxlength="120" placeholder="Calle, número y colonia"></label>
-<button v-if="saved && saved.line1!==envio.line1 && saved.line1.toLowerCase().includes(envio.line1.toLowerCase())" class="saved" type="button" @click="Object.assign(envio,{line1:saved.line1,line2:saved.line2,colonia:saved.colonia,city:saved.city,state:saved.state,postal_code:saved.postal_code})">{{saved.line1}}, {{saved.city}} · {{saved.postal_code}}</button>
+<label>Dirección completa<input v-model="envio.line1" required autocomplete="address-line1" maxlength="120" placeholder="Calle y número exterior"></label>
+<button v-if="saved && suggestDestination(saved,envio)" class="saved" type="button" @click="useSavedAddress">Usar dirección guardada · {{saved.line1}}, {{saved.city}} · CP {{saved.postal_code}}</button>
 <div class="pair"><label>Ciudad<input v-model="envio.city" required maxlength="60" autocomplete="address-level2"></label>
-<label>Código postal<input v-model.trim="envio.postal_code" required maxlength="5" pattern="[0-9]{5}" title="Escribe los cinco dígitos" placeholder="5 dígitos" inputmode="numeric" autocomplete="postal-code"></label></div>
+<label>Código postal<input id="delivery-postal" v-model.trim="envio.postal_code" required :aria-invalid="postalError" :aria-describedby="postalError?'postal-error':undefined" @blur="postalTouched=true" @invalid="postalTouched=true" pattern="[0-9]{5}" title="Escribe los cinco dígitos" placeholder="5 dígitos" inputmode="numeric" autocomplete="postal-code"><small v-if="postalError" id="postal-error" role="alert">Escribe exactamente 5 dígitos, incluidos los ceros al inicio.</small></label></div>
 <div class="pair"><label>Estado<input v-model="envio.state" required maxlength="60" autocomplete="address-level1"></label><label>Colonia<input v-model="envio.colonia" maxlength="80" autocomplete="address-level3" placeholder="Si falta arriba"></label></div>
 <label>Interior o referencias (opcional)<input v-model="envio.line2" autocomplete="address-line2" maxlength="120"></label>
 <label>Nombre de quien recibe<input v-model="envio.recipient" required autocomplete="name" maxlength="80"></label>
@@ -453,6 +463,7 @@ aside p{font-size:14px;margin:8px 0}
 aside .action{display:block}.action button{width:100%;background:#761339;color:white;padding:16px;border-radius:32px;font-weight:600}
 .action button:disabled{opacity:.6}.action p{color:#a12040}small{display:block;text-align:center}
 label{display:block;font-size:14px;font-weight:500}
+#postal-error{display:block;color:#961637;margin:-6px 0 12px}#delivery-postal[aria-invalid=true]{border-color:#961637}
 form input:not([type=checkbox]),textarea,.method,.saved{display:block;font:16px system-ui;padding:13px;border:1px solid #e3d3d9;background:white;width:100%;min-width:0;border-radius:13px;margin:5px 0 14px;color:inherit}
 .pair{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(118px,1fr);gap:12px}
 .method{display:flex;align-items:center;gap:12px;margin-top:14px;cursor:pointer}.method.chosen,.saved{background:#faedf3;border-color:#8b2049}
