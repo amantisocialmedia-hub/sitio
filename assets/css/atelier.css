@@ -87,3 +87,5 @@
 .atelier .collection .edits .toolbar select{font-family:var(--fb)}
 @media(min-width:981px){.collection .edits details{display:none}}
 @media(max-width:350px){.collection .edits button{font-size:12px}.collection .edits .toolbar .filterbtn{padding-inline:12px}}
+
+body:has(.atelier) .cursor-glow{display:none!important}

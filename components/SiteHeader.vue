@@ -338,4 +338,11 @@ function itemHref(m: { label: string; to: string; blog?: boolean }, it: string) 
   .search-with-links .searchbox { flex:1; margin:0 }
   .search-with-links .desktop-links { display:flex; margin:0 }
 }
+@media(max-width:435px){
+.nav.nav--floral .nav-in{padding-inline:3vw;gap:2px}
+.nav.nav--floral .nav-right{gap:1px}
+.nav.nav--floral .nav-right :is(.ic,.burger){width:clamp(36px,10.6vw,44px);min-width:0;height:44px;padding:0;display:inline-flex;justify-content:center;align-items:center}
+.nav.nav--floral .logo-iso{display:none}
+}
+@media(max-width:345px){.nav.nav--floral .logo-word{font-size:15px;letter-spacing:.1em}}
 </style>
