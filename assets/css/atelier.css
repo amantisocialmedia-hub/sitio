@@ -12,8 +12,18 @@
 .atelier .bottomnav{background:#fffcf9;color:#631833;box-shadow:0 -4px 22px #63183309}
 .atelier .pagehero,.collection .glass{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;background:linear-gradient(112deg,#ffeedb 2%,#ffe1d2 48%,#ffb08a);padding:clamp(24px,3vw,44px);margin:16px auto 26px}
 .atelier .pagehero{width:92%;max-width:1260px;text-align:left}
-.atelier .pagehero:after,.glass img{content:"";position:absolute;inset:0 0 0 auto;width:42%;height:100%;object-fit:cover;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 35%)}
-.atelier .pagehero:after{background:url('/home/cristal/gota.webp') center/cover}
+.glass img{content:"";position:absolute;inset:0 0 0 auto;width:42%;height:100%;object-fit:cover;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 35%)}
+.atelier .pagehero::after{content:none;animation:none}
+.atelier .pagehero{
+  background:linear-gradient(100deg,#ffeedb 0%,#ffe1d2 55%,transparent 82%),
+    url('/home/cristal/gota.webp') right center/45% auto no-repeat,#ffdcc8;
+}
+.atelier .pagehero .wrap{overflow-wrap:anywhere}
+@media(max-width:600px){
+  .atelier .pagehero{background:linear-gradient(98deg,#ffeedb 1%,#ffe1d2 57%,#ffe1d2c9 69%,transparent 95%),url('/home/cristal/gota.webp') right center/52% auto no-repeat,#ffdcc8}
+  .atelier .pagehero .wrap{width:74%}
+  .atelier .pagehero h1{font-size:clamp(23px,7vw,30px)}
+}
 .atelier .pagehero .wrap{padding:0;margin:0;width:69%;text-align:left}
 .atelier .pagehero :is(h1,p,.bc,a){color:#641639;margin:8px 0;text-align:left}
 .glass div{max-width:65%;overflow-wrap:anywhere}

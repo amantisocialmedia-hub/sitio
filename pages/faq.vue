@@ -6,9 +6,9 @@ useHead({ title: 'Preguntas frecuentes — AMANTI' })
   <div class="prose help">
     <div class="faq">
       <h2>Antes de elegir</h2>
-      <details open><summary>¿Por dónde empiezo?</summary><p>Piensa en lo que te da curiosidad. ¿Algo suave, intenso o para compartir? <NuxtLink to="/quiz">Responde cuatro preguntas</NuxtLink> y descubre opciones para ti.</p></details>
+      <details open><summary>¿Por dónde empiezo?</summary><p>Piensa en lo que te da curiosidad. ¿Algo suave, intenso o para compartir? <NuxtLink to="/quiz">Encuentra opciones en cuatro preguntas</NuxtLink></p></details>
       <details><summary>¿Tienen tienda física?</summary><p>Vendemos en línea y enviamos a todo México. <NuxtLink to="/tienda">Explorar la tienda</NuxtLink></p></details>
-      <details><summary>¿Cómo sé qué material o batería usa?</summary><p>Cada modelo es distinto. Revisa su ficha o <NuxtLink to="/contacto">pregúntanos por el producto</NuxtLink> antes de comprar.</p></details>
+      <details><summary>¿Cómo sé qué material o batería usa?</summary><p>Cada modelo es distinto. Revisa su ficha antes de comprar. <NuxtLink to="/contacto">Pregúntanos por el producto</NuxtLink></p></details>
       <details><summary>¿Cómo lo cuido y qué lubricante elijo?</summary><p>Consulta las indicaciones de limpieza y compatibilidad del fabricante. Si tienes dudas, envíanos el nombre del modelo para orientarte.</p></details>
       <h2>Pago y entrega</h2>
       <details><summary>¿Cómo puedo pagar?</summary><p>Elige tarjeta de crédito o débito, transferencia SPEI o atención por WhatsApp. Amanti no almacena los datos de tu tarjeta. <NuxtLink to="/pagos">Ver opciones de pago</NuxtLink></p></details>
@@ -16,8 +16,8 @@ useHead({ title: 'Preguntas frecuentes — AMANTI' })
       <details><summary>¿Qué se ve en el paquete?</summary><p>Enviamos en caja neutra, sin logotipos ni detalles que revelen su contenido. También puedes añadir un mensaje de regalo en el carrito.</p></details>
       <details><summary>¿Cuánto tarda en llegar?</summary><p>Calcula de 2 a 3 días hábiles en CDMX y zona metropolitana, de 3 a 5 en el interior y de 5 a 7 en zonas remotas. <NuxtLink to="/envios">Consultar envíos</NuxtLink></p></details>
       <h2>Después de comprar</h2>
-      <details><summary>¿Qué hago si mi pedido llega dañado o incompleto?</summary><p>Escríbenos con tu número de pedido. Revisa los <NuxtLink to="/garantias">plazos de garantía y pasos para reportarlo</NuxtLink>.</p></details>
-      <details><summary>¿Cómo se usan mis datos?</summary><p>Consulta el <NuxtLink to="/privacidad">aviso de privacidad</NuxtLink> para conocer el tratamiento de tus datos.</p></details>
+      <details><summary>¿Qué hago si mi pedido llega dañado o incompleto?</summary><p>Escríbenos con tu número de pedido. <NuxtLink to="/garantias">Ver plazos y pasos para reportarlo</NuxtLink></p></details>
+      <details><summary>¿Cómo se usan mis datos?</summary><p>Puedes consultar cómo tratamos tus datos. <NuxtLink to="/privacidad">Leer el aviso de privacidad</NuxtLink></p></details>
     </div>
     <NuxtLink to="/contacto" class="btn magenta">Hablar con Amanti</NuxtLink>
   </div>
@@ -29,6 +29,6 @@ useHead({ title: 'Preguntas frecuentes — AMANTI' })
 .help details[open]{background:linear-gradient(105deg,#fff0e6,#fff7ee);border-color:#ecbea8}
 .help summary{cursor:pointer;padding:16px 0;font:600 15px/1.45 system-ui,sans-serif}
 .help p{margin:0 0 18px;font:15px/1.6 system-ui,sans-serif}
-.help p a{color:#851737;text-decoration:underline;text-underline-offset:3px}
+.help p a{display:block;width:fit-content;max-width:100%;padding:10px 0;margin:2px 0;font-weight:600;color:#851737;text-decoration:underline;text-underline-offset:3px}
 .help .btn{margin-top:18px;border-radius:32px}
 </style>

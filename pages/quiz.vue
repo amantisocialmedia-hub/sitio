@@ -89,7 +89,7 @@ function addMatch() {
             <button
               v-for="o in steps[stepIdx].options"
               :key="o.val"
-              class="quiz-opt"
+              class="quiz-opt" :aria-label="o.label"
               :class="{ on: answers[steps[stepIdx].key] === o.val }"
               @click="choose(steps[stepIdx].key, o.val)"
             >
@@ -106,7 +106,7 @@ function addMatch() {
           <h1>{{ matches.length ? 'A tu ritmo' : 'Probemos otro presupuesto' }}</h1>
           <p class="quiz-sub">{{matches.length?'Elegimos estas opciones según tus respuestas.':'Por ahora no hay opciones disponibles en ese rango.'}}</p>
           <div class="quiz-grid grid">
-            <ProductCard v-for="(p, i) in matches" :key="p.slug" :product="p" v-reveal :data-reveal-index="i" />
+            <ProductCard v-for="p in matches" :key="p.slug" :product="p"  />
           </div>
           <div class="quiz-actions">
             <button v-if="matches.length" class="btn magenta" :class="{ added: matchAdded }" @click="addMatch">{{ matchAdded ? 'Añadido al carrito' : 'Añadir la primera opción' }}</button>
@@ -146,6 +146,6 @@ function addMatch() {
 .quiz-opts .quiz-opt{border-width:1px;border-radius:18px;justify-content:space-between;font:500 16px/1.4 system-ui,sans-serif}
 .quiz-opt::after{content:'→';color:#c33b24}
 .quiz-grid.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media(max-width:680px){.quiz-grid.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quiz-card{padding:18px 12px}.quiz-wrap{padding-inline:8px}.quiz-actions>*{width:100%}}
-@media(max-width:370px){.quiz-grid.grid{grid-template-columns:1fr}}
+@media(max-width:680px){.quiz-grid.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quiz-grid.grid > :nth-child(3):last-child{grid-column:1/-1;width:calc(50% - 6px);justify-self:center}.quiz-card{padding:18px 12px}.quiz-wrap{padding-inline:8px}.quiz-actions>*{width:100%}}
+@media(max-width:370px){.quiz-grid.grid > :nth-child(3):last-child{width:100%}.quiz-grid.grid{grid-template-columns:1fr}}
 </style>

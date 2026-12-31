@@ -1,10 +1,12 @@
+import {fitsQuizBudget} from '../utils/quizBudget'
+
 // Personalización "Para ti": guarda las respuestas del quiz y los productos vistos
 // recientemente (localStorage) y calcula recomendaciones reutilizando el scoring del quiz.
 export interface QuizAnswers { who: string; vibe: string; exp: string; budget: string }
 
 // Scoring puro (mismo criterio que el quiz) — exportado para una sola fuente de verdad.
 export function scoreProduct(p: any, a: QuizAnswers): number {
-  let s = p.rating
+  let s = Math.max(0,Math.min(5,Number(p.rating)||0))
   const t = `${p.name} ${p.subtitle || ''} ${(p.badges || []).join(' ')} ${p.description || ''}`.toLowerCase()
   if (a.who === 'pareja' && ['parejas', 'anal', 'bdsm', 'dildos', 'arneses'].includes(p.category)) s += 2.5
   if (a.who === 'mi' && ['vibradores', 'masturbadores', 'hombre', 'retardantes'].includes(p.category)) s += 2.5
@@ -12,10 +14,18 @@ export function scoreProduct(p: any, a: QuizAnswers): number {
   if (a.vibe === 'intenso' && (['masturbadores'].includes(p.category) || /succi|potente|intens|xl|magnum|grande|turbo/.test(t))) s += 2
   if (a.vibe === 'explorar' && (['anal', 'bdsm', 'arneses'].includes(p.category) || /explora|nuevo|kit|doble|set/.test(t))) s += 2
   if (a.vibe === 'discreto' && /silenci|discret|bala|mini|l[áa]piz|lipstick|viaje|pocket/.test(t)) s += 2.5
-  if (a.exp === 'principiante' && (/principiante|primera|suave|f[áa]cil|mini|bala/.test(t) || p.price < 700)) s += 2
+  if (a.exp === 'principiante') {
+    if (/principiante|primera vez|suave|f[áa]cil|mini|bala/.test(t)) s += 2
+    // Misma selección que en la comparativa «A tu ritmo».
+    if (a.who==='mi' && ['suave','discreto'].includes(a.vibe)) {
+      if (['buzz-long-bullet','whisper-micro-heated-purple-716770050205','horny-honey-pleasure-wand-light-vibe-7-function-818631024780'].includes(p.slug)) s += 14
+      if (a.vibe==='discreto' && p.slug==='buzz-long-bullet') s += 4
+      if (/extensi[oó]n|extensor|funda|avanzado|xxl/.test(t)) s -= 5
+    }
+  }
   if (a.exp === 'experto' && (['bdsm', 'anal'].includes(p.category) || /xl|monster|intens|avanzad|doble/.test(t))) s += 1.5
-  if (a.budget === 'bajo') s += p.price <= 600 ? 1.8 : -2
-  if (a.budget === 'medio') s += p.price > 600 && p.price <= 1500 ? 1.8 : -0.5
+  if (a.budget === 'bajo') s += p.price <= 500 ? 1.8 : -2
+  if (a.budget === 'medio') s += p.price >= 500 && p.price <= 1500 ? 1.8 : -0.5
   if (a.budget === 'alto') s += p.price > 1200 ? 1.2 : 0
   return s
 }
@@ -43,7 +53,7 @@ export function usePersonalization() {
   const recommendations = computed(() => {
     const a = answers.value
     if (!a) return []
-    return [...products]
+    return products.filter(p=>fitsQuizBudget(p,a.budget))
       .map(p => ({ p, s: scoreProduct(p, a) }))
       .sort((x, y) => y.s - x.s)
       .slice(0, 8)
