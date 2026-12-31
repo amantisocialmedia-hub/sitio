@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {basketDigest, pendingReference, readPending, sameBasket, type PendingSpei} from '~/utils/speiSession'
 import { FREE_SHIPPING_THRESHOLD } from '~/utils/shipping'
 const route = useRoute()
 const cart = useCartStore()
@@ -178,6 +179,14 @@ async function openSpei() {
         errorMsg.value = 'El total cambió. Actualiza el carrito antes de transferir.'
         return
       }
+      const digest=await basketDigest(basketSnapshot.value)
+      if(key!==paymentKey.value)return
+      pending.value=pendingReference(result,digest)
+      reported.value=''
+      try {
+        sessionStorage.removeItem('amanti_spei_report')
+        sessionStorage.setItem(pendingKey,JSON.stringify(pending.value))
+      } catch {}
       spei.value = result
       analytics.beginCheckout(cart.totalWithDiscount, cart.items)
     }
@@ -226,8 +235,31 @@ const method = ref('card')
 const busy = computed(()=>loading.value || speiBusy.value)
 const saved = ref<typeof envio.value>()
 const reported = ref('')
+const pendingKey='amanti_spei_pending'
+const pending=ref<PendingSpei|null>(null)
+const basketSnapshot=computed(()=>JSON.stringify([
+  cart.items.map(i=>[i.slug,i.quantity,i.price]),cart.gift,cart.coupon?.code,totalAPagar.value
+]))
+const recovering=computed(()=>pending.value && !(step.value===3 && method.value==='spei' && spei.value))
+function forgetReference(){
+  pending.value=null
+  spei.value=null
+  try{sessionStorage.removeItem(pendingKey)}catch{}
+}
+function restart(){
+  if(busy.value)return
+  forgetReference()
+  method.value='spei'
+  go(1)
+}
+function resumeTransfer(){
+  if(busy.value || !spei.value)return
+  method.value='spei'
+  go(3)
+}
 onMounted(()=>{ if(envioCompleto.value) saved.value={...envio.value}
-  try { reported.value = sessionStorage.getItem('amanti_spei_report') || '' } catch {}
+  try { pending.value=readPending(sessionStorage.getItem(pendingKey)) } catch {}
+  if(!pending.value)try { reported.value = sessionStorage.getItem('amanti_spei_report') || '' } catch {}
 })
 function go(n:number){
   if(busy.value)return
@@ -242,15 +274,19 @@ function go(n:number){
   nextTick(()=>{document.getElementById('express')?.focus({preventScroll:true});goTop()})
 }
 async function report(){
-  if(!spei.value || busy.value)return
+  if(!pending.value || busy.value)return
   loading.value=true
   errorMsg.value=''
-  const order=spei.value
+  const order=pending.value
   try{
     await $fetch('/api/spei-aviso',{method:'POST',body:{id:order.id}})
     reported.value=order.concept
     try{sessionStorage.setItem('amanti_spei_report',reported.value)}catch{}
-    cart.clearCart()
+    const snapshot=basketSnapshot.value
+    const digest=await basketDigest(snapshot)
+    if(snapshot===basketSnapshot.value && sameBasket(order,digest,totalAPagar.value))cart.clearCart()
+    forgetReference()
+    step.value=1
     goTop()
   }catch{errorMsg.value='No pudimos registrar el aviso. Conserva tu comprobante y vuelve a intentarlo sin transferir otra vez.'}
   finally{loading.value=false}
@@ -277,7 +313,16 @@ useHead({title:'Tu carrito — AMANTI'})
 <p v-else-if="status==='failure'">El pago no se completó. Puedes volver a intentarlo.</p>
 <p v-else-if="status==='pending'">Tu pago está pendiente de confirmación.</p>
 <p v-if="reported" role="status">Aviso de transferencia recibido · {{reported}}. Tu pedido queda pendiente de verificación bancaria. No repitas el pago.</p>
-<template v-if="ready && cart.items.length">
+<section v-if="ready && recovering && pending" class="transfer-panel recovery" aria-label="Transferencia pendiente">
+<h1>¿Ya hiciste la transferencia?</h1>
+<p>Tu referencia es <strong>{{pending.concept}}</strong> por <strong>{{peso(pending.total)}} MXN</strong>.</p>
+<p>Si ya transferiste, avísanos aquí. Verificaremos el depósito antes de enviar tu pedido. Evita pagar dos veces.</p>
+<p v-if="errorMsg" role="alert">{{errorMsg}}</p>
+<button class="notice" :disabled="busy" @click="report">{{busy?'Un momento…':'Ya hice mi transferencia'}}</button>
+<button v-if="spei" class="link" :disabled="busy" @click="resumeTransfer">Volver a los datos de transferencia</button>
+<button class="link" :disabled="busy" @click="restart">No he transferido. Volver al carrito</button>
+</section>
+<template v-else-if="ready && cart.items.length">
 <nav aria-label="Pasos de compra"><button v-for="(name,i) in ['Carrito','Entrega','Pago']" :key="name" :aria-current="step===i+1?'step':undefined" :disabled="i+1>=step || busy" @click="go(i+1)">{{i+1}} · {{name}}</button></nav>
 <h1>{{['Tu carrito','¿Dónde lo recibes?','¿Cómo quieres pagar?'][step-1]}}</h1>
 <div class="split"><div>
@@ -362,6 +407,7 @@ button{background:none;border:0;cursor:pointer;color:inherit;font:inherit}
 .qty button{min-width:36px;height:38px;background:#f8eef1;border-radius:20px}
 .link,.qty .link,dd button{text-decoration:underline;background:none;font-size:14px;color:#802143}
 progress{width:100%;accent-color:#ef6036;height:9px;margin:8px 0 16px}
+.recovery{max-width:560px;margin:auto}.recovery button{display:block;margin:12px auto;min-height:44px}.recovery .notice{background:#761339;color:white;padding:12px 24px;border-radius:32px;font-weight:600}
 aside,.address,.transfer-panel{padding:22px;background:#f8f2f1;border-radius:20px;align-self:start}
 aside>div{justify-content:space-between;margin:14px 0}
 aside p{font-size:14px;margin:8px 0}
