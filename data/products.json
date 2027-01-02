@@ -5132,14 +5132,14 @@
     {
       "slug": "buzz-long-bullet",
       "name": "Toque Violeta – Buzz Long Bullet",
-      "brand": "",
+      "brand": "AMANTI Select",
       "category": "vibradores",
       "price": 249,
       "compareAt": 0,
       "rating": 0,
       "emoji": "💜",
       "bg": "#FFFFFF",
-      "subtitle": "Vibrador compacto alargado de vibración constante",
+      "subtitle": "Punta redondeada y vibración constante",
       "badge": "nuevo",
       "hot": false,
       "featured": false,
@@ -5147,31 +5147,30 @@
       "badges": [
         "Envío Discreto"
       ],
-      "description": "Pequeño, discreto y con mucho por descubrir. 💜\n\nToque Violeta es el modelo Buzz Long Bullet, un vibrador compacto de diseño alargado que combina sencillez y practicidad. Su vibración constante y punta redondeada permiten explorar nuevas sensaciones de forma cómoda y a tu propio ritmo.\n\nIdeal para quienes buscan un accesorio discreto, fácil de utilizar y perfecto para iniciarse en el bienestar íntimo.",
+      "description": "Buzz Long Bullet mide aproximadamente 11 cm. Su forma alargada permite sujetarlo y dirigir el masaje con la punta redondeada. Mantiene un ritmo constante.",
       "features": [
-        "Color morado intenso",
-        "Vibración constante",
-        "Aproximadamente 11 cm de largo",
+        "Morado intenso",
+        "Largo aprox. de 11 cm",
         "Punta redondeada",
-        "Diseño compacto y discreto"
+        "Vibración constante"
       ],
       "images": [
         "/products/buzz-long-bullet_1.png"
       ],
-      "feedTitle": "Toque Violeta — Buzz Long Bullet",
-      "feedDescription": "Vibrador compacto Buzz Long Bullet de color morado, vibración constante y punta redondeada. Aproximadamente 11 cm de largo."
+      "feedTitle": "Vibrador morado Buzz Long Bullet de AMANTI Select",
+      "feedDescription": "Buzz Long Bullet mide aproximadamente 11 cm. Su forma alargada permite sujetarlo y dirigir el masaje con la punta redondeada. Mantiene un ritmo constante."
     },
     {
       "slug": "huevo-vibrador-doble-usb",
       "name": "Dúo Rosa – Huevo Vibrador Doble USB",
-      "brand": "",
+      "brand": "AMANTI Select",
       "category": "vibradores",
       "price": 124,
       "compareAt": 0,
       "rating": 0,
       "emoji": "💗",
       "bg": "#FFFFFF",
-      "subtitle": "Dos huevos vibradores con alimentación USB y control de encendido",
+      "subtitle": "Dos huevos vibradores con alimentación por USB",
       "badge": "nuevo",
       "hot": false,
       "featured": false,
@@ -5179,20 +5178,18 @@
       "badges": [
         "Envío Discreto"
       ],
-      "description": "Doble diversión en un diseño pequeño y discreto. 💗\n\nDúo Rosa es un vibrador de doble huevo diseñado para ofrecer vibraciones simultáneas mediante una práctica conexión USB.\n\nSu tamaño compacto, forma redondeada y sencillo control de encendido lo convierten en una opción accesible para explorar el bienestar íntimo de una manera diferente.",
+      "description": "Dúo Rosa reúne dos huevos ovalados en un solo control. Ambos vibran al mismo tiempo y se alimentan por USB mientras están conectados.",
       "features": [
-        "Dos huevos vibradores",
+        "Dos huevos de color rosa",
         "Vibración simultánea",
-        "Alimentación mediante USB",
-        "Control de encendido",
-        "Diseño compacto",
-        "Color rosa"
+        "Alimentación USB",
+        "Control con cable"
       ],
       "images": [
         "/products/huevo-vibrador-doble-usb_1.png"
       ],
-      "feedTitle": "Dúo Rosa — Huevo Vibrador Doble USB",
-      "feedDescription": "Dos huevos vibradores de color rosa con vibración simultánea, alimentación mediante USB, control de encendido y diseño compacto."
+      "feedTitle": "Huevo vibrador doble USB Dúo Rosa de AMANTI Select",
+      "feedDescription": "Dúo Rosa reúne dos huevos ovalados en un solo control. Ambos vibran al mismo tiempo y se alimentan por USB mientras están conectados."
     },
     {
       "slug": "ceres-lace",
@@ -5597,15 +5594,20 @@
       "category": "vibradores",
       "price": 287,
       "sku": "716770018090",
-      "subtitle": "Bala doble",
-      "description": "Pocket Exotics GND Double Bullets de CalExotics. Dos balas en un mismo conjunto para variar los puntos de contacto.",
-      "features": [],
+      "subtitle": "Dos balas que brillan en la oscuridad",
+      "description": "Pocket Exotics GND incluye dos balas de 5 × 2.5 cm con un control común de velocidad. Al exponerlas a la luz, conservan un brillo suave en la oscuridad.",
+      "features": [
+        "Dos balas luminosas",
+        "5 × 2.5 cm cada una",
+        "Velocidad ajustable",
+        "Usa 2 pilas AA"
+      ],
       "images": [
         "/products/varta/pocket-exotics-gnd-double-bullets-716770018090_1.jpg",
         "/products/varta/pocket-exotics-gnd-double-bullets-716770018090_2.jpg",
         "/products/varta/pocket-exotics-gnd-double-bullets-716770018090_3.jpg"
       ],
-      "seoTitle": "Bala doble – Pocket Exotics GND Double Bullets | CalExotics",
+      "seoTitle": "Balas vibradoras dobles Pocket Exotics GND",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -5617,8 +5619,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Bala doble – Pocket Exotics GND Double Bullets | CalExotics",
-      "feedDescription": "Pocket Exotics GND Double Bullets de CalExotics. Dos balas en un mismo conjunto para variar los puntos de contacto."
+      "feedTitle": "Balas vibradoras dobles Pocket Exotics GND",
+      "feedDescription": "Pocket Exotics GND incluye dos balas de 5 × 2.5 cm con un control común de velocidad. Al exponerlas a la luz, conservan un brillo suave en la oscuridad."
     },
     {
       "slug": "ovo-r6-remote-white-chrome-4053856998294",
@@ -6118,16 +6120,21 @@
       "category": "vibradores",
       "price": 2665,
       "sku": "716770089083",
-      "subtitle": "Vibrador conejo",
-      "description": "Jr Signature Sil Bead Rabbit de CalExotics. El diseño de conejo combina dos puntos de contacto en una sola pieza.",
-      "features": [],
+      "subtitle": "Vibración y cuentas giratorias con controles independientes",
+      "description": "Jack Rabbit Signature combina un brazo exterior flexible con cuentas giratorias en el cuerpo. Puedes ajustar el giro y la vibración por separado.",
+      "features": [
+        "Silicona rosa",
+        "7 funciones de vibración",
+        "3 velocidades de giro",
+        "Control de 3 botones"
+      ],
       "images": [
         "/products/varta/jr-signature-sil-bead-rabbit-716770089083_1.jpg",
         "/products/varta/jr-signature-sil-bead-rabbit-716770089083_2.jpg",
         "/products/varta/jr-signature-sil-bead-rabbit-716770089083_3.jpg",
         "/products/varta/jr-signature-sil-bead-rabbit-716770089083_4.jpg"
       ],
-      "seoTitle": "Vibrador conejo – Jr Signature Sil Bead Rabbit | CalExotics",
+      "seoTitle": "Vibrador conejo Jack Rabbit Signature con cuentas",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -6139,8 +6146,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Vibrador conejo – Jr Signature Sil Bead Rabbit | CalExotics",
-      "feedDescription": "Jr Signature Sil Bead Rabbit de CalExotics. El diseño de conejo combina dos puntos de contacto en una sola pieza."
+      "feedTitle": "Vibrador conejo Jack Rabbit Signature con cuentas",
+      "feedDescription": "Jack Rabbit Signature combina un brazo exterior flexible con cuentas giratorias en el cuerpo. Puedes ajustar el giro y la vibración por separado."
     },
     {
       "slug": "posh-7-function-lover-s-remote-716770075703",
@@ -6541,13 +6548,18 @@
       "category": "vibradores",
       "price": 305,
       "sku": "716770048059",
-      "subtitle": "Bala vibradora",
-      "description": "Ballistic Bullet - Universal de CalExotics. El formato de bala concentra la vibración en una zona pequeña.",
-      "features": [],
+      "subtitle": "Bala ovalada con dos velocidades y control verde",
+      "description": "Ballistic Universal tiene una cápsula ovalada de 2.5 cm de ancho. El cable conecta la bala al control verde para cambiar de velocidad con una mano.",
+      "features": [
+        "2 velocidades",
+        "Bala de 5.75 × 2.5 cm",
+        "Acabado plateado",
+        "Usa 2 pilas AA"
+      ],
       "images": [
         "/products/varta/ballistic-bullet-universal-716770048059_1.jpg"
       ],
-      "seoTitle": "Bala vibradora – Ballistic Bullet - Universal | CalExotics",
+      "seoTitle": "Bala vibradora Ballistic Universal con control",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -6559,8 +6571,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Bala vibradora – Ballistic Bullet - Universal | CalExotics",
-      "feedDescription": "Ballistic Bullet - Universal de CalExotics. El formato de bala concentra la vibración en una zona pequeña."
+      "feedTitle": "Bala vibradora Ballistic Universal con control",
+      "feedDescription": "Ballistic Universal tiene una cápsula ovalada de 2.5 cm de ancho. El cable conecta la bala al control verde para cambiar de velocidad con una mano."
     },
     {
       "slug": "dr-joel-intimacy-massager-6-5-716770033406",
@@ -7181,15 +7193,20 @@
       "category": "vibradores",
       "price": 445,
       "sku": "4053856999895",
-      "subtitle": "Bala vibradora",
-      "description": "OVO W1 Bullet Rose. El formato de bala concentra la vibración en una zona pequeña.",
-      "features": [],
+      "subtitle": "Bala compacta con botón en la base",
+      "description": "OVO W1 Rose tiene un perfil curvo y una punta redondeada. El botón en la base permite manejarla con una mano, sin un control externo.",
+      "features": [
+        "Tono rosa pastel",
+        "Forma curva",
+        "Punta redondeada",
+        "Botón en la base"
+      ],
       "images": [
         "/products/varta/ovo-w1-bullet-rose-4053856999895_1.jpg",
         "/products/varta/ovo-w1-bullet-rose-4053856999895_2.jpg",
         "/products/varta/ovo-w1-bullet-rose-4053856999895_3.jpg"
       ],
-      "seoTitle": "Bala vibradora – OVO W1 Bullet Rose",
+      "seoTitle": "Bala vibradora OVO W1 Rose",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -7201,8 +7218,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Bala vibradora – OVO W1 Bullet Rose",
-      "feedDescription": "OVO W1 Bullet Rose. El formato de bala concentra la vibración en una zona pequeña."
+      "feedTitle": "Bala vibradora OVO W1 Rose",
+      "feedDescription": "OVO W1 Rose tiene un perfil curvo y una punta redondeada. El botón en la base permite manejarla con una mano, sin un control externo."
     },
     {
       "slug": "ovo-w2-white-metallic-violet-4053856999925",
@@ -7276,14 +7293,19 @@
       "category": "vibradores",
       "price": 1615,
       "sku": "716770093417",
-      "subtitle": "Varita vibradora",
-      "description": "Impulse Estim Petite G Wand de CalExotics. Su forma de varita permite dirigir el masaje desde el mango.",
-      "features": [],
+      "subtitle": "Cabezal curvo con vibración y electroestimulación",
+      "description": "Impulse Petite G combina vibración y electroestimulación con ajustes independientes. El mango curvo lleva tres botones para seleccionar las funciones.",
+      "features": [
+        "7 modos de vibración",
+        "5 modos de electroestimulación",
+        "Ajustes independientes",
+        "Cabezal curvo"
+      ],
       "images": [
         "/products/varta/impulse-estim-petite-g-wand-716770093417_1.jpg",
         "/products/varta/impulse-estim-petite-g-wand-716770093417_2.jpg"
       ],
-      "seoTitle": "Varita vibradora – Impulse Estim Petite G Wand | CalExotics",
+      "seoTitle": "Varita con electroestimulación Impulse Petite G",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -7295,8 +7317,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Varita vibradora – Impulse Estim Petite G Wand | CalExotics",
-      "feedDescription": "Impulse Estim Petite G Wand de CalExotics. Su forma de varita permite dirigir el masaje desde el mango."
+      "feedTitle": "Varita con electroestimulación Impulse Petite G",
+      "feedDescription": "Impulse Petite G combina vibración y electroestimulación con ajustes independientes. El mango curvo lleva tres botones para seleccionar las funciones."
     },
     {
       "slug": "fetish-fantasy-series-limited-edition-mini-luv-plug-black-603912323726",
@@ -7434,14 +7456,19 @@
       "category": "vibradores",
       "price": 215,
       "sku": "716770018106",
-      "subtitle": "Huevo vibrador",
-      "description": "Pocket Exotics GND Egg de CalExotics. Su silueta ovalada ofrece una superficie de contacto redondeada.",
-      "features": [],
+      "subtitle": "Huevo luminoso con velocidad ajustable",
+      "description": "Pocket Exotics GND Egg tiene una cápsula ovalada que brilla en la oscuridad. El control con cable permite cambiar la intensidad sin mover el huevo.",
+      "features": [
+        "Una cápsula ovalada",
+        "Brillo en la oscuridad",
+        "Varias velocidades",
+        "Control con cable"
+      ],
       "images": [
         "/products/varta/pocket-exotics-gnd-egg-716770018106_1.jpg",
         "/products/varta/pocket-exotics-gnd-egg-716770018106_2.jpg"
       ],
-      "seoTitle": "Huevo vibrador – Pocket Exotics GND Egg | CalExotics",
+      "seoTitle": "Huevo vibrador luminoso Pocket Exotics GND Egg",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -7453,8 +7480,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Huevo vibrador – Pocket Exotics GND Egg | CalExotics",
-      "feedDescription": "Pocket Exotics GND Egg de CalExotics. Su silueta ovalada ofrece una superficie de contacto redondeada."
+      "feedTitle": "Huevo vibrador luminoso Pocket Exotics GND Egg",
+      "feedDescription": "Pocket Exotics GND Egg tiene una cápsula ovalada que brilla en la oscuridad. El control con cable permite cambiar la intensidad sin mover el huevo."
     },
     {
       "slug": "basic-essentials-double-trouble-vibrating-support-system-716770067418",
@@ -7464,14 +7491,19 @@
       "category": "vibradores",
       "price": 545,
       "sku": "716770067418",
-      "subtitle": "Bala vibradora",
-      "description": "Basic Essentials Double Trouble Vibrating Support System de CalExotics. El formato de bala concentra la vibración en una zona pequeña.",
-      "features": [],
+      "subtitle": "Doble anillo con dos balas extraíbles",
+      "description": "Double Trouble reúne dos anillos flexibles en una sola pieza azul. Incluye dos balas extraíbles que puedes encender por separado.",
+      "features": [
+        "Anillo doble",
+        "2 balas extraíbles",
+        "Controles independientes",
+        "Azul translúcido"
+      ],
       "images": [
         "/products/varta/basic-essentials-double-trouble-vibrating-support-system-716770067418_1.jpg",
         "/products/varta/basic-essentials-double-trouble-vibrating-support-system-716770067418_2.jpg"
       ],
-      "seoTitle": "Basic Essentials Double Trouble Vibrating Support System | CalExotics",
+      "seoTitle": "Anillo doble vibrador Double Trouble de CalExotics",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -7483,25 +7515,30 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Basic Essentials Double Trouble Vibrating Support System | CalExotics",
-      "feedDescription": "Basic Essentials Double Trouble Vibrating Support System de CalExotics. El formato de bala concentra la vibración en una zona pequeña."
+      "feedTitle": "Anillo doble vibrador Double Trouble de CalExotics",
+      "feedDescription": "Double Trouble reúne dos anillos flexibles en una sola pieza azul. Incluye dos balas extraíbles que puedes encender por separado."
     },
     {
       "slug": "mini-miracle-massager-716770056825",
       "name": "Masaje de Bolsillo – Mini Miracle",
-      "catalogName": "Mini vibrador – Mini Miracle Massager",
+      "catalogName": "Masajeador eléctrico – Mini Miracle Massager",
       "brand": "CalExotics",
       "category": "vibradores",
       "price": 1207,
       "sku": "716770056825",
-      "subtitle": "Mini vibrador",
-      "description": "Mini Miracle Massager de CalExotics. Un formato pequeño que ocupa poco espacio al guardarlo.",
-      "features": [],
+      "subtitle": "Varita de dos velocidades con conexión a la corriente",
+      "description": "Mini Miracle se conecta a la corriente y ofrece dos velocidades. Su cabezal inclinado mide 5 × 2.5 cm y se flexiona al cambiar el ángulo del mango.",
+      "features": [
+        "Conexión eléctrica",
+        "2 velocidades",
+        "Cabezal flexible",
+        "Largo total de 20.25 cm"
+      ],
       "images": [
         "/products/varta/mini-miracle-massager-716770056825_1.jpg",
         "/products/varta/mini-miracle-massager-716770056825_2.jpg"
       ],
-      "seoTitle": "Mini vibrador – Mini Miracle Massager | CalExotics",
+      "seoTitle": "Masajeador eléctrico Mini Miracle de CalExotics",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -7513,8 +7550,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Mini vibrador – Mini Miracle Massager | CalExotics",
-      "feedDescription": "Mini Miracle Massager de CalExotics. Un formato pequeño que ocupa poco espacio al guardarlo."
+      "feedTitle": "Masajeador eléctrico Mini Miracle de CalExotics",
+      "feedDescription": "Mini Miracle se conecta a la corriente y ofrece dos velocidades. Su cabezal inclinado mide 5 × 2.5 cm y se flexiona al cambiar el ángulo del mango."
     },
     {
       "slug": "ecstasy-bullet-blue-2638740",
@@ -7650,13 +7687,18 @@
       "category": "vibradores",
       "price": 535,
       "sku": "716770062840",
-      "subtitle": "Bala vibradora",
-      "description": "Crystal Hi Intsty Blt 2 - Slvr de CalExotics. El formato de bala concentra la vibración en una zona pequeña.",
-      "features": [],
+      "subtitle": "Bala plateada con regulador en la base",
+      "description": "Crystal Bullet 2 tiene un cuerpo delgado con punta redondeada. La base giratoria permite ajustar la intensidad directamente en la bala, sin cables.",
+      "features": [
+        "Velocidad ajustable",
+        "Control en la base",
+        "Acabado plateado",
+        "Sin cables"
+      ],
       "images": [
         "/products/varta/crystal-hi-intsty-blt-2-slvr-716770062840_1.jpg"
       ],
-      "seoTitle": "Bala vibradora – Crystal Hi Intsty Blt 2 - Slvr | CalExotics",
+      "seoTitle": "Bala vibradora Crystal High Intensity Bullet 2",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -7668,8 +7710,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Bala vibradora – Crystal Hi Intsty Blt 2 - Slvr | CalExotics",
-      "feedDescription": "Crystal Hi Intsty Blt 2 - Slvr de CalExotics. El formato de bala concentra la vibración en una zona pequeña."
+      "feedTitle": "Bala vibradora Crystal High Intensity Bullet 2",
+      "feedDescription": "Crystal Bullet 2 tiene un cuerpo delgado con punta redondeada. La base giratoria permite ajustar la intensidad directamente en la bala, sin cables."
     },
     {
       "slug": "crystal-hi-intsty-blt-2-blue-716770062833",
@@ -7806,13 +7848,18 @@
       "category": "vibradores",
       "price": 885,
       "sku": "782631230802",
-      "subtitle": "Bala vibradora",
-      "description": "Latin American Whoppers 6'' Dong With Bullet de Nass Toys. El formato de bala concentra la vibración en una zona pequeña.",
-      "features": [],
+      "subtitle": "Dildo flexible con ventosa y bala con control",
+      "description": "Latin American Whoppers incluye un dildo flexible de 6 pulgadas, una bala vibradora y su control con cable. La base tiene una ventosa.",
+      "features": [
+        "Largo aprox. de 15 cm",
+        "Cuerpo flexible",
+        "Base con ventosa",
+        "Bala con control"
+      ],
       "images": [
         "/products/varta/latin-american-whoppers-6-dong-with-bullet-782631230802_1.jpg"
       ],
-      "seoTitle": "Latin American Whoppers 6'' Dong With Bullet | Nass Toys",
+      "seoTitle": "Dildo de 6 pulgadas con bala Latin American Whoppers",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -7824,8 +7871,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Latin American Whoppers 6'' Dong With Bullet | Nass Toys",
-      "feedDescription": "Latin American Whoppers 6'' Dong With Bullet de Nass Toys. El formato de bala concentra la vibración en una zona pequeña."
+      "feedTitle": "Dildo de 6 pulgadas con bala Latin American Whoppers",
+      "feedDescription": "Latin American Whoppers incluye un dildo flexible de 6 pulgadas, una bala vibradora y su control con cable. La base tiene una ventosa."
     },
     {
       "slug": "touch-kegel-balls-purple-782631289022",
@@ -7866,15 +7913,19 @@
       "category": "kegel",
       "price": 575,
       "sku": "646709100841",
-      "subtitle": "Esferas íntimas",
-      "description": "S&M The Steel Balls de Sportsheets. Un formato de esferas para tu rutina de bienestar íntimo.",
-      "features": [],
+      "subtitle": "Dos esferas lisas de acero inoxidable",
+      "description": "El conjunto Sex & Mischief de Sportsheets incluye dos esferas independientes. Cada pieza tiene una superficie lisa y pulida, sin cordón entre ambas.",
+      "features": [
+        "2 esferas separadas",
+        "Acero inoxidable",
+        "Acabado pulido"
+      ],
       "images": [
         "/products/varta/s-m-the-steel-balls-646709100841_1.jpg",
         "/products/varta/s-m-the-steel-balls-646709100841_2.jpg",
         "/products/varta/s-m-the-steel-balls-646709100841_3.jpg"
       ],
-      "seoTitle": "Esferas íntimas – S&M The Steel Balls | Sportsheets",
+      "seoTitle": "Esferas de acero inoxidable S&M Steel Balls",
       "compareAt": 0,
       "rating": 0,
       "emoji": "💜",
@@ -7886,8 +7937,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Esferas íntimas – S&M The Steel Balls | Sportsheets",
-      "feedDescription": "S&M The Steel Balls de Sportsheets. Un formato de esferas para tu rutina de bienestar íntimo."
+      "feedTitle": "Esferas de acero inoxidable S&M Steel Balls",
+      "feedDescription": "El conjunto Sex & Mischief de Sportsheets incluye dos esferas independientes. Cada pieza tiene una superficie lisa y pulida, sin cordón entre ambas."
     },
     {
       "slug": "anal-fantasy-elite-large-rechargeable-anal-plug-black-603912751666",
@@ -7960,13 +8011,18 @@
       "category": "vibradores",
       "price": 325,
       "sku": "716770048042",
-      "subtitle": "Bala vibradora",
-      "description": "Ballistic Bullet - Slimline de CalExotics. El formato de bala concentra la vibración en una zona pequeña.",
-      "features": [],
+      "subtitle": "Bala alargada con control rosa y dos velocidades",
+      "description": "Ballistic Slimline mantiene el largo de la versión Universal y reduce el ancho a 2 cm. El control rosa permite elegir entre dos velocidades.",
+      "features": [
+        "Bala de 5.75 × 2 cm",
+        "2 velocidades",
+        "Control con cable",
+        "Usa 2 pilas AA"
+      ],
       "images": [
         "/products/varta/ballistic-bullet-slimline-716770048042_1.jpg"
       ],
-      "seoTitle": "Bala vibradora – Ballistic Bullet - Slimline | CalExotics",
+      "seoTitle": "Bala vibradora delgada Ballistic Slimline",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -7978,8 +8034,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Bala vibradora – Ballistic Bullet - Slimline | CalExotics",
-      "feedDescription": "Ballistic Bullet - Slimline de CalExotics. El formato de bala concentra la vibración en una zona pequeña."
+      "feedTitle": "Bala vibradora delgada Ballistic Slimline",
+      "feedDescription": "Ballistic Slimline mantiene el largo de la versión Universal y reduce el ancho a 2 cm. El control rosa permite elegir entre dos velocidades."
     },
     {
       "slug": "ballistic-bullet-mini-716770048035",
@@ -7989,13 +8045,18 @@
       "category": "vibradores",
       "price": 345,
       "sku": "716770048035",
-      "subtitle": "Bala vibradora",
-      "description": "Ballistic Bullet - Mini de CalExotics. El formato de bala concentra la vibración en una zona pequeña.",
-      "features": [],
+      "subtitle": "Bala de 4.5 cm con dos velocidades",
+      "description": "Ballistic Mini es más corta que las versiones Universal y Slimline. La bala mide 4.5 × 2 cm y se conecta al control morado por cable.",
+      "features": [
+        "Bala de 4.5 × 2 cm",
+        "2 velocidades",
+        "Control morado",
+        "Usa 2 pilas AA"
+      ],
       "images": [
         "/products/varta/ballistic-bullet-mini-716770048035_1.jpg"
       ],
-      "seoTitle": "Bala vibradora – Ballistic Bullet - Mini | CalExotics",
+      "seoTitle": "Bala vibradora Ballistic Mini con control morado",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -8007,8 +8068,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Bala vibradora – Ballistic Bullet - Mini | CalExotics",
-      "feedDescription": "Ballistic Bullet - Mini de CalExotics. El formato de bala concentra la vibración en una zona pequeña."
+      "feedTitle": "Bala vibradora Ballistic Mini con control morado",
+      "feedDescription": "Ballistic Mini es más corta que las versiones Universal y Slimline. La bala mide 4.5 × 2 cm y se conecta al control morado por cable."
     },
     {
       "slug": "my-private-o-massager-pink-716770050939",
@@ -8108,18 +8169,23 @@
     {
       "slug": "5024-active-elan-active-high-end-vibrator-605632502481",
       "name": "Pura Energía – Elan Active",
-      "catalogName": "Bala vibradora – 5024-Active/Elan Active High-End Vibrator",
+      "catalogName": "Vibrador – 5024-Active/Elan Active High-End Vibrator",
       "brand": "Top Cat",
       "category": "vibradores",
       "price": 335,
       "sku": "605632502481",
-      "subtitle": "Bala vibradora",
-      "description": "5024-Active/Elan Active High-End Vibrator de Top Cat. El formato de bala concentra la vibración en una zona pequeña.",
-      "features": [],
+      "subtitle": "Vibrador de perfil estrecho y punta redondeada",
+      "description": "El Élan Active 5024 de Top Cat tiene un cuerpo liso que se estrecha hacia el centro. Una franja turquesa distingue el botón situado cerca de la base.",
+      "features": [
+        "Modelo 5024 Active",
+        "Punta redondeada",
+        "Perfil estrecho",
+        "Botón integrado"
+      ],
       "images": [
         "/products/varta/5024-active-elan-active-high-end-vibrator-605632502481_1.jpg"
       ],
-      "seoTitle": "Bala vibradora – 5024-Active/Elan Active High-End Vibrator | Top Cat",
+      "seoTitle": "Vibrador Élan Active 5024 de Top Cat",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -8131,8 +8197,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Bala vibradora – 5024-Active/Elan Active High-End Vibrator | Top Cat",
-      "feedDescription": "5024-Active/Elan Active High-End Vibrator de Top Cat. El formato de bala concentra la vibración en una zona pequeña."
+      "feedTitle": "Vibrador Élan Active 5024 de Top Cat",
+      "feedDescription": "El Élan Active 5024 de Top Cat tiene un cuerpo liso que se estrecha hacia el centro. Una franja turquesa distingue el botón situado cerca de la base."
     },
     {
       "slug": "vibrador-de-silicona-suave-lilac-dreams-716770054654",
@@ -8342,13 +8408,18 @@
       "category": "vibradores",
       "price": 1165,
       "sku": "815768011225",
-      "subtitle": "Bala vibradora",
-      "description": "By Jopen Envy One de CalExotics. El formato de bala concentra la vibración en una zona pequeña.",
-      "features": [],
+      "subtitle": "Bala rosa de silicona con carga USB",
+      "description": "Envy One de Jopen combina un cuerpo de silicona rosa con un acabado satinado. Ofrece siete funciones de vibración e incluye un cable de carga USB.",
+      "features": [
+        "Silicona satinada",
+        "7 funciones de vibración",
+        "Recarga USB",
+        "Cable incluido"
+      ],
       "images": [
         "/products/varta/by-jopen-envy-one-815768011225_1.jpg"
       ],
-      "seoTitle": "Bala vibradora – By Jopen Envy One | CalExotics",
+      "seoTitle": "Vibrador recargable Envy One de Jopen",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -8360,8 +8431,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Bala vibradora – By Jopen Envy One | CalExotics",
-      "feedDescription": "By Jopen Envy One de CalExotics. El formato de bala concentra la vibración en una zona pequeña."
+      "feedTitle": "Vibrador recargable Envy One de Jopen",
+      "feedDescription": "Envy One de Jopen combina un cuerpo de silicona rosa con un acabado satinado. Ofrece siete funciones de vibración e incluye un cable de carga USB."
     },
     {
       "slug": "pocket-exotics-impulse-slr-blt-716770028792",
@@ -8371,14 +8442,19 @@
       "category": "vibradores",
       "price": 405,
       "sku": "716770028792",
-      "subtitle": "Bala vibradora",
-      "description": "Pocket Exotics Impulse Slr Blt de CalExotics. El formato de bala concentra la vibración en una zona pequeña.",
-      "features": [],
+      "subtitle": "Bala ovalada con cinco funciones y control iluminado",
+      "description": "Impulse Silver combina una bala ovalada de 2.5 cm de ancho con el control i5 con luz LED. Permite elegir entre cinco patrones de vibración y pulsación.",
+      "features": [
+        "5 funciones",
+        "Bala de 5.75 × 2.5 cm",
+        "Control con luz LED",
+        "Usa 2 pilas AA"
+      ],
       "images": [
         "/products/varta/pocket-exotics-impulse-slr-blt-716770028792_1.jpg",
         "/products/varta/pocket-exotics-impulse-slr-blt-716770028792_2.jpg"
       ],
-      "seoTitle": "Bala vibradora – Pocket Exotics Impulse Slr Blt | CalExotics",
+      "seoTitle": "Bala vibradora Pocket Exotics Impulse Silver",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -8390,8 +8466,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Bala vibradora – Pocket Exotics Impulse Slr Blt | CalExotics",
-      "feedDescription": "Pocket Exotics Impulse Slr Blt de CalExotics. El formato de bala concentra la vibración en una zona pequeña."
+      "feedTitle": "Bala vibradora Pocket Exotics Impulse Silver",
+      "feedDescription": "Impulse Silver combina una bala ovalada de 2.5 cm de ancho con el control i5 con luz LED. Permite elegir entre cinco patrones de vibración y pulsación."
     },
     {
       "slug": "pocket-exotics-impulse-slm-blt-716770028815",
@@ -8401,13 +8477,18 @@
       "category": "vibradores",
       "price": 477,
       "sku": "716770028815",
-      "subtitle": "Bala vibradora",
-      "description": "Pocket Exotics Impulse Slm Blt de CalExotics. El formato de bala concentra la vibración en una zona pequeña.",
-      "features": [],
+      "subtitle": "Bala delgada con cinco funciones y control iluminado",
+      "description": "Impulse Slim tiene 2 cm de ancho, medio centímetro menos que la versión Silver. Su control i5 permite alternar entre vibración y pulsaciones.",
+      "features": [
+        "5 funciones",
+        "Bala de 5.75 × 2 cm",
+        "Control con luz LED",
+        "Usa 2 pilas AA"
+      ],
       "images": [
         "/products/varta/pocket-exotics-impulse-slm-blt-716770028815_1.jpg"
       ],
-      "seoTitle": "Bala vibradora – Pocket Exotics Impulse Slm Blt | CalExotics",
+      "seoTitle": "Bala vibradora Pocket Exotics Impulse Slim",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -8419,8 +8500,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Bala vibradora – Pocket Exotics Impulse Slm Blt | CalExotics",
-      "feedDescription": "Pocket Exotics Impulse Slm Blt de CalExotics. El formato de bala concentra la vibración en una zona pequeña."
+      "feedTitle": "Bala vibradora Pocket Exotics Impulse Slim",
+      "feedDescription": "Impulse Slim tiene 2 cm de ancho, medio centímetro menos que la versión Silver. Su control i5 permite alternar entre vibración y pulsaciones."
     },
     {
       "slug": "pe-jump-gyrator-mini-rocket-716770073228",
@@ -8430,13 +8511,18 @@
       "category": "vibradores",
       "price": 437,
       "sku": "716770073228",
-      "subtitle": "Mini vibrador",
-      "description": "Pe Jump Gyrator Mini-Rocket de CalExotics. Un formato pequeño que ocupa poco espacio al guardarlo.",
-      "features": [],
+      "subtitle": "Cápsula rosa con movimiento giratorio",
+      "description": "Jumpin’ Gyrator Mini-Rocket combina una cápsula ovalada de acabado satinado con un movimiento giratorio. El mando se conecta por cable.",
+      "features": [
+        "Movimiento giratorio",
+        "Acabado satinado",
+        "Control con cable",
+        "Color rosa"
+      ],
       "images": [
         "/products/varta/pe-jump-gyrator-mini-rocket-716770073228_1.jpg"
       ],
-      "seoTitle": "Mini vibrador – Pe Jump Gyrator Mini-Rocket | CalExotics",
+      "seoTitle": "Mini vibrador giratorio Jumpin’ Gyrator Mini-Rocket",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -8448,8 +8534,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Mini vibrador – Pe Jump Gyrator Mini-Rocket | CalExotics",
-      "feedDescription": "Pe Jump Gyrator Mini-Rocket de CalExotics. Un formato pequeño que ocupa poco espacio al guardarlo."
+      "feedTitle": "Mini vibrador giratorio Jumpin’ Gyrator Mini-Rocket",
+      "feedDescription": "Jumpin’ Gyrator Mini-Rocket combina una cápsula ovalada de acabado satinado con un movimiento giratorio. El mando se conecta por cable."
     },
     {
       "slug": "pocket-exotics-heat-whspr-blt-716770085412",
@@ -8459,13 +8545,18 @@
       "category": "vibradores",
       "price": 315,
       "sku": "716770085412",
-      "subtitle": "Bala vibradora",
-      "description": "Pocket Exotics Heat Whspr Blt de CalExotics. El formato de bala concentra la vibración en una zona pequeña.",
-      "features": [],
+      "subtitle": "Microbala con calor gradual y velocidad ajustable",
+      "description": "Heated Whisper Bullet se calienta al vibrar y puede alcanzar 40 °C. La microbala mide 3.25 × 2 cm y la intensidad se ajusta desde el control con cable.",
+      "features": [
+        "Calor de hasta 40 °C",
+        "Velocidad ajustable",
+        "Bala de 3.25 × 2 cm",
+        "Usa 2 pilas AA"
+      ],
       "images": [
         "/products/varta/pocket-exotics-heat-whspr-blt-716770085412_1.jpg"
       ],
-      "seoTitle": "Bala vibradora – Pocket Exotics Heat Whspr Blt | CalExotics",
+      "seoTitle": "Bala térmica Pocket Exotics Heated Whisper Bullet",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -8477,8 +8568,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Bala vibradora – Pocket Exotics Heat Whspr Blt | CalExotics",
-      "feedDescription": "Pocket Exotics Heat Whspr Blt de CalExotics. El formato de bala concentra la vibración en una zona pequeña."
+      "feedTitle": "Bala térmica Pocket Exotics Heated Whisper Bullet",
+      "feedDescription": "Heated Whisper Bullet se calienta al vibrar y puede alcanzar 40 °C. La microbala mide 3.25 × 2 cm y la intensidad se ajusta desde el control con cable."
     },
     {
       "slug": "pocket-exotics-mini-torpedo-716770018250",
@@ -8488,13 +8579,18 @@
       "category": "vibradores",
       "price": 255,
       "sku": "716770018250",
-      "subtitle": "Mini vibrador",
-      "description": "Pocket Exotics Mini Torpedo de CalExotics. Un formato pequeño que ocupa poco espacio al guardarlo.",
-      "features": [],
+      "subtitle": "Bala plateada con control morado compacto",
+      "description": "Pocket Exotics Mini Torpedo combina una bala cilíndrica de extremos redondeados con un mando morado. El cable separa la cápsula del control.",
+      "features": [
+        "Bala cilíndrica",
+        "Acabado plateado",
+        "Mando con cable",
+        "Formato compacto"
+      ],
       "images": [
         "/products/varta/pocket-exotics-mini-torpedo-716770018250_1.jpg"
       ],
-      "seoTitle": "Mini vibrador – Pocket Exotics Mini Torpedo | CalExotics",
+      "seoTitle": "Mini bala vibradora Pocket Exotics Mini Torpedo",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -8506,8 +8602,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Mini vibrador – Pocket Exotics Mini Torpedo | CalExotics",
-      "feedDescription": "Pocket Exotics Mini Torpedo de CalExotics. Un formato pequeño que ocupa poco espacio al guardarlo."
+      "feedTitle": "Mini bala vibradora Pocket Exotics Mini Torpedo",
+      "feedDescription": "Pocket Exotics Mini Torpedo combina una bala cilíndrica de extremos redondeados con un mando morado. El cable separa la cápsula del control."
     },
     {
       "slug": "pocket-exotics-wp-vibrating-egg-716770037039",
@@ -8517,13 +8613,18 @@
       "category": "vibradores",
       "price": 465,
       "sku": "716770037039",
-      "subtitle": "Huevo vibrador",
-      "description": "Pocket Exotics WP Vibrating Egg de CalExotics. Su silueta ovalada ofrece una superficie de contacto redondeada.",
-      "features": [],
+      "subtitle": "Huevo morado con cuatro velocidades y control externo",
+      "description": "El huevo Pocket Exotics WP tiene un perfil ovalado y un acabado satinado. Los botones del mando permiten seleccionar cuatro velocidades sin mover la cápsula.",
+      "features": [
+        "4 velocidades",
+        "Acabado satinado",
+        "Control con cable",
+        "Color morado"
+      ],
       "images": [
         "/products/varta/pocket-exotics-wp-vibrating-egg-716770037039_1.jpg"
       ],
-      "seoTitle": "Huevo vibrador – Pocket Exotics WP Vibrating Egg | CalExotics",
+      "seoTitle": "Huevo vibrador Pocket Exotics con cuatro velocidades",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -8535,8 +8636,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Huevo vibrador – Pocket Exotics WP Vibrating Egg | CalExotics",
-      "feedDescription": "Pocket Exotics WP Vibrating Egg de CalExotics. Su silueta ovalada ofrece una superficie de contacto redondeada."
+      "feedTitle": "Huevo vibrador Pocket Exotics con cuatro velocidades",
+      "feedDescription": "El huevo Pocket Exotics WP tiene un perfil ovalado y un acabado satinado. Los botones del mando permiten seleccionar cuatro velocidades sin mover la cápsula."
     },
     {
       "slug": "pocket-exotc-wp-double-slvr-bullets-716770087737",
@@ -8546,13 +8647,18 @@
       "category": "vibradores",
       "price": 415,
       "sku": "716770087737",
-      "subtitle": "Bala vibradora",
-      "description": "Pocket Exotc WP Double Slvr Bullets de CalExotics. El formato de bala concentra la vibración en una zona pequeña.",
-      "features": [],
+      "subtitle": "Dos balas plateadas con un motor en cada una",
+      "description": "Double Silver incluye dos balas ovaladas de 5.75 × 2.5 cm. Cada una tiene su propio motor y ambas se conectan a un mando rosa de dos velocidades.",
+      "features": [
+        "2 motores",
+        "2 velocidades",
+        "5.75 × 2.5 cm por bala",
+        "Control de botón"
+      ],
       "images": [
         "/products/varta/pocket-exotc-wp-double-slvr-bullets-716770087737_1.jpg"
       ],
-      "seoTitle": "Bala vibradora – Pocket Exotc WP Double Slvr Bullets | CalExotics",
+      "seoTitle": "Balas dobles Pocket Exotics Double Silver",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -8564,8 +8670,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Bala vibradora – Pocket Exotc WP Double Slvr Bullets | CalExotics",
-      "feedDescription": "Pocket Exotc WP Double Slvr Bullets de CalExotics. El formato de bala concentra la vibración en una zona pequeña."
+      "feedTitle": "Balas dobles Pocket Exotics Double Silver",
+      "feedDescription": "Double Silver incluye dos balas ovaladas de 5.75 × 2.5 cm. Cada una tiene su propio motor y ambas se conectan a un mando rosa de dos velocidades."
     },
     {
       "slug": "dlb-nyla-satin-finish-8-s-msgr-716770075680",
@@ -8575,13 +8681,18 @@
       "category": "vibradores",
       "price": 585,
       "sku": "716770075680",
-      "subtitle": "Bala vibradora",
-      "description": "Dlb Nyla Satin Finish 8-S Msgr de CalExotics. El formato de bala concentra la vibración en una zona pequeña.",
-      "features": [],
+      "subtitle": "Bala de acabado satinado con ocho velocidades",
+      "description": "Nyla Satin de la línea Dr. Laura Berman permite subir y bajar la intensidad en ocho pasos. Su control tiene botones separados para cada ajuste.",
+      "features": [
+        "8 velocidades",
+        "Acabado satinado",
+        "Control con cable",
+        "Color lavanda"
+      ],
       "images": [
         "/products/varta/dlb-nyla-satin-finish-8-s-msgr-716770075680_1.jpg"
       ],
-      "seoTitle": "Bala vibradora – Dlb Nyla Satin Finish 8-S Msgr | CalExotics",
+      "seoTitle": "Bala vibradora Nyla Satin de ocho velocidades",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -8593,8 +8704,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Bala vibradora – Dlb Nyla Satin Finish 8-S Msgr | CalExotics",
-      "feedDescription": "Dlb Nyla Satin Finish 8-S Msgr de CalExotics. El formato de bala concentra la vibración en una zona pequeña."
+      "feedTitle": "Bala vibradora Nyla Satin de ocho velocidades",
+      "feedDescription": "Nyla Satin de la línea Dr. Laura Berman permite subir y bajar la intensidad en ocho pasos. Su control tiene botones separados para cada ajuste."
     },
     {
       "slug": "dlb-mimi-vibrating-micro-blt-716770048486",
@@ -8604,13 +8715,18 @@
       "category": "vibradores",
       "price": 495,
       "sku": "716770048486",
-      "subtitle": "Bala vibradora",
-      "description": "Dlb Mimi Vibrating Micro Blt de CalExotics. El formato de bala concentra la vibración en una zona pequeña.",
-      "features": [],
+      "subtitle": "Microbala de 1.25 cm de ancho con mando de un botón",
+      "description": "Mimi de la línea Dr. Laura Berman concentra la vibración en una punta estrecha. El botón del mando lavanda permite cambiar entre dos velocidades.",
+      "features": [
+        "2 velocidades",
+        "5.75 × 1.25 cm",
+        "Control de un botón",
+        "Usa 2 pilas AA"
+      ],
       "images": [
         "/products/varta/dlb-mimi-vibrating-micro-blt-716770048486_1.jpg"
       ],
-      "seoTitle": "Bala vibradora – Dlb Mimi Vibrating Micro Blt | CalExotics",
+      "seoTitle": "Microbala vibradora Mimi de CalExotics",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -8622,8 +8738,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Bala vibradora – Dlb Mimi Vibrating Micro Blt | CalExotics",
-      "feedDescription": "Dlb Mimi Vibrating Micro Blt de CalExotics. El formato de bala concentra la vibración en una zona pequeña."
+      "feedTitle": "Microbala vibradora Mimi de CalExotics",
+      "feedDescription": "Mimi de la línea Dr. Laura Berman concentra la vibración en una punta estrecha. El botón del mando lavanda permite cambiar entre dos velocidades."
     },
     {
       "slug": "entice-ella-pink-716770076281",
@@ -8754,19 +8870,24 @@
     {
       "slug": "pen-pal-844477015750",
       "name": "Mensaje Privado – Pen Pal",
-      "catalogName": "Bala vibradora – Pen Pal",
+      "catalogName": "Vibrador de metal – Pen Pal",
       "brand": "Evolved",
       "category": "vibradores",
       "price": 1705,
       "sku": "844477015750",
-      "subtitle": "Bala vibradora",
-      "description": "Pen Pal de Evolved. El formato de bala concentra la vibración en una zona pequeña.",
-      "features": [],
+      "subtitle": "Vibrador de metal con forma de pluma",
+      "description": "Pen Pal tiene un cuerpo metálico delgado con el perfil de una pluma. El cargador USB se enrosca en la base para que la conexión quede firme.",
+      "features": [
+        "Metal pulido",
+        "Perfil delgado",
+        "Carga USB",
+        "Conector de rosca"
+      ],
       "images": [
         "/products/varta/pen-pal-844477015750_1.jpg",
         "/products/varta/pen-pal-844477015750_2.png"
       ],
-      "seoTitle": "Bala vibradora – Pen Pal | Evolved",
+      "seoTitle": "Vibrador recargable Pen Pal de Evolved",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -8778,8 +8899,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Bala vibradora – Pen Pal | Evolved",
-      "feedDescription": "Pen Pal de Evolved. El formato de bala concentra la vibración en una zona pequeña."
+      "feedTitle": "Vibrador recargable Pen Pal de Evolved",
+      "feedDescription": "Pen Pal tiene un cuerpo metálico delgado con el perfil de una pluma. El cargador USB se enrosca en la base para que la conexión quede firme."
     },
     {
       "slug": "luminous-plug-large-844477015187",
@@ -8789,14 +8910,19 @@
       "category": "anal",
       "price": 715,
       "sku": "844477015187",
-      "subtitle": "Plug anal",
-      "description": "Luminous Plug Large de Evolved. El diseño tipo plug se distingue por su base y su perfil compacto.",
-      "features": [],
+      "subtitle": "Plug verde luminoso de silicona, talla grande",
+      "description": "Luminous Plug L tiene un núcleo verde que brilla en la oscuridad. La doble capa de silicona forma un cuerpo flexible que termina en una base con ventosa.",
+      "features": [
+        "Talla grande",
+        "Silicona flexible",
+        "Brillo verde",
+        "Base con ventosa"
+      ],
       "images": [
         "/products/varta/luminous-plug-large-844477015187_1.jpg",
         "/products/varta/luminous-plug-large-844477015187_2.png"
       ],
-      "seoTitle": "Plug anal – Luminous Plug Large | Evolved",
+      "seoTitle": "Plug anal grande Luminous Plug L de Evolved",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🍑",
@@ -8808,8 +8934,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Plug anal – Luminous Plug Large | Evolved",
-      "feedDescription": "Luminous Plug Large de Evolved. El diseño tipo plug se distingue por su base y su perfil compacto."
+      "feedTitle": "Plug anal grande Luminous Plug L de Evolved",
+      "feedDescription": "Luminous Plug L tiene un núcleo verde que brilla en la oscuridad. La doble capa de silicona forma un cuerpo flexible que termina en una base con ventosa."
     },
     {
       "slug": "pleasure-balls-onenightstand-844477011332",
@@ -8819,14 +8945,19 @@
       "category": "kegel",
       "price": 195,
       "sku": "844477011332",
-      "subtitle": "Esferas íntimas",
-      "description": "Pleasure Balls, OneNightStand de Evolved. Un formato de esferas para tu rutina de bienestar íntimo.",
-      "features": [],
+      "subtitle": "Dos esferas unidas con anillo de extracción",
+      "description": "Las Pleasure Balls de Evolved forman una sola pieza de dos esferas moradas. Tienen un acabado satinado y un anillo de extracción en un extremo.",
+      "features": [
+        "2 esferas unidas",
+        "Plástico ABS",
+        "Acabado satinado",
+        "Anillo de extracción"
+      ],
       "images": [
         "/products/varta/pleasure-balls-onenightstand-844477011332_1.jpg",
         "/products/varta/pleasure-balls-onenightstand-844477011332_2.jpg"
       ],
-      "seoTitle": "Esferas íntimas – Pleasure Balls, OneNightStand | Evolved",
+      "seoTitle": "Esferas íntimas One Night Stand Pleasure Balls",
       "compareAt": 0,
       "rating": 0,
       "emoji": "💜",
@@ -8838,8 +8969,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Esferas íntimas – Pleasure Balls, OneNightStand | Evolved",
-      "feedDescription": "Pleasure Balls, OneNightStand de Evolved. Un formato de esferas para tu rutina de bienestar íntimo."
+      "feedTitle": "Esferas íntimas One Night Stand Pleasure Balls",
+      "feedDescription": "Las Pleasure Balls de Evolved forman una sola pieza de dos esferas moradas. Tienen un acabado satinado y un anillo de extracción en un extremo."
     },
     {
       "slug": "rechargeable-kegel-teaser-blue-716770099075",
@@ -8907,18 +9038,23 @@
     {
       "slug": "the-mighty-one-onenightstand-844477011325",
       "name": "Poder de Bolsillo – The Mighty One",
-      "catalogName": "Bala vibradora – The Mighty One, OneNightStand",
+      "catalogName": "Mini vibrador con cabezales – The Mighty One, OneNightStand",
       "brand": "Evolved",
       "category": "vibradores",
       "price": 195,
       "sku": "844477011325",
-      "subtitle": "Bala vibradora",
-      "description": "The Mighty One, OneNightStand de Evolved. El formato de bala concentra la vibración en una zona pequeña.",
-      "features": [],
+      "subtitle": "Vibrador de una velocidad con cuatro cabezales",
+      "description": "The Mighty One cambia la superficie de contacto con cuatro cabezales intercambiables. El motor funciona a una sola velocidad.",
+      "features": [
+        "4 cabezales",
+        "Texturas distintas",
+        "1 velocidad",
+        "Formato de bolsillo"
+      ],
       "images": [
         "/products/varta/the-mighty-one-onenightstand-844477011325_1.jpg"
       ],
-      "seoTitle": "Bala vibradora – The Mighty One, OneNightStand | Evolved",
+      "seoTitle": "Mini vibrador The Mighty One con cuatro cabezales",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -8930,8 +9066,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Bala vibradora – The Mighty One, OneNightStand | Evolved",
-      "feedDescription": "The Mighty One, OneNightStand de Evolved. El formato de bala concentra la vibración en una zona pequeña."
+      "feedTitle": "Mini vibrador The Mighty One con cuatro cabezales",
+      "feedDescription": "The Mighty One cambia la superficie de contacto con cuatro cabezales intercambiables. El motor funciona a una sola velocidad."
     },
     {
       "slug": "rainbow-metal-plug-medium-844477018553",
@@ -8973,13 +9109,18 @@
       "category": "anal",
       "price": 455,
       "sku": "844477015156",
-      "subtitle": "Plug anal",
-      "description": "Luminous Plug, Small de Evolved. El diseño tipo plug se distingue por su base y su perfil compacto.",
-      "features": [],
+      "subtitle": "Plug rosa luminoso de silicona, talla pequeña",
+      "description": "Luminous Plug S es la versión pequeña de la colección. Su cuerpo flexible de silicona tiene una base ancha y un núcleo que brilla en rosa en la oscuridad.",
+      "features": [
+        "Talla pequeña",
+        "Silicona flexible",
+        "Brillo rosa",
+        "Base ancha"
+      ],
       "images": [
         "/products/varta/luminous-plug-small-844477015156_1.jpg"
       ],
-      "seoTitle": "Plug anal – Luminous Plug, Small | Evolved",
+      "seoTitle": "Plug anal pequeño Luminous Plug S de Evolved",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🍑",
@@ -8991,25 +9132,30 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Plug anal – Luminous Plug, Small | Evolved",
-      "feedDescription": "Luminous Plug, Small de Evolved. El diseño tipo plug se distingue por su base y su perfil compacto."
+      "feedTitle": "Plug anal pequeño Luminous Plug S de Evolved",
+      "feedDescription": "Luminous Plug S es la versión pequeña de la colección. Su cuerpo flexible de silicona tiene una base ancha y un núcleo que brilla en rosa en la oscuridad."
     },
     {
       "slug": "kindle-844477013053",
       "name": "Chispa Íntima – Kindle",
-      "catalogName": "Bala vibradora – Kindle",
+      "catalogName": "Vibrador clásico – Kindle",
       "brand": "Evolved",
       "category": "vibradores",
       "price": 677,
       "sku": "844477013053",
-      "subtitle": "Bala vibradora",
-      "description": "Kindle de Evolved. El formato de bala concentra la vibración en una zona pequeña.",
-      "features": [],
+      "subtitle": "Vibrador de diez funciones con modo turbo",
+      "description": "Kindle combina un cuerpo azul liso con una base plateada de textura romboidal para sujetarlo. Ofrece diez funciones de vibración y un modo turbo.",
+      "features": [
+        "10 funciones",
+        "Modo turbo",
+        "Punta redondeada",
+        "Base texturizada"
+      ],
       "images": [
         "/products/varta/kindle-844477013053_1.jpg",
         "/products/varta/kindle-844477013053_2.jpg"
       ],
-      "seoTitle": "Bala vibradora – Kindle | Evolved",
+      "seoTitle": "Vibrador clásico azul Kindle de Evolved",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -9021,8 +9167,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Bala vibradora – Kindle | Evolved",
-      "feedDescription": "Kindle de Evolved. El formato de bala concentra la vibración en una zona pequeña."
+      "feedTitle": "Vibrador clásico azul Kindle de Evolved",
+      "feedDescription": "Kindle combina un cuerpo azul liso con una base plateada de textura romboidal para sujetarlo. Ofrece diez funciones de vibración y un modo turbo."
     },
     {
       "slug": "lighted-shim-led-glider-pink-716770065827",
@@ -9096,13 +9242,18 @@
       "category": "anal",
       "price": 505,
       "sku": "716770094452",
-      "subtitle": "Plug anal",
-      "description": "Executive Plug de CalExotics. El diseño tipo plug se distingue por su base y su perfil compacto.",
-      "features": [],
+      "subtitle": "Plug de punta metálica y base curva de silicona",
+      "description": "Executive Plug combina una punta metálica lisa con una base negra de silicona. Su perfil se ensancha en el centro y se estrecha antes de la base curva.",
+      "features": [
+        "Punta de metal",
+        "Base de silicona",
+        "Perfil cónico",
+        "Negro y plateado"
+      ],
       "images": [
         "/products/varta/executive-plug-716770094452_1.jpg"
       ],
-      "seoTitle": "Plug anal – Executive Plug | CalExotics",
+      "seoTitle": "Plug anal Executive de metal y silicona",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🍑",
@@ -9114,8 +9265,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Plug anal – Executive Plug | CalExotics",
-      "feedDescription": "Executive Plug de CalExotics. El diseño tipo plug se distingue por su base y su perfil compacto."
+      "feedTitle": "Plug anal Executive de metal y silicona",
+      "feedDescription": "Executive Plug combina una punta metálica lisa con una base negra de silicona. Su perfil se ensancha en el centro y se estrecha antes de la base curva."
     },
     {
       "slug": "silicone-perfect-plug-716770087195",
@@ -9342,13 +9493,18 @@
       "category": "anal",
       "price": 377,
       "sku": "716770101525",
-      "subtitle": "Plug anal",
-      "description": "Cheeky Medium Tie-Dye Plug de CalExotics. El diseño tipo plug se distingue por su base y su perfil compacto.",
-      "features": [],
+      "subtitle": "Plug multicolor de superficie lisa, talla mediana",
+      "description": "Cheeky Tie-Dye M mide 3.25 cm de ancho en el cuerpo y 7.5 cm de largo total. La base es de ventosa y la distribución de colores varía entre piezas.",
+      "features": [
+        "Talla mediana",
+        "Silicona lisa",
+        "Ancho de 3.25 cm",
+        "Base con ventosa"
+      ],
       "images": [
         "/products/varta/cheeky-medium-tie-dye-plug-716770101525_1.jpg"
       ],
-      "seoTitle": "Plug anal – Cheeky Medium Tie-Dye Plug | CalExotics",
+      "seoTitle": "Plug anal de silicona Cheeky Tie-Dye M",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🍑",
@@ -9360,8 +9516,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Plug anal – Cheeky Medium Tie-Dye Plug | CalExotics",
-      "feedDescription": "Cheeky Medium Tie-Dye Plug de CalExotics. El diseño tipo plug se distingue por su base y su perfil compacto."
+      "feedTitle": "Plug anal de silicona Cheeky Tie-Dye M",
+      "feedDescription": "Cheeky Tie-Dye M mide 3.25 cm de ancho en el cuerpo y 7.5 cm de largo total. La base es de ventosa y la distribución de colores varía entre piezas."
     },
     {
       "slug": "cheeky-large-tie-dye-plug-716770101549",
@@ -9371,13 +9527,18 @@
       "category": "anal",
       "price": 475,
       "sku": "716770101549",
-      "subtitle": "Plug anal",
-      "description": "Cheeky Large Tie-Dye Plug de CalExotics. El diseño tipo plug se distingue por su base y su perfil compacto.",
-      "features": [],
+      "subtitle": "Plug multicolor de superficie lisa, talla grande",
+      "description": "Cheeky Tie-Dye L tiene un cuerpo liso de 4.5 cm de ancho y mide 9 cm en total. La base incorpora una ventosa y cada pieza tiene un patrón de color distinto.",
+      "features": [
+        "Talla grande",
+        "Silicona lisa",
+        "Ancho de 4.5 cm",
+        "Base con ventosa"
+      ],
       "images": [
         "/products/varta/cheeky-large-tie-dye-plug-716770101549_1.jpg"
       ],
-      "seoTitle": "Plug anal – Cheeky Large Tie-Dye Plug | CalExotics",
+      "seoTitle": "Plug anal de silicona Cheeky Tie-Dye L",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🍑",
@@ -9389,8 +9550,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Plug anal – Cheeky Large Tie-Dye Plug | CalExotics",
-      "feedDescription": "Cheeky Large Tie-Dye Plug de CalExotics. El diseño tipo plug se distingue por su base y su perfil compacto."
+      "feedTitle": "Plug anal de silicona Cheeky Tie-Dye L",
+      "feedDescription": "Cheeky Tie-Dye L tiene un cuerpo liso de 4.5 cm de ancho y mide 9 cm en total. La base incorpora una ventosa y cada pieza tiene un patrón de color distinto."
     },
     {
       "slug": "cheeky-large-swirl-tie-dye-plug-716770101556",
@@ -9400,13 +9561,18 @@
       "category": "anal",
       "price": 475,
       "sku": "716770101556",
-      "subtitle": "Plug anal",
-      "description": "Cheeky Large Swirl Tie-Dye Plug de CalExotics. El diseño tipo plug se distingue por su base y su perfil compacto.",
-      "features": [],
+      "subtitle": "Plug multicolor con relieve en espiral, talla grande",
+      "description": "Cheeky Swirl L mantiene el ancho de 4.5 cm y el largo total de 9 cm del modelo liso. La diferencia se siente en el relieve en espiral de la silicona.",
+      "features": [
+        "Talla grande",
+        "Silicona con relieve",
+        "Ancho de 4.5 cm",
+        "Base con ventosa"
+      ],
       "images": [
         "/products/varta/cheeky-large-swirl-tie-dye-plug-716770101556_1.jpg"
       ],
-      "seoTitle": "Plug anal – Cheeky Large Swirl Tie-Dye Plug | CalExotics",
+      "seoTitle": "Plug anal con relieve Cheeky Swirl Tie-Dye L",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🍑",
@@ -9418,24 +9584,29 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Plug anal – Cheeky Large Swirl Tie-Dye Plug | CalExotics",
-      "feedDescription": "Cheeky Large Swirl Tie-Dye Plug de CalExotics. El diseño tipo plug se distingue por su base y su perfil compacto."
+      "feedTitle": "Plug anal con relieve Cheeky Swirl Tie-Dye L",
+      "feedDescription": "Cheeky Swirl L mantiene el ancho de 4.5 cm y el largo total de 9 cm del modelo liso. La diferencia se siente en el relieve en espiral de la silicona."
     },
     {
       "slug": "spank-me-vibe-844477020075",
       "name": "Toque Travieso – Spank Me Vibe",
-      "catalogName": "Bala vibradora – Spank Me Vibe",
+      "catalogName": "Vibrador con correa – Spank Me Vibe",
       "brand": "Adam & Eve",
       "category": "vibradores",
       "price": 1725,
       "sku": "844477020075",
-      "subtitle": "Bala vibradora",
-      "description": "Spank Me Vibe de Adam & Eve. El formato de bala concentra la vibración en una zona pequeña.",
-      "features": [],
+      "subtitle": "Vibrador rígido con correa flexible",
+      "description": "Spank Me Vibe combina un vibrador negro de punta redondeada con una correa flexible para juegos de impacto. El botón del mango tiene un aro de luz azul.",
+      "features": [
+        "Cuerpo rígido",
+        "Correa flexible",
+        "Botón con luz azul",
+        "Color negro"
+      ],
       "images": [
         "/products/varta/spank-me-vibe-844477020075_1.jpg"
       ],
-      "seoTitle": "Bala vibradora – Spank Me Vibe | Adam & Eve",
+      "seoTitle": "Vibrador con correa Spank Me Vibe de Adam & Eve",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -9447,8 +9618,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Bala vibradora – Spank Me Vibe | Adam & Eve",
-      "feedDescription": "Spank Me Vibe de Adam & Eve. El formato de bala concentra la vibración en una zona pequeña."
+      "feedTitle": "Vibrador con correa Spank Me Vibe de Adam & Eve",
+      "feedDescription": "Spank Me Vibe combina un vibrador negro de punta redondeada con una correa flexible para juegos de impacto. El botón del mango tiene un aro de luz azul."
     },
     {
       "slug": "straight-forward-844477019253",
@@ -9608,18 +9779,23 @@
     {
       "slug": "be-vibrating-action-enhancer-716770054722",
       "name": "Más Ritmo – Be Action Enhancer",
-      "catalogName": "Bala vibradora – Be Vibrating Action Enhancer",
+      "catalogName": "Anillo vibrador – Be Vibrating Action Enhancer",
       "brand": "CalExotics",
       "category": "vibradores",
       "price": 215,
       "sku": "716770054722",
-      "subtitle": "Bala vibradora",
-      "description": "Be Vibrating Action Enhancer de CalExotics. El formato de bala concentra la vibración en una zona pequeña.",
-      "features": [],
+      "subtitle": "Anillo flexible con textura de puntos y bala extraíble",
+      "description": "Action Enhancer de Basic Essentials incluye un anillo elástico y una bala extraíble. La funda transparente tiene pequeños puntos en relieve.",
+      "features": [
+        "Anillo elástico",
+        "Bala extraíble",
+        "Relieve de puntos",
+        "Funda transparente"
+      ],
       "images": [
         "/products/varta/be-vibrating-action-enhancer-716770054722_1.jpg"
       ],
-      "seoTitle": "Bala vibradora – Be Vibrating Action Enhancer | CalExotics",
+      "seoTitle": "Anillo vibrador Basic Essentials Action Enhancer",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -9631,24 +9807,29 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Bala vibradora – Be Vibrating Action Enhancer | CalExotics",
-      "feedDescription": "Be Vibrating Action Enhancer de CalExotics. El formato de bala concentra la vibración en una zona pequeña."
+      "feedTitle": "Anillo vibrador Basic Essentials Action Enhancer",
+      "feedDescription": "Action Enhancer de Basic Essentials incluye un anillo elástico y una bala extraíble. La funda transparente tiene pequeños puntos en relieve."
     },
     {
       "slug": "3-way-double-dolphin-716770060273",
       "name": "Doble Oleaje – Double Dolphin",
-      "catalogName": "Bala vibradora – 3-Way Double Dolphin",
+      "catalogName": "Funda vibradora – 3-Way Double Dolphin",
       "brand": "CalExotics",
       "category": "vibradores",
       "price": 705,
       "sku": "716770060273",
-      "subtitle": "Bala vibradora",
-      "description": "3-Way Double Dolphin de CalExotics. El formato de bala concentra la vibración en una zona pequeña.",
-      "features": [],
+      "subtitle": "Funda con dos delfines y vibrador de tres velocidades",
+      "description": "Double Dolphin combina una funda azul con dos relieves en forma de delfín. El vibrador de tres velocidades se puede retirar y usar por separado.",
+      "features": [
+        "3 velocidades",
+        "Vibrador extraíble",
+        "Doble relieve",
+        "Azul translúcido"
+      ],
       "images": [
         "/products/varta/3-way-double-dolphin-716770060273_1.jpg"
       ],
-      "seoTitle": "Bala vibradora – 3-Way Double Dolphin | CalExotics",
+      "seoTitle": "Funda vibradora 3-Way Double Dolphin",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -9660,8 +9841,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Bala vibradora – 3-Way Double Dolphin | CalExotics",
-      "feedDescription": "3-Way Double Dolphin de CalExotics. El formato de bala concentra la vibración en una zona pequeña."
+      "feedTitle": "Funda vibradora 3-Way Double Dolphin",
+      "feedDescription": "Double Dolphin combina una funda azul con dos relieves en forma de delfín. El vibrador de tres velocidades se puede retirar y usar por separado."
     },
     {
       "slug": "silicone-tee-probe-clear-716770010810",
@@ -9698,18 +9879,23 @@
     {
       "slug": "interactive-trio-716770050441",
       "name": "Juego de Tres – Interactive Trio",
-      "catalogName": "Bala vibradora – Interactive Trio",
+      "catalogName": "Triple bala vibradora – Interactive Trio",
       "brand": "CalExotics",
       "category": "vibradores",
       "price": 575,
       "sku": "716770050441",
-      "subtitle": "Bala vibradora",
-      "description": "Interactive Trio de CalExotics. El formato de bala concentra la vibración en una zona pequeña.",
-      "features": [],
+      "subtitle": "Tres balas con un solo control de velocidad",
+      "description": "Interactive Trio reúne tres balas plateadas en un mando azul. Cada cápsula tiene su propio cable y la rueda del control regula la intensidad del conjunto.",
+      "features": [
+        "3 balas ovaladas",
+        "Mando compartido",
+        "Velocidad ajustable",
+        "Acabado plateado"
+      ],
       "images": [
         "/products/varta/interactive-trio-716770050441_1.jpg"
       ],
-      "seoTitle": "Bala vibradora – Interactive Trio | CalExotics",
+      "seoTitle": "Triple bala vibradora Interactive Trio de CalExotics",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -9721,8 +9907,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Bala vibradora – Interactive Trio | CalExotics",
-      "feedDescription": "Interactive Trio de CalExotics. El formato de bala concentra la vibración en una zona pequeña."
+      "feedTitle": "Triple bala vibradora Interactive Trio de CalExotics",
+      "feedDescription": "Interactive Trio reúne tres balas plateadas en un mando azul. Cada cápsula tiene su propio cable y la rueda del control regula la intensidad del conjunto."
     },
     {
       "slug": "starfucker-beaded-plug-716770102553",
@@ -9732,14 +9918,19 @@
       "category": "anal",
       "price": 745,
       "sku": "716770102553",
-      "subtitle": "Plug anal",
-      "description": "Starfucker Beaded Plug de CalExotics. El diseño tipo plug se distingue por su base y su perfil compacto.",
-      "features": [],
+      "subtitle": "Plug metálico con cuentas y doble anillo de silicona",
+      "description": "El modelo Beaded combina un plug metálico de relieves redondeados con dos anillos de silicona. El perfil de cuentas lo distingue del modelo liso Glider.",
+      "features": [
+        "Relieve de cuentas",
+        "Aleación de aluminio",
+        "Doble anillo",
+        "Silicona flexible"
+      ],
       "images": [
         "/products/varta/starfucker-beaded-plug-716770102553_1.jpg",
         "/products/varta/starfucker-beaded-plug-716770102553_2.jpg"
       ],
-      "seoTitle": "Plug anal – Starfucker Beaded Plug | CalExotics",
+      "seoTitle": "Plug anal de cuentas con anillos Starfucker Beaded",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🍑",
@@ -9751,8 +9942,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Plug anal – Starfucker Beaded Plug | CalExotics",
-      "feedDescription": "Starfucker Beaded Plug de CalExotics. El diseño tipo plug se distingue por su base y su perfil compacto."
+      "feedTitle": "Plug anal de cuentas con anillos Starfucker Beaded",
+      "feedDescription": "El modelo Beaded combina un plug metálico de relieves redondeados con dos anillos de silicona. El perfil de cuentas lo distingue del modelo liso Glider."
     },
     {
       "slug": "bliss-liquid-silicone-tulip-716770103260",
@@ -9794,14 +9985,19 @@
       "category": "anal",
       "price": 745,
       "sku": "716770102577",
-      "subtitle": "Plug anal",
-      "description": "Starfucker Xl Teardrop Plug de CalExotics. El diseño tipo plug se distingue por su base y su perfil compacto.",
-      "features": [],
+      "subtitle": "Plug en forma de gota con doble anillo, talla XL",
+      "description": "Teardrop XL combina una pieza metálica lisa en forma de gota con dos anillos flexibles. La parte más ancha del plug está cerca de la base.",
+      "features": [
+        "Talla XL",
+        "Perfil de gota",
+        "Acabado metálico",
+        "Anillos de silicona"
+      ],
       "images": [
         "/products/varta/starfucker-xl-teardrop-plug-716770102577_1.jpg",
         "/products/varta/starfucker-xl-teardrop-plug-716770102577_2.jpg"
       ],
-      "seoTitle": "Plug anal – Starfucker Xl Teardrop Plug | CalExotics",
+      "seoTitle": "Plug anal con anillos Starfucker Teardrop XL",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🍑",
@@ -9813,8 +10009,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Plug anal – Starfucker Xl Teardrop Plug | CalExotics",
-      "feedDescription": "Starfucker Xl Teardrop Plug de CalExotics. El diseño tipo plug se distingue por su base y su perfil compacto."
+      "feedTitle": "Plug anal con anillos Starfucker Teardrop XL",
+      "feedDescription": "Teardrop XL combina una pieza metálica lisa en forma de gota con dos anillos flexibles. La parte más ancha del plug está cerca de la base."
     },
     {
       "slug": "starfucker-glider-plug-716770102584",
@@ -9824,14 +10020,19 @@
       "category": "anal",
       "price": 745,
       "sku": "716770102584",
-      "subtitle": "Plug anal",
-      "description": "Starfucker Glider Plug de CalExotics. El diseño tipo plug se distingue por su base y su perfil compacto.",
-      "features": [],
+      "subtitle": "Plug liso y alargado con anillos de silicona",
+      "description": "Glider tiene una punta alargada de aleación de aluminio. El cuerpo liso se conecta a un soporte flexible de silicona con anillos de dos tamaños.",
+      "features": [
+        "Perfil alargado",
+        "Aleación de aluminio",
+        "Superficie lisa",
+        "Anillos de silicona"
+      ],
       "images": [
         "/products/varta/starfucker-glider-plug-716770102584_1.jpg",
         "/products/varta/starfucker-glider-plug-716770102584_2.jpg"
       ],
-      "seoTitle": "Plug anal – Starfucker Glider Plug | CalExotics",
+      "seoTitle": "Plug anal alargado con anillos Starfucker Glider",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🍑",
@@ -9843,8 +10044,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Plug anal – Starfucker Glider Plug | CalExotics",
-      "feedDescription": "Starfucker Glider Plug de CalExotics. El diseño tipo plug se distingue por su base y su perfil compacto."
+      "feedTitle": "Plug anal alargado con anillos Starfucker Glider",
+      "feedDescription": "Glider tiene una punta alargada de aleación de aluminio. El cuerpo liso se conecta a un soporte flexible de silicona con anillos de dos tamaños."
     },
     {
       "slug": "cheeky-gems-sm-rechargeable-vibrating-prbe-716770104700",
@@ -10244,19 +10445,24 @@
     {
       "slug": "sterling-coll-tier-vlvt-blt-716770054159",
       "name": "Terciopelo de Plata – Sterling Velvet",
-      "catalogName": "Bala vibradora – Sterling Coll Tier Vlvt Blt",
+      "catalogName": "Bala vibradora de repuesto – Sterling Coll Tier Vlvt Blt",
       "brand": "CalExotics",
       "category": "vibradores",
       "price": 265,
       "sku": "716770054159",
-      "subtitle": "Bala vibradora",
-      "description": "Sterling Coll Tier Vlvt Blt de CalExotics. El formato de bala concentra la vibración en una zona pequeña.",
-      "features": [],
+      "subtitle": "Bala de repuesto para control Sterling compatible",
+      "description": "Esta bala de repuesto requiere un control Sterling compatible. Tiene un perfil escalonado, acabado aterciopelado y cable con conector tipo jack.",
+      "features": [
+        "Requiere control compatible",
+        "Conector tipo jack",
+        "Perfil escalonado",
+        "Acabado aterciopelado"
+      ],
       "images": [
         "/products/varta/sterling-coll-tier-vlvt-blt-716770054159_1.webp",
         "/products/varta/sterling-coll-tier-vlvt-blt-716770054159_2.webp"
       ],
-      "seoTitle": "Bala vibradora – Sterling Coll Tier Vlvt Blt | CalExotics",
+      "seoTitle": "Bala de repuesto Sterling Tiered Velvet-Cote",
       "compareAt": 0,
       "rating": 0,
       "emoji": "🌙",
@@ -10268,8 +10474,8 @@
       "badges": [
         "Envío Discreto"
       ],
-      "feedTitle": "Bala vibradora – Sterling Coll Tier Vlvt Blt | CalExotics",
-      "feedDescription": "Sterling Coll Tier Vlvt Blt de CalExotics. El formato de bala concentra la vibración en una zona pequeña."
+      "feedTitle": "Bala de repuesto Sterling Tiered Velvet-Cote",
+      "feedDescription": "Esta bala de repuesto requiere un control Sterling compatible. Tiene un perfil escalonado, acabado aterciopelado y cable con conector tipo jack."
     },
     {
       "slug": "coloursoft-8-soft-dildo-blue-657447098451",
