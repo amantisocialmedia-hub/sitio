@@ -10,6 +10,7 @@
 // La decisión vive en la cookie 'amanti_cookie_consent' ('accepted' | 'rejected').
 // El banner (CookieConsent.vue) llama a $loadTrackers() al Aceptar.
 import { gtagPush } from '~/utils/gtag'
+import { rememberCampaign } from '~/utils/orderCampaign'
 
 const GA_ID = 'G-XF1KWMRR60'
 const ADS_ID = 'AW-17872915568'
@@ -93,8 +94,13 @@ export default defineNuxtPlugin(() => {
   // El gclid se recuerda de la URL de aterrizaje, antes de cualquier navegación interna.
   captureGclid()
   loadGoogle()
+  const landing = window.location.search
+  rememberCampaign(landing, consent.value === 'accepted')
   if (consent.value === 'accepted') loadTrackers()
   return {
-    provide: { loadTrackers },
+    provide: { loadTrackers: () => {
+      rememberCampaign(landing, true)
+      loadTrackers()
+    } },
   }
 })

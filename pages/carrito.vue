@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { campaignHeaders } from '~/utils/orderCampaign'
 import {suggestDestination,addressOnly} from '~/utils/deliveryHint'
 import {readCardAttempt, matchesPaidCart} from '~/utils/cardReturn'
 import {folioSpei, basketDigest, pendingReference, readPending, sameBasket, type PendingSpei} from '~/utils/speiSession'
@@ -168,7 +169,7 @@ async function checkout() {
     // PayPal y regresa a /api/paypal-return, que cobra y lo trae a /carrito.
     const snapshot=basketSnapshot.value
     const total=totalAPagar.value
-    const res = await $fetch<{ url:string; orderId:string; paypalOrderId:string }>('/api/paypal-checkout', { method: 'POST', body })
+    const res = await $fetch<{ url:string; orderId:string; paypalOrderId:string }>('/api/paypal-checkout', { headers: campaignHeaders(), method: 'POST', body })
     if (res?.url) {
       const basket=await basketDigest(snapshot)
       try{sessionStorage.setItem(cardKey,JSON.stringify({orderId:res.orderId,paypalOrderId:res.paypalOrderId,total,basket}))}catch{}
@@ -206,7 +207,7 @@ async function openSpei() {
   speiBusy.value = true
   try {
     if (!spei.value) {
-      const result = await $fetch('/api/spei', { method: 'POST', body: {
+      const result = await $fetch('/api/spei', { headers: campaignHeaders(), method: 'POST', body: {
         items: cart.items.map(({slug, quantity}) => ({slug, quantity})),
         gift: cart.gift, coupon: cart.coupon?.code, envio: envio.value,
       } })

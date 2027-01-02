@@ -12,6 +12,7 @@
 // de configuración no puede terminar publicando domicilios.
 import { defineEventHandler, getHeader, setResponseHeader, createError } from 'h3'
 import { supabaseAdmin } from '../utils/supabaseAdmin'
+import { campaignLabel } from '../../utils/orderCampaign'
 
 export default defineEventHandler(async (event) => {
   const pin = (process.env.NUXT_PEDIDOS_PIN || '').trim()
@@ -35,6 +36,14 @@ export default defineEventHandler(async (event) => {
   const {data: transfers,error:problem}=await admin.from('orders').select('id,total,created_at,shipping_address,status').eq('payment_method','spei').eq('status','pending').order('created_at',{ascending:false}).limit(200)
   if(problem)throw createError({statusCode:500})
   const ids = (pedidos || []).map((p: any) => p.id)
+  const sources = new Map<string,string>()
+  if (ids.length) {
+    try {
+      const {data} = await admin.from('order_campaigns').select('order_id,code')
+        .in('order_id',ids).abortSignal(AbortSignal.timeout(1200))
+      for (const row of data || []) sources.set(row.order_id,campaignLabel(row.code))
+    } catch { /* El panel debe funcionar sin estadísticas. */ }
+  }
   const porPedido: Record<string, any[]> = {}
   if (ids.length) {
     const { data: items } = await admin
@@ -50,6 +59,7 @@ export default defineEventHandler(async (event) => {
     transfers:transfers||[],
     pedidos: (pedidos || []).map((p: any) => ({
       ...p,
+      campaign: sources.get(p.id) || '',
       items: porPedido[p.id] || [],
       // Un pedido sin dirección NO se puede surtir. Se marca explícito para que
       // salte a la vista en vez de descubrirse al momento de empacar.

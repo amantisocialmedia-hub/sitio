@@ -170,6 +170,7 @@ definePageMeta({ layout: 'default' })
           <div>
             <span class="fecha">{{ fecha(p.created_at) }}</span>
             <span class="folio">{{concept(p.id)}}</span>
+            <div v-if="p.campaign" class="fecha">Origen del enlace · {{ p.campaign }}</div>
           </div>
           <span class="monto">{{ peso(p.total) }}</span>
         </header>

@@ -1,4 +1,6 @@
 import { randomInt } from 'node:crypto'
+import { getCookie, getHeader } from 'h3'
+import { campaignCode } from '../../utils/orderCampaign'
 import { bundleSavings } from '../../utils/amantiBundles'
 import type { H3Event } from 'h3'
 import { serverSupabaseUser } from '#supabase/server'
@@ -169,6 +171,17 @@ export async function createPendingOrder(
 
   // Cupón usado: incrementa used_count UNA vez por pedido (best-effort, ya con items guardados).
   if (couponCode) await incrementCouponUsage(admin, couponCode)
+
+  if (paymentMethod === 'paypal' || paymentMethod === 'spei') {
+    try {
+      const code = campaignCode(getHeader(event, 'x-amanti-campaign'))
+      if (code && getCookie(event, 'amanti_cookie_consent') === 'accepted') {
+        const { error } = await admin.from('order_campaigns')
+          .insert({ order_id: order.id, code }).abortSignal(AbortSignal.timeout(1200))
+        if (error) console.warn('[orders] No se guardó el origen')
+      }
+    } catch { console.warn('[orders] Origen no disponible') }
+  }
 
   // Modo regalo (best-effort): si la columna `gift` aún no existe, el update falla y se
   // ignora — el pedido sigue creado correctamente. Saneamos longitudes para no abusar.
