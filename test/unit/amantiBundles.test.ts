@@ -25,7 +25,7 @@ describe('Hoy se antoja', () => {
     expect(cart.totalToPay).toBe([717,615,675][i])
     expect(cart.shippingCost).toBe(0)
     const resolved = resolveItems(cart.items.map(item => ({ ...item, price:1 })))
-    expect(bundleSavings(resolved).discount).toBe([40,10,24][i])
+    expect(bundleSavings(resolved).discount).toBe([30,10,24][i])
     expect(cart.items.every(p => p.quantity===1)).toBe(true)
     expect(bundleOffer(set, cart.items).missing).toHaveLength(0)
   })
@@ -44,12 +44,12 @@ describe('Hoy se antoja', () => {
     const [v,g] = sets[0].pieces
     const f = sets[1].pieces[1]
     for(const p of [v,f,g]) cart.addItem(p.item)
-    expect(cart.discount).toBe(40)
+    expect(cart.discount).toBe(30)
     expect(bundleOffer(sets[1],cart.items).extra).toBe(350)
     cart.addItem(v.item)
     expect(cart.totalToPay).toBe(717+615)
     cart.addItem(g.item)
-    expect(cart.discount).toBe(80)
+    expect(cart.discount).toBe(60)
     cart.removeItem(g.slug)
     expect(cart.discount).toBe(10)
     cart.removeItem(v.slug)

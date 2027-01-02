@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { studioGallery } from '~/utils/studioGallery'
 import { displayFeatures } from '~/utils/displayFeatures'
 import productSearch from '~/data/productSearch.json'
 import reviewsData from '~/data/reviews.json'
@@ -150,13 +151,17 @@ const stars = (r: number) => '★★★★★'.slice(0, r) + '☆☆☆☆☆'.s
 
 const qty = ref(1)
 const activeThumb = ref(0)
+const studio = computed(() => studioGallery(product.value))
+const galleryImages = computed(() => studio.value?.map(photo => photo.src) ?? product.value?.images ?? [])
+const selected = computed(() => Math.min(activeThumb.value, galleryImages.value.length - 1))
+const selectedPhoto = computed(() => studio.value?.[selected.value])
 const added = ref(false)
 const tab = ref('desc')
 const lightbox = ref(false)
 
 // Lightbox: navega TODAS las imágenes (no solo las 4 miniaturas).
 function lbStep(d: number) {
-  const imgs = product.value?.images
+  const imgs = galleryImages.value
   if (!imgs?.length) return
   activeThumb.value = (activeThumb.value + d + imgs.length) % imgs.length
 }
@@ -168,7 +173,7 @@ let swStart: { x: number; y: number } | null = null
 let swipedAt = 0
 
 function galStep(d: number) {
-  const imgs = product.value?.images
+  const imgs = galleryImages.value
   if (!imgs?.length) return
   const next = stepIndex(activeThumb.value, d, imgs.length)
   if (next === null) return // sin loop: en el extremo el gesto no navega
@@ -176,7 +181,7 @@ function galStep(d: number) {
   activeThumb.value = next
 }
 function onGalDown(e: PointerEvent) {
-  if (e.pointerType === 'mouse' || (product.value?.images?.length ?? 0) < 2) return
+  if (e.pointerType === 'mouse' || (galleryImages.value?.length ?? 0) < 2) return
   swStart = { x: e.clientX, y: e.clientY }
   // Captura: el gesto termina en nuestro handler aunque el dedo salga de la imagen.
   ;(e.currentTarget as HTMLElement | null)?.setPointerCapture?.(e.pointerId)
@@ -191,7 +196,7 @@ function onGalUp(e: PointerEvent) {
 }
 function onGalCancel() { swStart = null } // el navegador tomó el gesto (scroll vertical)
 function openLightbox() {
-  if (!product.value?.images?.length) return
+  if (!galleryImages.value?.length) return
   if (Date.now() - swipedAt < 350) return // el click fantasma tras un swipe no abre el lightbox
   lightbox.value = true
 }
@@ -360,25 +365,33 @@ useSeoMeta({
       <div class="pdp studio">
         <!-- gallery -->
         <div class="gallery">
-          <div class="main" :class="{ zoomable: product.images?.length }" :style="{ background: product.bg }"
+          <div class="main" :class="{ zoomable: galleryImages.length }" :style="{ background: product.bg }"
                @click="openLightbox" @pointerdown="onGalDown" @pointerup="onGalUp" @pointercancel="onGalCancel">
             <Transition :name="swipeDir ? (swipeDir > 0 ? 'gslide-l' : 'gslide-r') : 'gfade'" mode="out-in">
-              <NuxtImg v-if="product.images?.length" :key="activeThumb" :src="product.images[Math.min(activeThumb, product.images.length - 1)]"
+              <ProductFrame v-if="selectedPhoto" :key="activeThumb" :photo="selectedPhoto" :name="product.name" class="framed-main" />
+              <NuxtImg v-else-if="galleryImages.length" :key="'base-' + activeThumb" :src="galleryImages[selected]"
                    :alt="product.name" class="gimg" format="webp" width="800" height="800"
                    sizes="(max-width:760px) 100vw, 520px" loading="eager" fetchpriority="high" preload />
               <span v-else class="big">AMANTI</span>
             </Transition>
             <span v-if="onSale" class="pbadge">rebaja</span>
-            <span v-if="product.images?.length" class="zoom-hint" aria-hidden="true">Ampliar</span>
+            <span v-if="galleryImages.length" class="zoom-hint" aria-hidden="true">Ampliar</span>
             <!-- Dots: indicador de foto activa, sincronizado con swipe/miniaturas/lightbox -->
-            <div v-if="(product.images?.length || 0) > 1" class="gdots" aria-hidden="true">
-              <span v-for="(img, i) in product.images" :key="img" class="gd"
-                    :class="{ on: i === Math.min(activeThumb, product.images.length - 1) }" />
+            <div v-if="(galleryImages.length || 0) > 1" class="gdots" aria-hidden="true">
+              <span v-for="(img, i) in galleryImages" :key="i" class="gd"
+                    :class="{ on: i === selected }" />
             </div>
           </div>
           <div class="thumbs">
-            <template v-if="product.images?.length">
-              <div v-for="(img, i) in product.images.slice(0, 4)" :key="img" class="t"
+            <template v-if="studio">
+              <button v-for="(photo, i) in studio" :key="i" class="t studio-thumb" type="button"
+                      :class="{ active: activeThumb === i }" :aria-pressed="activeThumb === i"
+                      :aria-label="'Ver foto ' + (i + 1) + ' · ' + photo.label" @click="pickThumb(i)">
+                <ProductFrame :photo="photo" :name="product.name" />
+              </button>
+            </template>
+            <template v-else-if="galleryImages.length">
+              <div v-for="(img, i) in galleryImages.slice(0, 4)" :key="i" class="t"
                    :class="{ active: activeThumb === i }" @click="pickThumb(i)">
                 <NuxtImg :src="img" :alt="`${product.name} ${i + 1}`" class="gimg" format="webp" width="150" height="150" loading="lazy" />
               </div>
@@ -571,12 +584,13 @@ useSeoMeta({
       <ClientOnly>
         <Teleport to="body">
           <Transition name="lb">
-            <div v-if="lightbox && product.images?.length" class="lightbox" @click="lightbox = false" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+            <div v-if="lightbox && galleryImages.length" class="lightbox" @click="lightbox = false" role="dialog" aria-modal="true" aria-label="Foto ampliada">
               <button class="lb-x" @click="lightbox = false" aria-label="Cerrar">✕</button>
-              <button v-if="product.images.length > 1" class="lb-nav lb-prev" @click.stop="lbStep(-1)" aria-label="Anterior">‹</button>
-              <img :src="product.images[Math.min(activeThumb, product.images.length - 1)]" :alt="product.name" class="lb-img" @click.stop>
-              <button v-if="product.images.length > 1" class="lb-nav lb-next" @click.stop="lbStep(1)" aria-label="Siguiente">›</button>
-              <span v-if="product.images.length > 1" class="lb-count">{{ Math.min(activeThumb, product.images.length - 1) + 1 }} / {{ product.images.length }}</span>
+              <button v-if="galleryImages.length > 1" class="lb-nav lb-prev" @click.stop="lbStep(-1)" aria-label="Anterior">‹</button>
+              <ProductFrame v-if="selectedPhoto" :photo="selectedPhoto" :name="product.name" class="lb-img" @click.stop />
+              <img v-else :src="galleryImages[selected]" :alt="product.name" class="lb-img" @click.stop>
+              <button v-if="galleryImages.length > 1" class="lb-nav lb-next" @click.stop="lbStep(1)" aria-label="Siguiente">›</button>
+              <span v-if="galleryImages.length > 1" class="lb-count">{{ selected + 1 }} / {{ galleryImages.length }}</span>
             </div>
           </Transition>
         </Teleport>
@@ -594,6 +608,10 @@ useSeoMeta({
 </template>
 
 <style scoped>
+.gallery .main .framed-main{position:absolute;inset:0;border-radius:inherit}
+.gallery .main .framed-main ~ .gdots{bottom:7px}
+.gallery .thumbs .studio-thumb{padding:0;min-width:0;width:min(74px,calc((100% - 30px) / 4));height:auto;aspect-ratio:1}
+.studio-thumb:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
 .am-methods{font:500 15px/1.6 system-ui;color:#651635;margin:6px 0 14px}
 /* Botón de favoritos del producto principal: estado "en favoritos" en magenta. */
 .pdp-wish{gap:8px}
